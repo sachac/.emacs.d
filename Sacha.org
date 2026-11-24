@@ -3309,6 +3309,9 @@ The following code annotates journal entries with their categories.
 :ID:       20260424T160148.803856
 :END:
 
+#+begin_src emacs-lisp
+(pixel-scroll-precision-mode 1)
+#+end_src
 
 ** color-theme sometimes comes across lists. Odd!
 :PROPERTIES:

@@ -15973,6 +15973,7 @@ of every month. Fortunately, [[http://stackoverflow.com/questions/13555385/org-m
 (interactive)
 (with-current-buffer (find-file sacha-org-inbox-file)
   (sacha-org-archive-done-tasks 'file)
+	(org-map-entries #'sacha-org-guess-tags "/!")
   (goto-char (point-min))
   (if (org-at-heading-p) (save-excursion (insert "\n")))
   (org-sort-entries nil ?p)
@@ -15980,16 +15981,38 @@ of every month. Fortunately, [[http://stackoverflow.com/questions/13555385/org-m
   (org-sort-entries nil ?o)
   (save-buffer)))
 
+(defvar sacha-org-guess-tags-alist
+	'(("youtube" . "video")
+		("emacsconf\\|emacs conf" . "emacsconf")
+		("subtitle" . "subed")
+		("speech\\|phony\\|voice\\|dictation\\|dictate" . "speech"))
+	"Alist of (regexp . tag).")
+
+(defun sacha-org-guess-tags ()
+	"Try to add tags based on `sacha-org-guess-tags-alist'."
+	(let ((tags (org-get-tags))
+				changed
+				(title (org-entry-get (point) "ITEM")))
+		(unless tags
+			(mapcar
+			 (lambda (group)
+				 (when (string-match (car group) title)
+					 (push (cdr group) tags)
+					 (setq changed t)))
+			 sacha-org-guess-tags-alist)
+			(when changed
+				(org-set-tags tags)))))
+
 ;;;###autoload
 (defun sacha-org-archive-done-tasks (&optional scope)
-"Archive finished or cancelled tasks.
+	"Archive finished or cancelled tasks.
      SCOPE can be 'file or 'tree."
-(interactive)
-(org-map-entries
- (lambda ()
-   (org-archive-subtree)
-   (setq org-map-continue-from (outline-previous-heading)))
- "TODO=\"DONE\"|TODO=\"CANCELLED\"" (or scope (if (org-before-first-heading-p) 'file 'tree))))
+	(interactive)
+	(org-map-entries
+	 (lambda ()
+		 (org-archive-subtree)
+		 (setq org-map-continue-from (outline-previous-heading)))
+	 "TODO=\"DONE\"|TODO=\"CANCELLED\"" (or scope (if (org-before-first-heading-p) 'file 'tree))))
 #+end_src
 *** Strike through DONE headlines
 :PROPERTIES:

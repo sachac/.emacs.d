@@ -45915,7 +45915,8 @@ Let me know if you want to do it on stream (more people can ask questions) or of
 
 It uses this function to convert the timestamp at point:
 
-defun-open:sacha-org-time-at-point
+defun:sacha-org-time-at-point
+
 ** Schedule Mastodon toots for an upcoming event
 :PROPERTIES:
 :CUSTOM_ID: streaming-schedule-mastodon-toots-for-an-upcoming-event
@@ -46537,6 +46538,9 @@ https://github.com/swillner/highlight-pointer
 ;	(phony-defun laser ("laser") (sacha-highlight-pointer-minor-mode)))
 #+end_src
 * Large language models and AI
+:PROPERTIES:
+:CUSTOM_ID: large-language-models-and-ai
+:END:
 
 #+begin_src emacs-lisp
 (require 'llm)

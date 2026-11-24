@@ -1,5 +1,6 @@
 # [[elisp:sacha-emacs-export][Export this file asynchronously]]
 # [[elisp:(let ((sacha-org-export-warning-regexp nil)) (sacha-emacs-export 'sync))][Export this file synchronously]]
+# [[elisp:(let ((sacha-org-export-warning-regexp nil)) (org-export-to-file 'html "index.html"))][Export just the HTML]]
 #+TITLE: Sacha Chua's Emacs Configuration
 #+OPTIONS: toc:nil h:4 html-style:nil html-postamble:nil author:nil date:nil
 #+SETUPFILE: ~/vendor/org-html-themes/org/theme-readtheorg-sachac.setup

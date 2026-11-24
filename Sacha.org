@@ -9124,6 +9124,7 @@ From https://code.tecosaur.net/tec/emacs-config/commit/1e6e64991e"
 :END:
 
 #+begin_src emacs-lisp :tangle lisp/sacha-misc.el
+(defvar sacha-vad-asr-process)
   (defvar sacha-active-frame nil
   "The current non-emacsclient frame.")
   (defvar sacha-ignore-frame nil "Non-nil means ignore this frame.")
@@ -9299,6 +9300,7 @@ https://emacslisten.org
 	"Evaluate SENTENCE.
 Throw 'not-parsed if not parsed.
 Based on `phony-test--evaluate'."
+	(interactive "MText: ")
 	(let ((parses (phony-parser--parse-utterance sentence)))
 		(unless parses
 			(signal 'sacha-phony-not-parsed sentence))
@@ -9600,7 +9602,7 @@ Set `learn-lang-language' and `learn-lang-tts-function' as needed."
 ;; (sacha-phony-evaluate "doctor I'm trying to get Emacs to talk to me.")
 ;; (speech-input-commands-process "Remind me next month to verify if this works")
 #+end_src
-**** STARTED Speech shortcuts with phony
+**** TODO Speech shortcuts with phony
 :PROPERTIES:
 :CUSTOM_ID: writing-and-editing-speech-recognition-emacslisten-speech-shortcuts
 :END:
@@ -9611,9 +9613,6 @@ Set `learn-lang-language' and `learn-lang-tts-function' as needed."
 Lots of inspiration from https://github.com/NapoleonWils0n/freebsd-dotfiles-xps/blob/master/.config/emacs/lisp/phony-speech-commands.el
 
 #+begin_src emacs-lisp :tangle lisp/sacha-phony.el
-(require 'phony)
-(eval-when-compile (require 'phony))
-
 (phony-defun undo ("undo") (undo))
 (phony-defun redo ("redo") (undo-redo))
 (phony-defun winner ("winner") (winner-undo))
@@ -9858,7 +9857,18 @@ Lots of inspiration from https://github.com/NapoleonWils0n/freebsd-dotfiles-xps/
 		(speech-input-vad-stop))
 	(sacha-whisper-audio-feedback (if state "on" "off")))
 
+(phony-defun emoji ("emoji" phrase)
+	"Insert the named emoji."
+	(setq unread-command-events
+				(listify-key-sequence
+				 (concat
+					(replace-regexp-in-string "'" " "
+																		(sacha-phony-parser--sanitize phrase))
+					(kbd "RET"))))
+	(let ((vertico-sort-function 'vertico-sort-length-alpha))
+    (call-interactively #'emoji-search)))
 
+;;
 ;; implement up/down five lines / sentences / paragraphs
 #+end_src
 

@@ -33753,8 +33753,48 @@ This tidbit displays a buffer with the text of the subtitles so that I can quick
 :PROPERTIES:
 :CUSTOM_ID: edit-text
 :END:
+**** Fixing commonly-misrecognized words in dictation, voice commands, and regular text :emacs:speechRecognition:
+:PROPERTIES:
+:EXPORT_DATE: 2026-11-23T14:31:49-0500
+:EXPORT_ELEVENTY_PERMALINK: /blog/2026/11/fixing-commonly-misrecognized-words-in-dictation-voice-commands-and-regular-text/
+:EXPORT_ELEVENTY_FILE_NAME: blog/2026/11/fixing-commonly-misrecognized-words-in-dictation-voice-commands-and-regular-text/
+:CUSTOM_ID: multimedia-subtitles-with-subed-edit-text-fixing-commonly-misrecognized-words-in-dictation-voice-commands-and-regular-text
+:END:
 
-#+begin_src emacs-lisp :tangle lisp/sacha-subed.el
+I edit a lot of transcripts,
+and I've also been dictating to my computer more and more
+for both prose and voice commands.
+Speech recognition is pretty accurate, but there are some terms that it tends to get wrong.
+There are also some terms that I find hard to say, like sometimes my brain will just hiccup and I'll end up saying "start screaming" instead of "start streaming".
+I want to make it really easy to correct a misrecognized word throughout my current buffer
+and save it for future edits.
+
+One of the advantages of doing this kind of replacement within Emacs instead of a separate dictation tool is that I can use it for both editing text (like transcripts of other people's presentations) as well as pre-process the speech recognition results when I dictate or use voice commands to control Emacs.
+I can even use it to start gradually getting my transcripts to follow Emacs keybinding conventions, like C-c instead of "control c", and for finicky capitalization like LaTeX.
+
+#+begin_sticky-toc
+#+TOC: headlines 2 local
+#+end_sticky-toc
+
+***** Description and demo
+:PROPERTIES:
+:CUSTOM_ID: multimedia-subtitles-with-subed-edit-text-fixing-commonly-misrecognized-words-in-dictation-voice-commands-and-regular-text-description-and-demo
+:END:
+You can watch a description and a demo here. The dictionary part starts at about 00:37:01.403.
+
+yt:https://youtu.be/Sw6sCMIypmk?t=2221
+
+[[https://sachachua.com/blog/2026/11/my-chat-with-linkarzu/][Full video and transcript]]
+
+Or as a YouTube short: [[https://www.youtube.com/shorts/iKanYqeuFFk][Emacs Speech-to-Text That Learns From Its Mistakes - Sacha Chua - YouTube]].
+
+***** Saving the dictionary
+:PROPERTIES:
+:CUSTOM_ID: multimedia-subtitles-with-subed-edit-text-fixing-commonly-misrecognized-words-in-dictation-voice-commands-and-regular-text-saving-the-dictionary
+:END:
+First, we define a variable that we're going to save the changes to.
+
+#+begin_src emacs-lisp :tangle lisp/sacha-common-edits.el
 ;; Use the saved version of this instead of forcing the reevaluation
 ;;;###autoload
 (defcustom sacha-subed-common-edits

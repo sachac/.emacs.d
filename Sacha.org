@@ -3545,6 +3545,9 @@ repeating just the last keystroke.
   (put cmd 'repeat-map 'sacha-face-text-property-mode-repeat-map))
 #+end_src
 ** Split and follow
+:PROPERTIES:
+:CUSTOM_ID: appearance-split-and-follow
+:END:
 
 Based on [[https://reindeereffect.com/0002][Walls of Text]], found via [[https://news.ycombinator.com/item?id=50510246][HN]]
 
@@ -5847,7 +5850,7 @@ Check tatoeba, dictionary, then Google Translate."
     (interactive)
     (sacha-speech-chrome-new-session "french" "fr-FR"))
 #+end_src
-*** Écire sur mon fonction pour sur ma fonction pour générer des énonces en français
+*** Écrire sur mon fonction pour sur ma fonction pour générer des énonces en français
 :PROPERTIES:
 :CUSTOM_ID: writing-and-editing-learning-french-cire-sur-mon-fonction-pour-sur-ma-fonction-pour-g-n-rer-des-nonces-en-fran-ais
 :END:
@@ -11674,6 +11677,9 @@ Add to `sacha-vad-event-handler-functions'."
 		(nreverse result)))
 #+end_src
 **** Visualizing the balance - work in progress
+:PROPERTIES:
+:CUSTOM_ID: writing-and-editing-speech-recognition-using-emacs-to-visualize-speaking-and-target-words-phrases-in-real-ish-time-visualizing-the-balance-work-in-progress
+:END:
 #+begin_src emacs-lisp :tangle lisp/sacha-vad-asr.el :summary Visualizing the balance, work in progress
 (defvar sacha-vad-asr-session-length (* 60 60) "Number of seconds to use for scale.")
 ;;;###autoload
@@ -11908,6 +11914,9 @@ Also keep track of target phrases."
 	   nil)))
 #+end_src
 **** Real-time-ish transcripts
+:PROPERTIES:
+:CUSTOM_ID: writing-and-editing-speech-recognition-using-emacs-to-visualize-speaking-and-target-words-phrases-in-real-ish-time-real-time-ish-transcripts
+:END:
 
 #+begin_src emacs-lisp :tangle lisp/sacha-vad-asr.el :summary Real-time-(ish) transcripts
 (defvar sacha-vad-last-speaker nil "Previous speaker.")
@@ -14315,6 +14324,9 @@ stuff.
       (org-fold-catch-invisible-edits 'smart))
 #+end_src
 ** Store all matching links
+:PROPERTIES:
+:CUSTOM_ID: org-mode-store-all-matching-links
+:END:
 
 #+begin_src emacs-lisp
 ;;;###autoload

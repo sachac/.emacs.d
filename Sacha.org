@@ -40142,6 +40142,25 @@ subtrees so that I can move them around easily.
 #+begin_src emacs-lisp
 (setq browse-url-firefox-program "firefox")
 #+end_src
+** Etherpad
+:PROPERTIES:
+:CUSTOM_ID: web-etherpad
+:END:
+
+[[https://codeberg.org/zzkt/ethermacs][zzkt/ethermacs: An Emacs interface for editing Etherpad pads - Codeberg.org]]
+
+This means (a) people can participate in [[https://emacsconf.org/organizers-notebook/][EmacsConf]] pads even if they're avoiding client-side Javascript, (b) I might be able to rig up some unholy function to grab questions from [[https://www.gnu.org/software/emacs/erc.html][ERC]] chat buffers and put them into the relevant pads, and (c) people who use Emacs can have a web-based synchronous way to collaborate with people who don't use Emacs, even if it's just starting with raw text they're copying back and forth from their Org files or whatever. Thank you for making and sharing this!
+
+#+begin_src emacs-lisp
+(use-package etherpad
+	:load-path "~/vendor/ethermacs"
+	:commands (etherpad-connect)
+  :config (setq etherpad-default-server "https://pad.emacsconf.org/"
+                etherpad-author-name "Sacha Chua"
+                etherpad-author-colors t
+                etherpad-debug nil))
+#+end_src
+
 ** Open link in buffer
 :PROPERTIES:
 :CUSTOM_ID: web-open-link-in-buffer

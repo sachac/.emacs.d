@@ -32182,6 +32182,90 @@ Return (clip-filename start-ms end-ms)."
 			(error "Could not get file. Might be multiple pages?"))))
 
 ;;;###autoload
+(defun sacha-subed-record-qr-card-tikz (text url)
+  "Make a PNG for TEXT using TikZ and Arial, and insert a subtitle for it."
+  (interactive (list (read-string "Text: "
+																	(when (derived-mode-p 'subed-mode)
+																		(string-trim
+																		 (subed-record-remove-directives (or (subed-subtitle-comment)
+																																				 "")))))
+										 (read-string "URL: ")))
+  (let* ((base-name (concat (file-name-sans-extension (buffer-file-name))
+                            "-"
+                            (learn-lang-slugify text)))
+         (png-filename (concat base-name ".png"))
+				 (width (subed-record-get-last-property t :width))
+				 (height (subed-record-get-last-property t :height))
+         (tex-file (make-temp-file "title-card-" nil ".tex"))
+         (pdf-file (concat (file-name-sans-extension tex-file) ".pdf"))
+         (temp-dir (file-name-directory tex-file))
+         (escaped-text (replace-regexp-in-string
+                        "\\([#$%&_{}]\\)" "\\\\\\1" text))
+				 (escaped-url (replace-regexp-in-string
+                       "\\([#$%&_{}]\\)" "\\\\\\1" url))
+         (tex-content
+          (format "\\documentclass[tikz,border=0pt]{standalone}
+\\usepackage{fontspec}
+\\usepackage{fancyqr}
+\\setmainfont{Arial}
+\\begin{document}
+\\begin{tikzpicture}
+  \\fill[black] (0,0) rectangle (%dbp, %dbp);
+  \\node[anchor=center]
+    at (%dbp, %dbp) (qr) {\\fancyqr[width=%dbp]{%s}};
+   \\node[white, text width=%dbp, anchor=south,align=center, font=\\fontsize{70}{84}\\selectfont\\bfseries, execute at begin node={\\hyphenpenalty=10000}]
+    at (qr.north) {%s};
+   \\node[white, text width=%dbp, anchor=north,align=center, font=\\fontsize{45}{50}\\selectfont, execute at begin node={\\hyphenpenalty=10000}]
+    at (qr.south) {%s};
+\\end{tikzpicture}
+\\end{document}"
+									width
+									height
+									(/ width 2)
+									(/ height 2)
+									(if (< width height)
+											(* width 0.8)
+										(* height 0.4))
+									escaped-url
+									(* 0.9 width)
+                  escaped-text
+									(* 0.9 width)
+									(replace-regexp-in-string "https://" "" escaped-url)
+									)))
+		(message "%s" tex-content)
+    (unwind-protect
+        (progn
+          (with-temp-file tex-file
+            (insert tex-content))
+					(when (file-exists-p png-filename)
+						(delete-file png-filename))
+          (shell-command-to-string
+           (format "lualatex -interaction=nonstopmode -output-directory=%s %s"
+                   (shell-quote-argument temp-dir)
+                   (shell-quote-argument tex-file)))
+          (shell-command-to-string
+           (format "magick -density 72 %s -resize x%d! %s"
+                   (shell-quote-argument pdf-file)
+                   ;; width
+									 height
+									 (shell-quote-argument png-filename)
+									 ))))
+		(if (file-exists-p png-filename)
+				(progn
+					(dolist (ext '(".tex" ".pdf" ".log" ".aux"))
+						(let ((f (concat (file-name-sans-extension tex-file) ext)))
+							(when (file-exists-p f)
+								(delete-file f))))
+					(unless (string-match png-filename (or (subed-subtitle-comment) ""))
+						(subed-set-subtitle-comment
+						 (concat (if (subed-subtitle-comment)
+												 (concat (subed-subtitle-comment) "\n")
+											 "")
+										 (org-link-make-string (concat "file:" png-filename)))))
+					(display-buffer (find-file-noselect png-filename)))
+			(error "Could not get file. Might be multiple pages?"))))
+
+;;;###autoload
 (defun sacha-subed-insert-whisper-recording ()
   "Insert a subed record for the latest whisper result."
   (interactive)

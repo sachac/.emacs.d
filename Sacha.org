@@ -31966,9 +31966,11 @@ Now I can use =M-x sacha-subed-youtube= to open the VTT file, which is cached lo
 (defun sacha-subed-youtube-cache-video ()
   "Download the current video and save it beside the VTT."
   (interactive)
-	(let ((directory (make-temp-file (expand-file-name "yt-dlp" sacha-subed-youtube-temp-dir) t))
-				(base (file-name-nondirectory (buffer-file-name)))
+	(let* ((directory (make-temp-file (expand-file-name "yt-dlp" sacha-subed-youtube-temp-dir) t))
 				(id (sacha-subed-youtube-id))
+				(base (if (derived-mode-p 'subed-mode)
+									(file-name-nondirectory (buffer-file-name))
+								id))
 				process)
 				(with-current-buffer (get-buffer-create "*yt-dlp*")
 					(let ((default-directory directory))
@@ -32050,12 +32052,15 @@ Now I can use =M-x sacha-subed-youtube= to open the VTT file, which is cached lo
   "Return the YouTube ID."
 	(or (save-restriction
 				(save-excursion
-					(goto-char (point-min))
-					(subed-forward-subtitle-text)
-					(when (subed-record-get-directive "YOUTUBE_URL")
-						(sacha-org-yt-id
-						 (subed-record-get-directive "YOUTUBE_URL")))))
-			(car (split-string (file-name-base (buffer-file-name)) " "))))
+					(and (derived-mode-p 'subed-mode)
+							 (goto-char (point-min))
+							 (subed-forward-subtitle-text)
+							 (when (subed-record-get-directive "YOUTUBE_URL")
+								 (sacha-org-yt-id
+									(subed-record-get-directive "YOUTUBE_URL"))))))
+			(and (derived-mode-p 'subed-mode)
+					 (car (split-string (file-name-base (buffer-file-name)) " ")))
+			(sacha-org-yt-id (read-string "YouTube URL: "))))
 
 ;; Now we just need a quick way to copy a YouTube URL.
 ;;;###autoload

@@ -40403,6 +40403,36 @@ Making an OPML table:
 :PROPERTIES:
 :CUSTOM_ID: spookfox
 :END:
+
+[[https://github.com/bitspook/spookfox][Spookfox]] allows me to control the Firefox web browser from Emacs. Most of the time, I evaluate Javascript in the context of the current tab. I think there's also a feature for for managing your tabs as Org subtrees.
+
+[[https://github.com/dmgerman/browser-gt][browser-gt]] is a similar project that does a bit more permission management.
+
+*** Find current page in the buffer
+:PROPERTIES:
+:CUSTOM_ID: web-spookfox-find-current-page-in-the-buffer
+:END:
+
+#+begin_src emacs-lisp :tangle lisp/sacha-spookfox.el
+;;;###autoload
+(defun sacha-spookfox-find-link ()
+  "Look for the current link in the buffer.
+If not found, report the error and stay at the current position."
+  (interactive)
+	(let ((pos (point))
+				(url (spookfox-js-injection-eval-in-active-tab "window.location.href" t)))
+		(goto-char (point-min))
+		(unless (re-search-forward (regexp-quote url) nil t)
+			(goto-char pos)
+			(error "%s not found" url))))
+#+end_src
+
+#+begin_src emacs-lisp :tangle lisp/sacha-phony.el
+(phony-defun find-current-link "find current link"
+	(sacha-spookfox-find-link)
+	)
+#+end_src
+
 *** Link to current webpage from Spookfox  :toblog:
 :PROPERTIES:
 :CUSTOM_ID: web-spookfox-link-to-current-webpage-from-spookfox

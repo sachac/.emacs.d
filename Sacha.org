@@ -19504,7 +19504,7 @@ to export a subtree to a webserver and have all the media files work. This took 
       :preface (load "~/proj/ox-11ty/ox-11ty-autoloads.el" t t)
       :config
       (setq org-html-toplevel-hlevel 3)
-      (setq org-11ty-skip-private-files-regexp "\\(Inbox\\|organizer\\|business\\)\.org\\|gpg$\\|private\\|secret")
+      (setq org-11ty-skip-private-files-regexp "\\(Inbox\\|organizer\\|business\\)\.org\\|gpg$\\|sacha-private\\|sacha-secret\\|\\.emacs\\.secrets\\|\\.env")
       (advice-add 'org-11ty--front-matter :filter-return #'sacha-org-11ty-rewrite-tags))
 #+end_src
 

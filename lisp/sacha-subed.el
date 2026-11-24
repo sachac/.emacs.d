@@ -83,9 +83,6 @@
 ;; - Testing subtitle start times by skimming the first second
 ;;   https://sachachua.com/dotemacs#sacha-subed-skim-starts
 ;;
-;; - Edit text
-;;   https://sachachua.com/dotemacs#edit-text
-;;
 ;; - Working with sections defined by NOTE comments
 ;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-working-with-sections-defined-by-note-comments
 ;;
@@ -207,9 +204,11 @@
 (defun sacha-subed-youtube-cache-video ()
   "Download the current video and save it beside the VTT."
   (interactive)
-	(let ((directory (make-temp-file (expand-file-name "yt-dlp" sacha-subed-youtube-temp-dir) t))
-				(base (file-name-nondirectory (buffer-file-name)))
+	(let* ((directory (make-temp-file (expand-file-name "yt-dlp" sacha-subed-youtube-temp-dir) t))
 				(id (sacha-subed-youtube-id))
+				(base (if (derived-mode-p 'subed-mode)
+									(file-name-nondirectory (buffer-file-name))
+								id))
 				process)
 				(with-current-buffer (get-buffer-create "*yt-dlp*")
 					(let ((default-directory directory))
@@ -291,12 +290,15 @@
   "Return the YouTube ID."
 	(or (save-restriction
 				(save-excursion
-					(goto-char (point-min))
-					(subed-forward-subtitle-text)
-					(when (subed-record-get-directive "YOUTUBE_URL")
-						(sacha-org-yt-id
-						 (subed-record-get-directive "YOUTUBE_URL")))))
-			(car (split-string (file-name-base (buffer-file-name)) " "))))
+					(and (derived-mode-p 'subed-mode)
+							 (goto-char (point-min))
+							 (subed-forward-subtitle-text)
+							 (when (subed-record-get-directive "YOUTUBE_URL")
+								 (sacha-org-yt-id
+									(subed-record-get-directive "YOUTUBE_URL"))))))
+			(and (derived-mode-p 'subed-mode)
+					 (car (split-string (file-name-base (buffer-file-name)) " ")))
+			(sacha-org-yt-id (read-string "YouTube URL: "))))
 
 ;; Now we just need a quick way to copy a YouTube URL.
 ;;;###autoload
@@ -1085,175 +1087,6 @@ FILE should be a VTT or SRT file produced by whisperx with the
 			(recenter)))
 	(subed-mpv-pause))
 ;; Testing subtitle start times by skimming the first second:1 ends here
-
-;; [[file:../Sacha.org::#edit-text][Edit text:1]]
-;; Use the saved version of this instead of forcing the reevaluation
-;;;###autoload
-(defcustom sacha-subed-common-edits
-	'("I"
-    "I've"
-    "I'm"
-    "Mendeley"
-    "JavaScript"
-    "RSS"
-		("stop section" "subsection")
-		("EmacsConf" "EmacsCon" "EmacsConf" "imaxconf")
-    ("going to" "gonna")
-    ("want to" "wanna")
-    ("transient" "transit")
-    ("C-c" "control c" "Ctrl+C")
-    ("C-x" "control x" "Ctrl+X")
-    ("C-f" "control f")
-    ("" "uh" "um")
-    ("Magit" "maggot")
-    ("Emacs" "e-max" "emex" "emax" "bmx" "imax")
-    ("Emacs News" "emacs news")
-		("Emacs Lisp" "emacs list")
-    ("ivy" "iv")
-    ("UI" "ui")
-    ("TECO" "tico")
-    ("org-roam" "orgrim" "orgrom" "Org Rome")
-    ("non-nil" "non-nail")
-    ("commits" "comets")
-    "SQL"
-    "arXiv"
-    "Montessori"
-    "SVG"
-    "YouTube" "GitHub" "GitLab" "OmegaT" "Linux" "SourceForge"
-    "LaTeX"
-    "Lisp"
-    "Org"
-    "IRC"
-    "Reddit"
-    "PowerPoint"
-    "SQLite"
-    "SQL"
-    "I'll"
-    ("<f9>" "F-9" "f9")
-    "I'd"
-    "PDFs"
-    "PDF"
-    "ASCII"
-    ("Spacemacs" "spacemax")
-    "Elisp"
-		"Reddit"
-		"TextMate"
-		"macOS"
-		"API"
-		"IntelliSense"
-    ("EXWM" "axwm")
-    ("Emacs's" "emax's")
-    ("BIDI" "bd")
-    ("Perso-Arabic" "personal arabic")
-    "Persian"
-    "URL"
-    "HTML"
-		("vdo.ninja" "Video Ninja"))
-	"Commonly-misrecognized words or words that need special capitalization."
-	:group 'sachac
-	:type '(repeat (choice string
-												 (repeat string))))
-;; Edit text:1 ends here
-
-;; [[file:../Sacha.org::#edit-text][Edit text:2]]
-;;;###autoload
-(defun sacha-subed-add-common-edit (beg end replacement)
-	"Add this word to the misrecognized words."
-	(interactive
-	 (let ((beg (if (region-active-p) (min (point) (mark))
-								(skip-syntax-backward "w")
-								(point)))
-				 (end (if (region-active-p) (max (point) (mark))
-								(save-excursion (forward-word 1) (point)))))
-		 (list beg end
-					 (completing-read
-						(format "Replacement (%s): " (buffer-substring beg end))
-						(mapcar (lambda (o) (if (stringp o) o (car o))) sacha-subed-common-edits)))))
-	(customize-set-variable
-	 'sacha-subed-common-edits
-	 (cond
-		((member replacement sacha-subed-common-edits)
-		 (cons (list replacement (buffer-substring-no-properties beg end))
-					 (delete replacement sacha-subed-common-edits)))
-		((assoc replacement sacha-subed-common-edits)
-		 (setcdr (assoc replacement sacha-subed-common-edits)
-						 (append (list replacement) (cdr (assoc replacement sacha-subed-common-edits))))
-		 sacha-subed-common-edits)
-		(t
-		 (push (list replacement (buffer-substring-no-properties beg end))
-					 sacha-subed-common-edits))))
-	(delete-region beg end)
-	(insert replacement))
-
-;;;###autoload
-(defun sacha-subed-find-next-fix-point ()
-  (when (re-search-forward
-         (format "\\_<\\(%s\\)\\_>"
-                 (downcase
-                  (string-join
-									 (seq-mapcat
-										(lambda (o)
-											(if (listp o)
-													(if (string= (car o) "") (cdr o) o)
-												(list o)))
-										sacha-subed-common-edits)
-									 "\\|")))
-         nil t)
-    (goto-char (match-beginning 0))
-    (seq-find
-		 (lambda (o)
-       (if (listp o)
-           (seq-find (lambda (s)
-											 (save-match-data
-												 (string-match
-													(format "\\_<%s\\>" (downcase s))
-													(downcase (match-string 0))))) o)
-         (string= (downcase o) (downcase (match-string 0)))))
-     sacha-subed-common-edits)))
-
-;;;###autoload
-(defun sacha-subed-fix-common-error ()
-  (interactive)
-  (let ((entry (sacha-subed-find-next-fix-point)))
-    (replace-match (if (listp entry) (car entry) entry) t t)))
-
-;;;###autoload
-(defun sacha-subed-fix-common-errors ()
-  (interactive )
-  (let (done entry correction)
-    (while (and
-            (not done)
-            (setq entry (sacha-subed-find-next-fix-point)))
-      (setq correction (if (listp entry) (car entry) entry))
-			(if (let ((case-fold-search nil))
-						(looking-at (regexp-quote correction)))
-					(forward-word 1)
-				(if (called-interactively-p 'any)
-						(let* ((c (read-char (format "%s (yn.): " correction))))
-							(cond
-							 ((= c ?y) (replace-match correction t t))
-							 ((= c ?n) (goto-char (match-end 0)))
-							 ((= c ?j) (subed-mpv-jump-to-current-subtitle))
-							 ((= c ?.) (setq done t))))
-					(replace-match correction t t))))))
-
-;;;###autoload
-(defun sacha-subed-fix-common-errors-from-start ()
-	"Change common errors in this buffer."
-	(interactive)
-	(goto-char (point-min))
-	(sacha-subed-fix-common-errors))
-
-;;;###autoload
-(defun sacha-subed-fix-common-errors-in-text (text)
-	"Change common errors in TEXT."
-	(interactive)
-	(with-temp-buffer
-		(insert text)
-		(goto-char (point-min))
-		(sacha-subed-fix-common-errors)
-		(buffer-string)))
-;; Edit text:2 ends here
 
 ;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-working-with-sections-defined-by-note-comments][Working with sections defined by NOTE comments:1]]
 ;;;###autoload

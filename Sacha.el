@@ -736,6 +736,10 @@ From https://github.com/oantolin/emacs-config"
 		))
 ;; Cargo-culted stuff:2 ends here
 
+;; [[file:Sacha.org::#appearance][Appearance:1]]
+(pixel-scroll-precision-mode 1)
+;; Appearance:1 ends here
+
 ;; [[file:Sacha.org::#color-theme-sometimes-comes-across-lists-odd][color-theme sometimes comes across lists. Odd!:1]]
 ;  (defadvice face-attribute (around sacha activate)
 ;    (if (symbolp (ad-get-arg 0))
@@ -876,28 +880,6 @@ From https://github.com/oantolin/emacs-config"
  ("_" . calc-grab-sum-across)
  (" " . delete-whitespace-rectangle)))
 ;; Rectangles:1 ends here
-
-;; [[file:Sacha.org::#navigation-substitution][Substitution:1]]
-(defvar sacha-substitute-changes nil "List of changes made with substitute.")
-
-(defun sacha-substitute-save-common-edits (target sub count scope)
-	"Keep track of changes so I can add them to `sacha-subed-common-edits'."
-	(when (and (derived-mode-p 'text-mode)
-						 (not (string-match "SPEAKER_" target)))
-		(customize-save-variable
-		 'sacha-subed-common-edits
-		 (cons (list sub target)
-					 sacha-subed-common-edits))))
-;; Substitution:1 ends here
-
-;; [[file:Sacha.org::#navigation-substitution][Substitution:2]]
-(use-package substitute
-:bind ("C-;" . substitute-target-in-buffer)
-      :config
-      (setq substitute-fixed-letter-case t)
-      (add-hook 'substitute-post-replace-functions #'substitute-report-operation)
-      (add-hook 'substitute-post-replace-functions #'sacha-substitute-save-common-edits))
-;; Substitution:2 ends here
 
 ;; [[file:Sacha.org::#navigation-expand-region][Expand region:1]]
 (use-package expand-region
@@ -1634,7 +1616,7 @@ sacha-toggle-now
     (flycheck-grammalecte-setup)))
 ;; Learning French:3 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-learning-french-cire-sur-mon-fonction-pour-sur-ma-fonction-pour-g-n-rer-des-nonces-en-fran-ais][Écire sur mon fonction pour sur ma fonction pour générer des énonces en français:1]]
+;; [[file:Sacha.org::#writing-and-editing-learning-french-cire-sur-mon-fonction-pour-sur-ma-fonction-pour-g-n-rer-des-nonces-en-fran-ais][Écrire sur mon fonction pour sur ma fonction pour générer des énonces en français:1]]
 (defun sacha-learn-lang-say-repeat-with-pause (s num-times multiple filename &optional force)
       (setq s (learn-lang-subed-record-simplify s))
       (when (file-directory-p filename)
@@ -1674,7 +1656,7 @@ sacha-toggle-now
 		      (let* ((s (learn-lang-subed-record-simplify s))
 					       (filename (expand-file-name (learn-lang-slugify s output-directory))))
 			      (sacha-learn-lang-say-repeat-with-pause s num-times multiple filename)))))
-;; Écire sur mon fonction pour sur ma fonction pour générer des énonces en français:1 ends here
+;; Écrire sur mon fonction pour sur ma fonction pour générer des énonces en français:1 ends here
 
 ;; [[file:Sacha.org::#writing-and-editing-learning-french-gtts-cli][gtts-cli:1]]
 (use-package learn-lang-tts :load-path "~/proj/learn-lang"
@@ -1981,22 +1963,27 @@ sacha-toggle-now
 				sacha-whisper-reset)))
 ;; whisper-insert-text-at-point-functions ends here
 
-;; [[file:Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:9]]
-(defvar sacha-voice-mark-indicator)
+;; [[file:Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:7]]
+(with-eval-after-load 'sacha-whisper
+	(add-hook 'modus-themes-after-load-theme-hook #'sacha-whisper-custom-faces))
+;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:7 ends here
+
+;; [[file:Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:10]]
+(defvar sacha-voice-mark-indicator "☝️" "Indicate where the voice mark is.")
 (with-eval-after-load 'sacha-phony
 	(add-to-list 'mode-line-front-space '(:eval sacha-whisper-mode-indicator)))
 	(add-to-list 'mode-line-front-space '(:eval sacha-voice-mark-indicator))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:9 ends here
+;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:10 ends here
 
-;; [[file:Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:12]]
+;; [[file:Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:13]]
 (keymap-global-set "<f9>" #'sacha-whisper-run-at-point)
 (keymap-global-set "<kp-1>" #'whisper-run)
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:12 ends here
+;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:13 ends here
 
-;; [[file:Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:14]]
+;; [[file:Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:15]]
 (with-eval-after-load 'org
 (add-hook 'org-clock-in-hook #'sacha-whisper-org-clear-saved-annotation))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:14 ends here
+;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:15 ends here
 
 ;; [[file:Sacha.org::#writing-and-editing-speech-recognition-emacs-and-whisper-el-trying-out-different-speech-to-text-backends-and-models][Emacs and whisper.el: Trying out different speech-to-text backends and models:2]]
 (with-eval-after-load 'whisper
@@ -2207,7 +2194,7 @@ sacha-toggle-now
       (org-fold-catch-invisible-edits 'smart))
 ;; org-package-setup ends here
 
-;; [[file:Sacha.org::*Store all matching links][Store all matching links:1]]
+;; [[file:Sacha.org::#org-mode-store-all-matching-links][Store all matching links:1]]
 ;;;###autoload
 (defun sacha-org-all-links-from-context ()
   "Return all links that match at this point.
@@ -2502,8 +2489,13 @@ Based on `org-link--try-link-store-functions'."
 	"Open inbox target."
 	(interactive)
 	(org-capture-set-target-location sacha-org-inbox-target)
-	(pop-to-buffer-same-window (org-capture-get :buffer))
-	(goto-char (org-capture-get :pos)))
+	(if (called-interactively-p 'any)
+			(pop-to-buffer-same-window (org-capture-get :buffer))
+		(set-buffer (org-capture-get :buffer)))
+	(goto-char (org-capture-get :pos))
+	(when (and (eq (car sacha-org-inbox-target) 'file)
+						 (org-at-heading-p))
+		(open-line 1)))
 
 (with-eval-after-load 'org-capture
 	(defvar sacha-org-inbox-target
@@ -3361,7 +3353,7 @@ Based on `org-link--try-link-store-functions'."
       :preface (load "~/proj/ox-11ty/ox-11ty-autoloads.el" t t)
       :config
       (setq org-html-toplevel-hlevel 3)
-      (setq org-11ty-skip-private-files-regexp "\\(Inbox\\|organizer\\|business\\)\.org\\|gpg$\\|private\\|secret")
+      (setq org-11ty-skip-private-files-regexp "\\(Inbox\\|organizer\\|business\\)\.org\\|gpg$\\|sacha-private\\|sacha-secret\\|\\.emacs\\.secrets\\|\\.env")
       (advice-add 'org-11ty--front-matter :filter-return #'sacha-org-11ty-rewrite-tags))
 ;; 11ty static site generation:1 ends here
 
@@ -4588,7 +4580,7 @@ Each list item should be a group ID."
 
 ;;;###autoload
 (defun sacha-subed-record-title-card-tikz (text)
-  "Make a 1280x720 PNG for TEXT using TikZ and Arial, and insert a subtitle for it."
+  "Make a PNG for TEXT using TikZ and Arial, and insert a subtitle for it."
   (interactive (list (read-string "Text: "
 																	(when (derived-mode-p 'subed-mode)
 																		(string-trim
@@ -4598,6 +4590,8 @@ Each list item should be a group ID."
                             "-"
                             (learn-lang-slugify text)))
          (png-filename (concat base-name ".png"))
+				 (width (subed-record-get-last-property t :width))
+				 (height (subed-record-get-last-property t :height))
          (tex-file (make-temp-file "title-card-" nil ".tex"))
          (pdf-file (concat (file-name-sans-extension tex-file) ".pdf"))
          (temp-dir (file-name-directory tex-file))
@@ -4609,12 +4603,18 @@ Each list item should be a group ID."
 \\setmainfont{Arial}
 \\begin{document}
 \\begin{tikzpicture}
-  \\fill[black] (0,0) rectangle (1280bp, 720bp);
-  \\node[white, text width=1120bp, align=center, font=\\fontsize{70}{84}\\selectfont\\bfseries, execute at begin node={\\hyphenpenalty=10000}]
-    at (640bp, 360bp) {%s};
+  \\fill[black] (0,0) rectangle (%dbp, %dbp);
+  \\node[white, text width=%dbp, align=center, font=\\fontsize{70}{84}\\selectfont\\bfseries, execute at begin node={\\hyphenpenalty=10000}]
+    at (%dbp, %dbp) {%s};
 \\end{tikzpicture}
 \\end{document}"
-                  escaped-text)))
+									width
+									height
+									(* 0.9 width)
+                  (/ width 2)
+									(/ height 2)
+									escaped-text
+									)))
     (unwind-protect
         (progn
           (with-temp-file tex-file
@@ -4626,9 +4626,12 @@ Each list item should be a group ID."
                    (shell-quote-argument temp-dir)
                    (shell-quote-argument tex-file)))
           (shell-command-to-string
-           (format "magick -density 72 %s -resize 1280x720! %s"
+           (format "magick -density 72 %s -resize %dx%d! %s"
                    (shell-quote-argument pdf-file)
-                   (shell-quote-argument png-filename)))))
+                   width
+									 height
+									 (shell-quote-argument png-filename)
+									 ))))
 		(if (file-exists-p png-filename)
 				(progn
 					(dolist (ext '(".tex" ".pdf" ".log" ".aux"))
@@ -4641,6 +4644,90 @@ Each list item should be a group ID."
 												 (concat (subed-subtitle-comment) "\n")
 											 "")
 										 (org-link-make-string (concat "file:" png-filename))))))
+			(error "Could not get file. Might be multiple pages?"))))
+
+;;;###autoload
+(defun sacha-subed-record-qr-card-tikz (text url)
+  "Make a PNG for TEXT using TikZ and Arial, and insert a subtitle for it."
+  (interactive (list (read-string "Text: "
+																	(when (derived-mode-p 'subed-mode)
+																		(string-trim
+																		 (subed-record-remove-directives (or (subed-subtitle-comment)
+																																				 "")))))
+										 (read-string "URL: ")))
+  (let* ((base-name (concat (file-name-sans-extension (buffer-file-name))
+                            "-"
+                            (learn-lang-slugify text)))
+         (png-filename (concat base-name ".png"))
+				 (width (subed-record-get-last-property t :width))
+				 (height (subed-record-get-last-property t :height))
+         (tex-file (make-temp-file "title-card-" nil ".tex"))
+         (pdf-file (concat (file-name-sans-extension tex-file) ".pdf"))
+         (temp-dir (file-name-directory tex-file))
+         (escaped-text (replace-regexp-in-string
+                        "\\([#$%&_{}]\\)" "\\\\\\1" text))
+				 (escaped-url (replace-regexp-in-string
+                       "\\([#$%&_{}]\\)" "\\\\\\1" url))
+         (tex-content
+          (format "\\documentclass[tikz,border=0pt]{standalone}
+\\usepackage{fontspec}
+\\usepackage{fancyqr}
+\\setmainfont{Arial}
+\\begin{document}
+\\begin{tikzpicture}
+  \\fill[black] (0,0) rectangle (%dbp, %dbp);
+  \\node[anchor=center]
+    at (%dbp, %dbp) (qr) {\\fancyqr[width=%dbp]{%s}};
+   \\node[white, text width=%dbp, anchor=south,align=center, font=\\fontsize{70}{84}\\selectfont\\bfseries, execute at begin node={\\hyphenpenalty=10000}]
+    at (qr.north) {%s};
+   \\node[white, text width=%dbp, anchor=north,align=center, font=\\fontsize{45}{50}\\selectfont, execute at begin node={\\hyphenpenalty=10000}]
+    at (qr.south) {%s};
+\\end{tikzpicture}
+\\end{document}"
+									width
+									height
+									(/ width 2)
+									(/ height 2)
+									(if (< width height)
+											(* width 0.8)
+										(* height 0.4))
+									escaped-url
+									(* 0.9 width)
+                  escaped-text
+									(* 0.9 width)
+									(replace-regexp-in-string "https://" "" escaped-url)
+									)))
+		(message "%s" tex-content)
+    (unwind-protect
+        (progn
+          (with-temp-file tex-file
+            (insert tex-content))
+					(when (file-exists-p png-filename)
+						(delete-file png-filename))
+          (shell-command-to-string
+           (format "lualatex -interaction=nonstopmode -output-directory=%s %s"
+                   (shell-quote-argument temp-dir)
+                   (shell-quote-argument tex-file)))
+          (shell-command-to-string
+           (format "magick -density 72 %s -resize x%d! %s"
+                   (shell-quote-argument pdf-file)
+                   ;; width
+									 height
+									 (shell-quote-argument png-filename)
+									 ))))
+		(if (file-exists-p png-filename)
+				(progn
+					(dolist (ext '(".tex" ".pdf" ".log" ".aux"))
+						(let ((f (concat (file-name-sans-extension tex-file) ext)))
+							(when (file-exists-p f)
+								(delete-file f))))
+					(unless (string-match png-filename (or (subed-subtitle-comment) ""))
+						(subed-set-subtitle-comment
+						 (concat (if (subed-subtitle-comment)
+												 (concat (subed-subtitle-comment) "\n")
+											 "")
+										 (org-link-make-string (concat "file:" png-filename)))))
+					(display-buffer (find-file-noselect png-filename)))
 			(error "Could not get file. Might be multiple pages?"))))
 
 ;;;###autoload
@@ -4808,6 +4895,15 @@ Each list item should be a group ID."
   :bind
   (:map subed-mode-map ("C-c C-c" . subed-record-compile-video)))
 ;; Other subtitle code:3 ends here
+
+;; [[file:Sacha.org::#multimedia-subtitles-with-subed-edit-text-fixing-commonly-misrecognized-words-in-dictation-voice-commands-and-regular-text-making-changes-with-substitute-el][Making changes with substitute.el:2]]
+(use-package substitute
+:bind ("C-;" . substitute-target-in-buffer)
+      :config
+      (setq substitute-fixed-letter-case t)
+      (add-hook 'substitute-post-replace-functions #'substitute-report-operation)
+      (add-hook 'substitute-post-replace-functions #'sacha-substitute-save-common-edits))
+;; Making changes with substitute.el:2 ends here
 
 ;; [[file:Sacha.org::#working-with-media][Working with media:1]]
 (use-package waveform :load-path "~/proj/waveform-el" :if sacha-laptop-p :defer t)
@@ -6230,6 +6326,16 @@ _u_pdate      _w_rite Emacs news  _o_rg  _s_creenshot
 (setq browse-url-firefox-program "firefox")
 ;; Web:1 ends here
 
+;; [[file:Sacha.org::#web-etherpad][Etherpad:1]]
+(use-package etherpad
+	:load-path "~/vendor/ethermacs"
+	:commands (etherpad-connect)
+  :config (setq etherpad-default-server "https://pad.emacsconf.org/"
+                etherpad-author-name "Sacha Chua"
+                etherpad-author-colors t
+                etherpad-debug nil))
+;; Etherpad:1 ends here
+
 ;; [[file:Sacha.org::#web-open-link-in-buffer][Open link in buffer:1]]
 (defvar sacha-search-url-regexp "\\(news\\(post\\)?:\\|mailto:\\|file:\\|\\(ftp\\|https?\\|telnet\\|gopher\\|gemini\\|www\\|wais\\)://\\)")
 
@@ -6337,7 +6443,6 @@ Based on https://karthinks.com/software/even-more-batteries-included-with-emacs/
 	 "spookfox"
 	 :complete #'sacha-org-spookfox-complete
 	 :insert-description #'sacha-org-link-insert-description))
-
 ;; Link to current webpage from Spookfox:2 ends here
 
 ;; [[file:Sacha.org::#spookfox-babel][Running the current Org Mode Babel Javascript block from Emacs using Spookfox:5]]
@@ -6600,6 +6705,12 @@ Based on https://karthinks.com/software/even-more-batteries-included-with-emacs/
 					(short :default-height 300)
 					)))
 ;; Mode for streaming:3 ends here
+
+;; [[file:Sacha.org::*Setting up a demo system][Setting up a demo system:1]]
+
+(defun sacha-demo-emacs ()
+	"Start an Emacs with my demo config.")
+;; Setting up a demo system:1 ends here
 
 ;; [[file:Sacha.org::#streaming-display-large-text-and-maybe-qr-code][Display large text (and maybe QR code?):1]]
 (defun sacha-stream-calculate-fit-to-width-height (str &optional face)
@@ -7071,7 +7182,7 @@ When called interactively, insert at point."
 			text)))
 ;; Insert an Org Mode link to an upcoming YouTube broadcast:1 ends here
 
-;; [[file:Sacha.org::*Large language models and AI][Large language models and AI:1]]
+;; [[file:Sacha.org::#large-language-models-and-ai][Large language models and AI:1]]
 (require 'llm)
 (require 'llm-ollama)
 ;;;###autoload

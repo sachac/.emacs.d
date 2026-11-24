@@ -191,11 +191,28 @@ Requires pdftk."
 	(insert-file-contents file))
 
 ;;;###autoload
+(defun sacha-replace-with-latest-download-and-save (&optional file)
+	"Replace file contents with latest download."
+	(interactive (list (if current-prefix-arg
+												 (read-file-name "File: " (concat sacha-download-dir "/")))))
+	(setq file (or file (sacha-latest-file sacha-download-dir)))
+	(sacha-replace-with-latest-download file)
+	(save-buffer))
+
+;;;###autoload
 (defun sacha-replace-with-clipboard ()
   "Replace file contents with clipboard."
   (interactive)
 	(erase-buffer)
 	(yank))
+
+;;;###autoload
+(defun sacha-replace-with-clipboard-and-save ()
+  "Replace file contents with clipboard."
+  (interactive)
+	(erase-buffer)
+	(yank)
+	(save-buffer))
 ;; Replace with latest download:1 ends here
 
 ;; [[file:../Sacha.org::#navigation-c-g-improvement][C-g improvement:1]]
@@ -360,6 +377,7 @@ From https://code.tecosaur.net/tec/emacs-config/commit/1e6e64991e"
 ;; Expand:4 ends here
 
 ;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-save-frame-reference][Save frame reference:1]]
+(defvar sacha-vad-asr-process)
   (defvar sacha-active-frame nil
   "The current non-emacsclient frame.")
   (defvar sacha-ignore-frame nil "Non-nil means ignore this frame.")

@@ -26,6 +26,9 @@
 ;;
 ;; Related EmacsConfig sections:
 ;;
+;; - Find current page in the buffer
+;;   https://sachachua.com/dotemacs#web-spookfox-find-current-page-in-the-buffer
+;;
 ;; - Link to current webpage from Spookfox
 ;;   https://sachachua.com/dotemacs#web-spookfox-link-to-current-webpage-from-spookfox
 ;;
@@ -47,6 +50,20 @@
 ;;; Code:
 
 
+
+;; [[file:../Sacha.org::#web-spookfox-find-current-page-in-the-buffer][Find current page in the buffer:1]]
+;;;###autoload
+(defun sacha-spookfox-find-link ()
+  "Look for the current link in the buffer.
+If not found, report the error and stay at the current position."
+  (interactive)
+	(let ((pos (point))
+				(url (spookfox-js-injection-eval-in-active-tab "window.location.href" t)))
+		(goto-char (point-min))
+		(unless (re-search-forward (regexp-quote url) nil t)
+			(goto-char pos)
+			(error "%s not found" url))))
+;; Find current page in the buffer:1 ends here
 
 ;; [[file:../Sacha.org::#web-spookfox-link-to-current-webpage-from-spookfox][Link to current webpage from Spookfox:1]]
 ;;;###autoload

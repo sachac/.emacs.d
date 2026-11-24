@@ -26,6 +26,9 @@
 ;;
 ;; Related EmacsConfig sections:
 ;;
+;; - Starting up
+;;   https://sachachua.com/dotemacs#starting-up
+;;
 ;; - Emacslisten
 ;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-emacslisten
 ;;
@@ -50,12 +53,20 @@
 ;; - Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere
 ;;   https://sachachua.com/dotemacs#multimedia-whisper
 ;;
+;; - Find current page in the buffer
+;;   https://sachachua.com/dotemacs#web-spookfox-find-current-page-in-the-buffer
+;;
 ;; - Laser pointer
 ;;   https://sachachua.com/dotemacs#streaming-and-videos-laser-pointer
 ;;
 ;;; Code:
 
 
+
+;; [[file:../Sacha.org::#starting-up][Starting up:3]]
+(require 'phony)
+(eval-when-compile (require 'phony))
+;; Starting up:3 ends here
 
 ;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-emacslisten][Emacslisten:1]]
 (require 'phony-parser)
@@ -78,6 +89,7 @@
 	"Evaluate SENTENCE.
 Throw 'not-parsed if not parsed.
 Based on `phony-test--evaluate'."
+	(interactive "MText: ")
 	(let ((parses (phony-parser--parse-utterance sentence)))
 		(unless parses
 			(signal 'sacha-phony-not-parsed sentence))
@@ -379,9 +391,6 @@ Set `learn-lang-language' and `learn-lang-tts-function' as needed."
 ;; Create Org tasks:3 ends here
 
 ;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-emacslisten-speech-shortcuts][Speech shortcuts with phony:1]]
-(require 'phony)
-(eval-when-compile (require 'phony))
-
 (phony-defun undo ("undo") (undo))
 (phony-defun redo ("redo") (undo-redo))
 (phony-defun winner ("winner") (winner-undo))
@@ -626,7 +635,18 @@ Set `learn-lang-language' and `learn-lang-tts-function' as needed."
 		(speech-input-vad-stop))
 	(sacha-whisper-audio-feedback (if state "on" "off")))
 
+(phony-defun emoji ("emoji" phrase)
+	"Insert the named emoji."
+	(setq unread-command-events
+				(listify-key-sequence
+				 (concat
+					(replace-regexp-in-string "'" " "
+																		(sacha-phony-parser--sanitize phrase))
+					(kbd "RET"))))
+	(let ((vertico-sort-function 'vertico-sort-length-alpha))
+    (call-interactively #'emoji-search)))
 
+;;
 ;; implement up/down five lines / sentences / paragraphs
 ;; Speech shortcuts with phony:1 ends here
 
@@ -875,7 +895,7 @@ NUMBER-STRING is parsed by `string-to-number'."
   (replace-regexp-in-string "[-,\\.!?:]" "" (downcase s)))
 ;; Numbers in French:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:10]]
+;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:11]]
 (eval-when-compile (require 'phony))
 (require 'phony)
 
@@ -899,7 +919,21 @@ NUMBER-STRING is parsed by `string-to-number'."
 	"Set the voice cursor to the clocked task."
 	(sacha-whisper-use-currently-clocked-task)
 	(sacha-whisper-audio-feedback "Clock."))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:10 ends here
+;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:11 ends here
+
+;; [[file:../Sacha.org::#web-spookfox-find-current-page-in-the-buffer][Find current page in the buffer:2]]
+;;;###autoload
+(defun sacha-spookfox-find-link ()
+  "Look for the current link in the buffer.
+If not found, report the error and stay at the current position."
+  (interactive)
+	(let ((pos (point))
+				(url (spookfox-js-injection-eval-in-active-tab "window.location.href" t)))
+		(goto-char (point-min))
+		(unless (re-search-forward (regexp-quote url) nil t)
+			(goto-char pos)
+			(error "%s not found" url))))
+;; Find current page in the buffer:2 ends here
 
 ;; [[file:../Sacha.org::#streaming-and-videos-laser-pointer][Laser pointer:2]]
 ;(with-eval-after-load 'phony

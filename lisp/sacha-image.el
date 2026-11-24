@@ -671,8 +671,9 @@ Items are returned in this hierarchy: area, paragraph, line, word."
 (defvar sacha-image-ocr-cache t "Non-nil means save HOCR results beside the file.")
 (defun sacha-image-ocr-with-tesseract (filename)
   "Use Tesseract to analyze FILENAME.
-Items are returned in this hierarchy: area, paragraph, line, word."
-  (interactive)
+Items are returned in this hierarchy: area, paragraph, line, word.
+When called interactively, insert just the text."
+  (interactive (list (read-file-name "Image: ")))
 	(let* ((hocr-filename (concat (file-name-sans-extension filename) ".hocr"))
 				 (dom
 					(with-temp-buffer
@@ -685,8 +686,12 @@ Items are returned in this hierarchy: area, paragraph, line, word."
 							(when sacha-image-ocr-cache
 								(write-region (point-min) (point-max)
 															hocr-filename)))
-						(libxml-parse-html-region))))
-		(sacha-image-ocr-tesseract-parse-hocr dom)))
+						(libxml-parse-html-region)))
+				 (results (sacha-image-ocr-tesseract-parse-hocr dom)))
+		(when (called-interactively-p)
+			(sacha-image-ocr-tesseract-insert-formatted-text
+			 results))
+		results))
 
 ;;;###autoload
 (defun sacha-image-insert-text-of-latest-screenshot ()
@@ -694,6 +699,52 @@ Items are returned in this hierarchy: area, paragraph, line, word."
   (interactive)
 	(sacha-image-ocr-tesseract-insert-formatted-text
 	 (sacha-image-ocr-with-tesseract (sacha-latest-file sacha-recordings-dir "\\.png"))))
+
+;;;###autoload
+(defun sacha-screenshot-and-insert-text ()
+  "Take a screenshot, then insert the text."
+  (interactive)
+	(sacha-image-ocr-tesseract-insert-formatted-text
+	 (sacha-image-ocr-with-tesseract (sacha-screenshot))))
+
+;;;###autoload
+(defun sacha-screenshot-and-select-text-line ()
+  "Take a screenshot, then select a line to insert."
+  (interactive)
+	(let ((screenshot (sacha-screenshot-current-screen)))
+		(sit-for 0.3)
+		(insert
+		 (consult--read
+			(split-string
+			 (with-temp-buffer
+				 (sacha-image-ocr-tesseract-insert-formatted-text
+					(sacha-image-ocr-with-tesseract screenshot))
+				 (buffer-string))
+			 "\n")
+			:prompt "Line: "))))
+
+;;;###autoload
+(defun sacha-subed-mpv-ocr-and-select-line ()
+  "Take a screenshot, then insert one line of the text."
+  (interactive)
+	(let ((screenshot (sacha-mpv-screenshot)))
+		(sit-for 0.5)
+		(insert
+		 (consult--read
+			(split-string
+			 (with-temp-buffer
+				 (sacha-image-ocr-tesseract-insert-formatted-text
+					(sacha-image-ocr-with-tesseract screenshot))
+				 (buffer-string))
+			 "\n")
+			:prompt "Line: "))))
+
+;;;###autoload
+(defun sacha-subed-mpv-ocr-and-select-line-as-comment ()
+  "Take a screenshot, then insert one line of the text."
+  (interactive)
+	(comment-dwim nil)
+	(sacha-subed-mpv-ocr-and-select-line))
 
 ;;;###autoload
 (defun sacha-image-ocr-tesseract-as-buffer (filename)

@@ -115,288 +115,6 @@
 	text)
 ;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:5 ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:7]]
-(defcustom sacha-whisper-mode 'all
-	"Type of recognition."
-	:type '(choice
-					(const :tag "Commands and dictation" 'all)
-					(const :tag "Commands only, no insertion" 'commands)
-					(const :tag "Only dictation, ignore most commands" 'dictation-focus)
-					(const :tag "Sleep" 'sleep))
-	:group 'sacha)
-
-(defvar sacha-whisper-last-annotation nil "Last annotation so we can skip duplicates.")
-(defvar sacha-whisper-skip-annotation nil)
-(defvar sacha-whisper-target-markers nil "List of markers to send text to.")
-(defvar sacha-whisper-one-sentence-per-line t "Non-nil means split text onto separate lines.")
-
-(defun sacha-whisper-process-commands (text)
-	"Process commands unless set otherwise."
-	(if (member sacha-whisper-mode '(dictation-focus sleep))
-			text
-		(and text (speech-input-commands-process (speech-input-phony-process text)))))
-
-(defvar sacha-whisper-mode-indicator "" "Indicates `sacha-whisper-mode' or `sacha-whisper-sleep'.
-Add to mode line with
-(add-to-list 'mode-line-front-space '(:eval sacha-whisper-mode-indicator))")
-
-(defvar sacha-whisper-mode-indicators
-	'((all . "✓")
-		(commands . "📋")
-		(dictation . "👂")
-		(dictation-focus . "💬")
-		(kebab . "-"))
-	"Indicators.")
-
-(defvar sacha-whisper-sleep nil "Non-nil means ignore most of the input.")
-
-(defvar sacha-whisper-mode-changes (make-ring 5)
-	"A ring of the form ((timestamp mode sleep) ...).
-This helps figure out whether a text event
-was started when it was sleeping, in command mode,
-or in dictation mode.")
-
-(defun sacha-whisper-effective-mode-at-timestamp (timestamp-seconds)
-  "Return the effective state at TIMESTAMP-SECONDS."
-	(or
-	 (if timestamp-seconds
-			 (seq-find (lambda (o)
-									 (< (car o) timestamp-seconds))
-								 (ring-elements sacha-whisper-mode-changes))
-		 (ring-ref sacha-whisper-mode-changes 0))
-	 (list nil sacha-whisper-mode sacha-whisper-sleep)))
-
-(defun sacha-whisper-set-filter-mode (type sleep)
-	"Set the filter mode to TYPE and the sleep mode to SLEEP."
-	(when type (setq sacha-whisper-mode type))
-	(setq sacha-whisper-sleep sleep)
-	(setq sacha-whisper-mode-indicator
-				(if sacha-whisper-sleep
-						"💤"
-					(alist-get sacha-whisper-mode sacha-whisper-mode-indicators)))
-	(ring-insert sacha-whisper-mode-changes (list (* (float-time) 1000.0) type sleep)))
-
-(defun sacha-whisper-filter-mode (text)
-	"Discard, process, or modify TEXT based on `sacha-whisper-mode'.
-
-These commands get processed regardless of the mode:
-- continuous: use voice activity detection
-- manual: rely on the keyboard shortcut to indicate the start and stop of speech
-- wake up / dictation: process both dictation and commands
-- commands / drive: process only commands
-- dictation focus: treat all speech as dictation except for these essential commands, which you can dictate by prepending \"insert\"
-- kebab / skewer: put dashes between words and don't break onto lines.
-- over: toggle between listening for things and listening only for essential commands
-- sleep / all done: listen only for essential commands
-
-\"chat\" at the start ignores the rest of the utterance.
-\"over\" and \"scratch that\" gets processed at the end of any utterance.
-\"panic\" kills OBS.
-"
-	(let* ((state (and text
-										 (sacha-whisper-effective-mode-at-timestamp
-											(get-text-property 0 'start_ts text))))
-				 (mode (elt state 1))
-				 (sleep (elt state 2)))
-		(when text
-			(pcase (sacha-phony-parser--sanitize text)
-				("continuous"
-				 (speech-input-vad-start)
-				 (setq text nil))
-				("manual"
-				 (speech-input-vad-stop)
-				 (setq text nil))
-				((or "wake up" "dictation")
-				 (sacha-whisper-set-filter-mode 'all nil)
-				 (setq text nil))
-				((or "commands" "drive")
-				 (sacha-whisper-audio-feedback "command mode")
-				 (sacha-whisper-set-filter-mode 'commands nil)
-				 (setq text nil))
-				((or "only dictation" "dictation focus")
-				 (sacha-whisper-audio-feedback "dictation focus")
-				 (sacha-whisper-set-filter-mode 'dictation-focus nil)
-				 (setq text nil))
-				((or "kebab" "skewer")
-				 (sacha-whisper-audio-feedback "kebab mode")
-				 (sacha-whisper-set-filter-mode 'kebab nil)
-				 (setq text nil))
-				("panic"
-				 (sacha-obs-panic))
-				("over"
-				 (sacha-whisper-set-filter-mode nil (not sacha-whisper-sleep))
-				 (setq text nil)
-				 (if sacha-whisper-sleep
-						 (sacha-whisper-audio-feedback "bye")
-					 (sacha-whisper-audio-feedback "hi")))
-				((or "sleep" "all done")
-				 (sacha-whisper-set-filter-mode nil t)
-				 (setq text nil))
-				(_
-				 (cond
-					((string-match "\\`\\(so\\|anyway\\)?[\\.?! ]*chat\\>" text)
-					 (setq text nil))
-					((string-match "\\<\\(scratch that\\)[\\.?! ]*$" text)
-					 (setq text nil))
-					((string-match "\\<\\(over\\)[\\.?! ]*$" text)
-					 (sacha-whisper-set-filter-mode nil (not sacha-whisper-sleep))
-					 (setq text
-								 (if sacha-whisper-sleep
-										 nil
-									 (replace-match "" nil nil text 1)))
-					 (if sacha-whisper-sleep
-							 (sacha-whisper-audio-feedback "bye")
-						 (sacha-whisper-audio-feedback "hi")))))))
-		(when sleep
-			(setq text nil)) ;; Filter based on sleep or commands
-		(when (eq mode 'commands)
-			(unless (and text
-									 (or (phony-parser--parse-utterance text)
-											 (speech-input-commands-find text)))
-				(setq text nil))))
-	text)
-
-(defvar sacha-whisper-voice-region-overlay nil "Overlay highlighting current speech context.")
-(defvar sacha-whisper-voice-region-show-overlay t "Non-nil means highlight current speech context.")
-(defface sacha-whisper-voice-region-face '((t :underline t))
-	"Face for current dictated region.")
-
-;;;###autoload
-(defun sacha-whisper-insert (text)
-	"Insert TEXT at point, or at `sacha-whisper-target-markers'."
-	(let ((markers
-				 (cond
-					((null sacha-whisper-target-markers)
-					 (list whisper--marker)) ; current point where whisper was started
-					((listp sacha-whisper-target-markers)
-					 sacha-whisper-target-markers)
-					((markerp sacha-whisper-target-markers)
-					 (list sacha-whisper-target-markers))))
-				(orig-marker (point-marker))
-				(orig-buffer (current-buffer)))
-		(when text
-			(when sacha-whisper-target-markers
-				(setq sacha-whisper-target-markers
-							(seq-filter #'marker-buffer sacha-whisper-target-markers))
-				(unless sacha-whisper-target-markers (sacha-whisper-clear-markers)))
-			(when (eq sacha-whisper-mode 'kebab)
-				(setq text
-							(replace-regexp-in-string
-							 "-$" ""
-							 (downcase (replace-regexp-in-string "[,\\. ]+" "-" text)))))
-			(mapcar (lambda (marker)
-								(with-current-buffer (or (and marker (marker-buffer marker)) (current-buffer))
-									(save-restriction
-										(widen)
-										(when (and marker
-															 (marker-position marker)
-															 (marker-buffer marker))
-											(goto-char marker))
-										(when (and (derived-mode-p 'org-mode) (org-at-drawer-p))
-											(insert "\n"))
-										;; I want to change the overlay if we move to a different point or if we move to a different buffer.
-										(when (and sacha-whisper-voice-region-show-overlay
-															 (not
-																(and (overlayp sacha-whisper-voice-region-overlay)
-																		 (equal (overlay-buffer sacha-whisper-voice-region-overlay)
-																						(current-buffer))
-																		 (<=
-																			(overlay-start sacha-whisper-voice-region-overlay) (point))
-																		 (>=
-																			(overlay-end sacha-whisper-voice-region-overlay) (point))
-																		 )))
-											(when (overlayp sacha-whisper-voice-region-overlay)
-												(delete-overlay sacha-whisper-voice-region-overlay))
-											(setq sacha-whisper-voice-region-overlay
-														(make-overlay (point) (point) nil nil t))
-											(overlay-put sacha-whisper-voice-region-overlay
-																	 'voice-region t)
-											(overlay-put sacha-whisper-voice-region-overlay
-																	 'face
-																	 'sacha-whisper-voice-region-face))
-										(when (and sacha-whisper-one-sentence-per-line
-															 (not (eq sacha-whisper-mode 'kebab))
-															 (not (looking-back "^\\(\\**\\| *-*\\| *;+ *\\) *\\|\"\\|;; *" (line-beginning-position))))
-											(if (and (derived-mode-p 'org-mode)
-															 (org-element-lineage (org-element-context) '(item plain-list)))
-													(unless (<= (save-excursion
-																				(skip-chars-backward " \t\n")
-																				(point))
-																			(or (org-element-contents-begin (org-element-context))
-																					most-positive-fixnum))
-														(org-return))
-												(comment-indent-new-line)))
-										(if (and sacha-whisper-one-sentence-per-line
-														 (not (eq sacha-whisper-mode 'kebab)))
-												(seq-map-indexed
-												 (lambda (line i)
-													 (when (> i 0)
-														 (if (and (derived-mode-p 'org-mode)
-																			(org-element-lineage (org-element-context) '(item plain-list)))
-																 (org-return)
-															 (comment-indent-new-line)))
-													 (insert line))
-												 (split-string
-													(with-temp-buffer
-														(insert text)
-														(goto-char (point-min))
-														(let ((fill-column most-positive-fixnum))
-															(fill-paragraph-semlf))
-														(buffer-string))
-													"\n"))
-											(whisper--insert-text
-											 (concat
-												(if (looking-back "[ \t\n]\\|^")
-														""
-													" ")
-												text)))
-										(when (and sacha-whisper-voice-region-show-overlay
-															 (overlayp sacha-whisper-voice-region-overlay))
-											(overlay-put sacha-whisper-voice-region-overlay
-																	 'evaporate
-																	 t))
-										(when (and
-													 marker
-													 (marker-position marker)
-													 (marker-buffer marker))
-											(move-marker marker (point))) ;; Move the marker forward here
-										)))
-							markers)
-			(when sacha-whisper-target-markers
-				(goto-char orig-marker)
-				(set-marker orig-marker nil))
-			nil)))
-
-;; what if I move over here?
-;; Oh yeah.
-;; I want that to be moved.
-;; okay, so if I move to a different area of my buffer and I start
-;; Talking, I want the overlay.
-;; To shift to this new place.
-;; So really what I need here is I wanted to check whether we're in the same buffer and if my point.
-;; Point.
-;; Is within the overlay.
-;; Oh, which also tells me that I need to put, um
-;; So I need to s check at the point to see within the the overlay.
-;; And there's probably an easy way to do this.
-;; Hands at no.
-;; I could do overlays at the point.
-;; I guess so.
-;; Or I could check the start in the end.
-
-
-;; This is a test.
-;; Hey.
-;; Yeah, is that an underline?
-;; That's very cool.
-;; All right.
-;; So now that I have the current stuff.
-;; In an underline.
-;; I can then get the text of the current overlay.
-;; And I can pass that very right thing.
-;; But first I need to figure out when I want it to stop being underlined.
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:7 ends here
-
 ;; [[file:../Sacha.org::sacha-whisper-maybe-type][sacha-whisper-maybe-type]]
 ;;;###autoload
 (defun sacha-whisper-maybe-type (text)
@@ -412,7 +130,7 @@ Add this function to `whisper-insert-text-at-point'."
 			nil)))
 ;; sacha-whisper-maybe-type ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:11]]
+;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:12]]
 ;;;###autoload
 (defun sacha-whisper-clear-markers ()
 	(interactive)
@@ -436,9 +154,9 @@ Add this function to `whisper-insert-text-at-point'."
 	(interactive (list current-prefix-arg))
 	(sacha-whisper-clear-markers)
 	(whisper-run))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:11 ends here
+;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:12 ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:13]]
+;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:14]]
 ;;;###autoload
 (defun sacha-whisper-jump-to-marker ()
 	(interactive)
@@ -535,15 +253,15 @@ Add this function to `whisper-insert-text-at-point'."
 					 (set-window-configuration config)
 					 (message "Copied: %s" text))
 				 text config))))))))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:13 ends here
+;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:14 ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:15]]
+;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:16]]
 ;;;###autoload
 (defun sacha-whisper-org-clear-saved-annotation ()
 (setq sacha-whisper-org-last-annotation nil))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:15 ends here
+;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:16 ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:16]]
+;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:17]]
 (defvar sacha-whisper-notes "~/sync/stream/narration.org")
 ;;;###autoload
 (defun sacha-whisper-save-to-file (text)
@@ -555,9 +273,9 @@ Add this function to `whisper-insert-text-at-point'."
 	(save-buffer)
 	(run-at-time 0.5 nil (lambda (text) (message "Saved to file: %s" text)) text)))
     text))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:16 ends here
+;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:17 ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:17]]
+;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:18]]
 ;;;###autoload
 (defun sacha-save-to-kill-ring-after-current (text)
   "Save TEXT to the kill ring, but not at the top spot."
@@ -568,15 +286,15 @@ Add this function to `whisper-insert-text-at-point'."
 	  (push temp kill-ring))
       (kill-new text)))
   text)
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:17 ends here
+;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:18 ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:18]]
+;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:19]]
 ;;;###autoload
 (defun sacha-whisper-redo ()
   (interactive)
   (setq whisper--marker (point-marker))
   (whisper--transcribe-audio))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:18 ends here
+;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:19 ends here
 
 ;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-emacs-and-whisper-el-trying-out-different-speech-to-text-backends-and-models][Emacs and whisper.el: Trying out different speech-to-text backends and models:1]]
 (defvar sacha-whisper-url-format "http://%s:%d/transcribe")

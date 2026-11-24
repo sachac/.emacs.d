@@ -645,7 +645,8 @@ If WORD-TIMING is non-nil, include word-level timestamps."
 		(mpv--enqueue `(screenshot-to-file ,file ,flags) #'ignore)
 		(when (called-interactively-p 'any)
 			(kill-new file)
-			(message "%s" file))))
+			(message "%s" file))
+		file))
 
 ;;;###autoload
 (defun sacha-delete-latest-recording ()

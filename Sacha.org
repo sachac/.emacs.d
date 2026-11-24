@@ -196,6 +196,13 @@ Memoize is handy for improving the performance when I use slow functions multipl
 (use-package memoize)
 #+end_src
 
+I use [[dotemacs:whisper-insert-text-at-point-functions][phony]] to define voice commands. =phony-defun= is a macro, so let's make sure that it's loaded before lisp/sacha-phony.el is compiled.
+
+#+begin_src emacs-lisp :tangle lisp/sacha-phony.el
+(require 'phony)
+(eval-when-compile (require 'phony))
+#+end_src
+
 ** Emacs initialization
 :PROPERTIES:
 :CUSTOM_ID: emacs-initialization

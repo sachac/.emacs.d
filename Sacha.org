@@ -3709,31 +3709,7 @@ Inspired by https://github.com/oantolin/emacs-config
  ("_" . calc-grab-sum-across)
  (" " . delete-whitespace-rectangle)))
 #+end_src
-** Substitution
-:PROPERTIES:
-:CUSTOM_ID: navigation-substitution
-:END:
 
-#+begin_src emacs-lisp
-(defvar sacha-substitute-changes nil "List of changes made with substitute.")
-
-(defun sacha-substitute-save-common-edits (target sub count scope)
-	"Keep track of changes so I can add them to `sacha-subed-common-edits'."
-	(when (and (derived-mode-p 'text-mode)
-						 (not (string-match "SPEAKER_" target)))
-		(customize-save-variable
-		 'sacha-subed-common-edits
-		 (cons (list sub target)
-					 sacha-subed-common-edits))))
-#+end_src
-#+begin_src emacs-lisp
-(use-package substitute
-:bind ("C-;" . substitute-target-in-buffer)
-      :config
-      (setq substitute-fixed-letter-case t)
-      (add-hook 'substitute-post-replace-functions #'substitute-report-operation)
-      (add-hook 'substitute-post-replace-functions #'sacha-substitute-save-common-edits))
-#+end_src
 ** Expand region
 :PROPERTIES:
 :CUSTOM_ID: navigation-expand-region
@@ -33747,68 +33723,55 @@ This tidbit displays a buffer with the text of the subtitles so that I can quick
 	:type '(repeat (choice string
 												 (repeat string))))
 #+end_src
-#+begin_src emacs-lisp :tangle lisp/sacha-subed.el
-;;;###autoload
-(defun sacha-subed-add-common-edit (beg end replacement)
-	"Add this word to the misrecognized words."
-	(interactive
-	 (let ((beg (if (region-active-p) (min (point) (mark))
-								(skip-syntax-backward "w")
-								(point)))
-				 (end (if (region-active-p) (max (point) (mark))
-								(save-excursion (forward-word 1) (point)))))
-		 (list beg end
-					 (completing-read
-						(format "Replacement (%s): " (buffer-substring beg end))
-						(mapcar (lambda (o) (if (stringp o) o (car o))) sacha-subed-common-edits)))))
-	(customize-set-variable
-	 'sacha-subed-common-edits
-	 (cond
-		((member replacement sacha-subed-common-edits)
-		 (cons (list replacement (buffer-substring-no-properties beg end))
-					 (delete replacement sacha-subed-common-edits)))
-		((assoc replacement sacha-subed-common-edits)
-		 (setcdr (assoc replacement sacha-subed-common-edits)
-						 (append (list replacement) (cdr (assoc replacement sacha-subed-common-edits))))
-		 sacha-subed-common-edits)
-		(t
-		 (push (list replacement (buffer-substring-no-properties beg end))
+***** Making changes with substitute.el
+:PROPERTIES:
+:CUSTOM_ID: multimedia-subtitles-with-subed-edit-text-fixing-commonly-misrecognized-words-in-dictation-voice-commands-and-regular-text-making-changes-with-substitute-el
+:END:
+I like using [[https://protesilaos.com/emacs/substitute][Prot's substitute.el]].
+I bind ~substitute-target-in-buffer~ to ~C-;~ . I can either replace the current word or select
+a couple of words if I think I need to be more specific.
+I ignore "SPEAKER_..." because then I can use the same shortcut to easily change speaker identification in transcripts.
+
+#+begin_src emacs-lisp :tangle lisp/sacha-common-edits.el
+(defvar sacha-substitute-save-changes "SPEAKER_"
+	"Non-nil means save changes to `sacha-subed-common-edits'.
+If this is a string, it is treated as a regular expression, and only
+strings that do NOT match this regular expression will get saved.
+If this is a function, call it with the target string. It should return
+non-nil if the substitution should be saved.")
+
+(defun sacha-substitute-save-common-edits (target sub count scope)
+	"Keep track of changes so I can add them to `sacha-subed-common-edits'."
+	(when (cond
+				 ((functionp sacha-substitute-save-changes)
+					(funcall sacha-substitute-save-changes target))
+				 ((stringp sacha-substitute-save-changes)
+					(not (string-match sacha-substitute-save-changes target)))
+				 (t
+					sacha-substitute-save-changes))
+		(customize-save-variable
+		 'sacha-subed-common-edits
+		 (cons (list sub target)
 					 sacha-subed-common-edits))))
-	(delete-region beg end)
-	(insert replacement))
+#+end_src
+#+begin_src emacs-lisp
+(use-package substitute
+:bind ("C-;" . substitute-target-in-buffer)
+      :config
+      (setq substitute-fixed-letter-case t)
+      (add-hook 'substitute-post-replace-functions #'substitute-report-operation)
+      (add-hook 'substitute-post-replace-functions #'sacha-substitute-save-common-edits))
+#+end_src
 
-;;;###autoload
-(defun sacha-subed-find-next-fix-point ()
-  (when (re-search-forward
-         (format "\\_<\\(%s\\)\\_>"
-                 (downcase
-                  (string-join
-									 (seq-mapcat
-										(lambda (o)
-											(if (listp o)
-													(if (string= (car o) "") (cdr o) o)
-												(list o)))
-										sacha-subed-common-edits)
-									 "\\|")))
-         nil t)
-    (goto-char (match-beginning 0))
-    (seq-find
-		 (lambda (o)
-       (if (listp o)
-           (seq-find (lambda (s)
-											 (save-match-data
-												 (string-match
-													(format "\\_<%s\\>" (downcase s))
-													(downcase (match-string 0))))) o)
-         (string= (downcase o) (downcase (match-string 0)))))
-     sacha-subed-common-edits)))
+~customize-save-variable~ is in charge of saving the changes after I replace something with susbtitute.el.
+If I want to remove or edit entries, I can use ~M-x customize-variable~ to change ~sacha-subed-common-edits~.
+***** Correcting the errors
+:PROPERTIES:
+:CUSTOM_ID: multimedia-subtitles-with-subed-edit-text-fixing-commonly-misrecognized-words-in-dictation-voice-commands-and-regular-text-correcting-the-errors
+:END:
+Then I have some functions that make the changes automatically or interactively.
 
-;;;###autoload
-(defun sacha-subed-fix-common-error ()
-  (interactive)
-  (let ((entry (sacha-subed-find-next-fix-point)))
-    (replace-match (if (listp entry) (car entry) entry) t t)))
-
+#+begin_src emacs-lisp :tangle lisp/sacha-common-edits.el
 ;;;###autoload
 (defun sacha-subed-fix-common-errors ()
   (interactive )
@@ -33845,7 +33808,87 @@ This tidbit displays a buffer with the text of the subtitles so that I can quick
 		(goto-char (point-min))
 		(sacha-subed-fix-common-errors)
 		(buffer-string)))
+
+;;;###autoload
+(defun sacha-subed-find-next-fix-point ()
+  (when (re-search-forward
+         (format "\\_<\\(%s\\)\\_>"
+                 (downcase
+                  (string-join
+									 (seq-mapcat
+										(lambda (o)
+											(if (listp o)
+													(if (string= (car o) "") (cdr o) o)
+												(list o)))
+										sacha-subed-common-edits)
+									 "\\|")))
+         nil t)
+    (goto-char (match-beginning 0))
+    (seq-find
+		 (lambda (o)
+       (if (listp o)
+           (seq-find (lambda (s)
+											 (save-match-data
+												 (string-match
+													(format "\\_<%s\\>" (downcase s))
+													(downcase (match-string 0))))) o)
+         (string= (downcase o) (downcase (match-string 0)))))
+     sacha-subed-common-edits)))
+
+;;;###autoload
+(defun sacha-subed-fix-common-error ()
+  (interactive)
+  (let ((entry (sacha-subed-find-next-fix-point)))
+    (replace-match (if (listp entry) (car entry) entry) t t)))
 #+end_src
+
+Then I can call ~sacha-subedf-fix-common-errors-in-text~ from my [[dotemacs:multimedia-whisper][whisper-insert-text-at-point]] functions, and
+~sacha-subed-fix-common-errors-from-start~ from [[dotfun:sacha-stream-prepare-transcript-for-editing][sacha-stream-prepare-transcript-for-editing]].
+***** Other ways to define the correction
+:PROPERTIES:
+:CUSTOM_ID: multimedia-subtitles-with-subed-edit-text-fixing-commonly-misrecognized-words-in-dictation-voice-commands-and-regular-text-other-ways-to-define-the-correction
+:END:
+Here's another function to define a correction if you don't want to use substitute.el.
+
+#+begin_src emacs-lisp :tangle lisp/sacha-common-edits.el
+;;;###autoload
+(defun sacha-subed-add-common-edit (beg end replacement)
+	"Add this word to the misrecognized words."
+	(interactive
+	 (let ((beg (if (region-active-p) (min (point) (mark))
+								(skip-syntax-backward "w")
+								(point)))
+				 (end (if (region-active-p) (max (point) (mark))
+								(save-excursion (forward-word 1) (point)))))
+		 (list beg end
+					 (completing-read
+						(format "Replacement (%s): " (buffer-substring beg end))
+						(mapcar (lambda (o) (if (stringp o) o (car o))) sacha-subed-common-edits)))))
+	(customize-set-variable
+	 'sacha-subed-common-edits
+	 (cond
+		((member replacement sacha-subed-common-edits)
+		 (cons (list replacement (buffer-substring-no-properties beg end))
+					 (delete replacement sacha-subed-common-edits)))
+		((assoc replacement sacha-subed-common-edits)
+		 (setcdr (assoc replacement sacha-subed-common-edits)
+						 (append (list replacement) (cdr (assoc replacement sacha-subed-common-edits))))
+		 sacha-subed-common-edits)
+		(t
+		 (push (list replacement (buffer-substring-no-properties beg end))
+					 sacha-subed-common-edits))))
+	(delete-region beg end)
+	(insert replacement))
+#+end_src
+
+At some point, I really should abstract this out to its own package, because it's just so useful.
+Other people have actually managed to get it to work, which is always a nice milestone.
+Anyway, here it is, in case it's helpful for you too!
+
+*** Substitution
+:PROPERTIES:
+:CUSTOM_ID: navigation-substitution
+:END:
 
 *** Working with media
 :PROPERTIES:

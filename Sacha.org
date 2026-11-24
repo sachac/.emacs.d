@@ -1,6 +1,8 @@
 # [[elisp:sacha-emacs-export][Export this file asynchronously]]
 # [[elisp:(let ((sacha-org-export-warning-regexp nil)) (sacha-emacs-export 'sync))][Export this file synchronously]]
-# [[elisp:(let ((sacha-org-export-warning-regexp nil)) (org-export-to-file 'html "index.html"))][Export just the HTML]]
+# [[elisp:(let ((sacha-org-export-warning-regexp nil)) (org-export-to-file 'html "index.html"))][Export just HTML]]
+# [[elisp:(sacha-emacs-export nil t)][Export just HTML async]]
+
 #+TITLE: Sacha Chua's Emacs Configuration
 #+OPTIONS: toc:nil h:4 html-style:nil html-postamble:nil author:nil date:nil
 #+SETUPFILE: ~/vendor/org-html-themes/org/theme-readtheorg-sachac.setup
@@ -22158,18 +22160,19 @@ the mode, `toggle' toggles the state."
       (when (string= (buffer-file-name) (expand-file-name "~/sync/emacs/Sacha.org")) (sacha-org-export-and-tangle-when-saved-in-focus-mode 1)))
 
 ;;;###autoload
-(defun sacha-emacs-export (&optional sync)
+(defun sacha-emacs-export (&optional sync html-only)
       (interactive (list current-prefix-arg))
       (with-current-buffer (find-file-noselect "~/sync/emacs/Sacha.org")
   (if sync
 			      (progn
-				      (org-babel-tangle)
+				      (unless html-only (org-babel-tangle))
 				      (org-export-to-file 'html "index.html"))
 		(async-start
 		 `(lambda ()
-				      (load-file "~/sync/emacs/batch-tangle.el")
-				      (org-babel-tangle-file "~/sync/emacs/Sacha.org")
-				      (load-file "~/sync/emacs/Sacha.el")
+				(load-file "~/sync/emacs/batch-tangle.el")
+				(unless ,html-only
+					(org-babel-tangle-file "~/sync/emacs/Sacha.org"))
+				(load-file "~/sync/emacs/Sacha.el")
 				(find-file "~/sync/emacs/Sacha.org")
 				(org-export-to-file 'html "index.html"))
 		 (lambda (&rest results) (message "Tangled and exported."))))))

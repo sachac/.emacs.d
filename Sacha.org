@@ -32225,7 +32225,7 @@ Return (clip-filename start-ms end-ms)."
 
 ;;;###autoload
 (defun sacha-subed-record-title-card-tikz (text)
-  "Make a 1280x720 PNG for TEXT using TikZ and Arial, and insert a subtitle for it."
+  "Make a PNG for TEXT using TikZ and Arial, and insert a subtitle for it."
   (interactive (list (read-string "Text: "
 																	(when (derived-mode-p 'subed-mode)
 																		(string-trim
@@ -32235,6 +32235,8 @@ Return (clip-filename start-ms end-ms)."
                             "-"
                             (learn-lang-slugify text)))
          (png-filename (concat base-name ".png"))
+				 (width (subed-record-get-last-property t :width))
+				 (height (subed-record-get-last-property t :height))
          (tex-file (make-temp-file "title-card-" nil ".tex"))
          (pdf-file (concat (file-name-sans-extension tex-file) ".pdf"))
          (temp-dir (file-name-directory tex-file))
@@ -32246,12 +32248,18 @@ Return (clip-filename start-ms end-ms)."
 \\setmainfont{Arial}
 \\begin{document}
 \\begin{tikzpicture}
-  \\fill[black] (0,0) rectangle (1280bp, 720bp);
-  \\node[white, text width=1120bp, align=center, font=\\fontsize{70}{84}\\selectfont\\bfseries, execute at begin node={\\hyphenpenalty=10000}]
-    at (640bp, 360bp) {%s};
+  \\fill[black] (0,0) rectangle (%dbp, %dbp);
+  \\node[white, text width=%dbp, align=center, font=\\fontsize{70}{84}\\selectfont\\bfseries, execute at begin node={\\hyphenpenalty=10000}]
+    at (%dbp, %dbp) {%s};
 \\end{tikzpicture}
 \\end{document}"
-                  escaped-text)))
+									width
+									height
+									(* 0.9 width)
+                  (/ width 2)
+									(/ height 2)
+									escaped-text
+									)))
     (unwind-protect
         (progn
           (with-temp-file tex-file
@@ -32263,9 +32271,12 @@ Return (clip-filename start-ms end-ms)."
                    (shell-quote-argument temp-dir)
                    (shell-quote-argument tex-file)))
           (shell-command-to-string
-           (format "magick -density 72 %s -resize 1280x720! %s"
+           (format "magick -density 72 %s -resize %dx%d! %s"
                    (shell-quote-argument pdf-file)
-                   (shell-quote-argument png-filename)))))
+                   width
+									 height
+									 (shell-quote-argument png-filename)
+									 ))))
 		(if (file-exists-p png-filename)
 				(progn
 					(dolist (ext '(".tex" ".pdf" ".log" ".aux"))

@@ -1,6 +1,6 @@
 ;;; sacha-org-project.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -26,14 +26,14 @@
 ;;
 ;; Related EmacsConfig sections:
 ;;
-;; - Using an Emacs Lisp macro to define quick custom Org Mode links to project files; plus URLs and search
-;;   https://sachachua.com/dotemacs#git-projects
+;; - Using an Emacs Lisp macro to define quick custom Org Mode links to
+;;   project files; plus URLs and search
+;;   <dotemacs:git-projects>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::org-project-link][org-project-link]]
 (defvar sacha-project-web-base-list nil "Local path . web repo URLs for easy linking.")
 
 ;;;###autoload
@@ -76,7 +76,6 @@
 		 (cl-pushnew (cons (expand-file-name ,file-path) ,git-url)
 								 sacha-project-web-base-list
 								 :test 'equal)))
-;; org-project-link ends here
 
 (provide 'sacha-org-project)
 ;;; sacha-org-project.el ends here

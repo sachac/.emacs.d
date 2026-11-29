@@ -1,6 +1,6 @@
 ;;; sacha-learn-lang.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,67 +27,68 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Learning French
-;;   https://sachachua.com/dotemacs#multimedia-learning-french
+;;   <dotemacs:multimedia-learning-french>
 ;;
 ;; - Extract tonguetwisters
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-extract-tonguetwisters
+;;   <dotemacs:writing-and-editing-learning-french-extract-tonguetwisters>
 ;;
 ;; - Map lang-gptel feedback from the logbook to KwizIQ topics
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-map-lang-gptel-feedback-from-the-logbook-to-kwiziq-topics
+;;   <dotemacs:writing-and-editing-speech-recognition-map-lang-gptel-feedback-from-the-logbook-to-kwiziq-topics>
 ;;
 ;; - Practice pronunciation
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-practice-pronunciation
+;;   <dotemacs:writing-and-editing-learning-french-practice-pronunciation>
 ;;
 ;; - Start the process for transcribing the latest recording
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-start-the-process-for-transcribing-the-latest-recording
+;;   <dotemacs:writing-and-editing-learning-french-start-the-process-for-transcribing-the-latest-recording>
 ;;
-;; - Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document
+;; - Emacs Lisp and NodeJS: Getting the bolded words from a section of a
+;;   Google Document
+;;   <dotemacs:writing-and-editing-learning-french-emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document>
 ;;
 ;; - gtts-cli
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-gtts-cli
+;;   <dotemacs:writing-and-editing-learning-french-gtts-cli>
 ;;
 ;; - Word timestamps
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-word-timestamps
+;;   <dotemacs:writing-and-editing-learning-french-word-timestamps>
 ;;
 ;; - AI feedback
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-ai-feedback
+;;   <dotemacs:writing-and-editing-learning-french-ai-feedback>
 ;;
 ;; - Save journal entries for analysis
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-save-journal-entries-for-analysis
+;;   <dotemacs:writing-and-editing-learning-french-save-journal-entries-for-analysis>
 ;;
 ;; - Load en-fr dictionary
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-load-en-fr-dictionary
+;;   <dotemacs:writing-and-editing-learning-french-load-en-fr-dictionary>
 ;;
 ;; - Conjugation
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-conjugation
+;;   <dotemacs:writing-and-editing-learning-french-conjugation>
 ;;
 ;; - Looking up words via wordreference
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-looking-up-words-via-wordreference
+;;   <dotemacs:writing-and-editing-learning-french-looking-up-words-via-wordreference>
 ;;
 ;; - Lexique
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-lexique
+;;   <dotemacs:writing-and-editing-learning-french-lexique>
 ;;
 ;; - Complete word at point for French
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-write-a-completion-at-point-function-for-french
+;;   <dotemacs:writing-and-editing-learning-french-write-a-completion-at-point-function-for-french>
 ;;
 ;; - Highlight and count new words in journal entries
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-highlight-and-count-new-words-in-journal-entries
+;;   <dotemacs:writing-and-editing-learning-french-highlight-and-count-new-words-in-journal-entries>
 ;;
 ;; - Correct encoding errors
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-correct-encoding-errors
+;;   <dotemacs:writing-and-editing-learning-french-correct-encoding-errors>
 ;;
 ;; - Noticing bingo phrases
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-using-emacs-to-visualize-speaking-and-target-words-phrases-in-real-ish-time-noticing-bingo-phrases
+;;   <dotemacs:writing-and-editing-speech-recognition-using-emacs-to-visualize-speaking-and-target-words-phrases-in-real-ish-time-noticing-bingo-phrases>
 ;;
-;; - Using speech recognition for on-the-fly translations in Emacs and faking in-buffer completion for the results
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-using-speech-recognition-for-translations-in-emacs-and-faking-in-buffer-completion-for-the-results
+;; - Using speech recognition for on-the-fly translations in Emacs and
+;;   faking in-buffer completion for the results
+;;   <dotemacs:writing-and-editing-speech-recognition-using-speech-recognition-for-translations-in-emacs-and-faking-in-buffer-completion-for-the-results>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#multimedia-learning-french][Learning French:2]]
 ;;;###autoload
 (defun sacha-learn-lang-format-virelangues (beg end)
   "Prepare tongue twisters."
@@ -132,16 +133,12 @@ Check tatoeba, dictionary, then Google Translate."
 		val))
 
 
-;; Learning French:2 ends here
 
-;; [[file:../Sacha.org::#multimedia-learning-french][Learning French:4]]
 ;;;###autoload
   (defun sacha-learn-lang-chrome-speech-new-session ()
     (interactive)
     (sacha-speech-chrome-new-session "french" "fr-FR"))
-;; Learning French:4 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-extract-tonguetwisters][Extract tonguetwisters:1]]
 ;;;###autoload
 (defun sacha-learn-lang-make-tonguetwister-practice-files (vtt output-directory &optional force)
 "Parse VTT and add tonguetwister files to OUTPUT-DIRECTORY."
@@ -196,9 +193,7 @@ File should start with YYYY-MM-DD."
 			      (with-temp-file (expand-file-name (concat (elt sub 3) ".lrc")
 																				      lyrics-dir)
 				      (insert "[00:00.00]" (elt sub 3) "\n"))))))
-;; Extract tonguetwisters:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-map-lang-gptel-feedback-from-the-logbook-to-kwiziq-topics][Map lang-gptel feedback from the logbook to KwizIQ topics:1]]
 ;;;###autoload
 (defun sacha-org-collect-logbook-contents ()
 "Collect contents of all LOGBOOK drawers in the current subtree.
@@ -239,9 +234,7 @@ Returns them concatenated as a string."
 		(insert response)
 		(goto-char (point-min))
 		(pop-to-buffer (current-buffer))))))
-;; Map lang-gptel feedback from the logbook to KwizIQ topics:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-practice-pronunciation][Practice pronunciation:1]]
 (defvar sacha-learn-lang-practice-dir "~/proj/french/audio")
 (defvar sacha-learn-lang-practice-temp (expand-file-name "temp.wav" sacha-learn-lang-practice-dir))
 ;;;###autoload
@@ -402,9 +395,7 @@ Returns them concatenated as a string."
 		      filename)
 	(when (eq done 'feedback)
 	  (sacha-learn-lang-get-audio-feedback filename extra t)))))
-;; Practice pronunciation:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-start-the-process-for-transcribing-the-latest-recording][Start the process for transcribing the latest recording:1]]
 ;;;###autoload
   (defun sacha-learn-lang-process-latest-recording (annotation)
     (interactive "MAnnotation: ")
@@ -432,9 +423,7 @@ Returns them concatenated as a string."
                                (shell-quote-argument audio)
                                (shell-quote-argument audio))))
       (message "Started %s" audio)))
-;; Start the process for transcribing the latest recording:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document][Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document:3]]
 (defvar sacha-learn-lang-words-for-review-context-function 'sentence-at-point)
 (defvar sacha-learn-lang-tutor-notes-url nil)
 ;;;###autoload
@@ -465,9 +454,7 @@ Returns them concatenated as a string."
 		results
 		:test 'string=)))))))
     (nreverse results)))
-;; Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document:3 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document][Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document:6]]
 ;;;###autoload
   (defun sacha-learn-lang-words-for-review-phrase-context (&optional s)
     (setq s (replace-regexp-in-string " " " " (or s (sentence-at-point))))
@@ -484,9 +471,7 @@ Returns them concatenated as a string."
      (equal (sacha-learn-lang-words-for-review-phrase-context
              "Je peux consacrer une petite partie de mon *budget* à des essais, mais je ne veux pas travailler davantage pour rentabiliser une dépense plus importante.")
             "Je peux consacrer une petite partie de mon *budget* à des essais")))
-;; Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document:6 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document][Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document:8]]
 ;;;###autoload
 (defun sacha-learn-lang-tutor-notes-wdiff-org ()
   (interactive)
@@ -501,9 +486,7 @@ Returns them concatenated as a string."
       (replace-regexp-in-string
        " " " "
        (sacha-learn-lang-tutor-notes section))))))
-;; Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document:8 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-gtts-cli][gtts-cli:2]]
 ;; Let's try Google Chirp TTS
 
 ;; (kill-new (sacha-learn-lang-google-chirp-tts-say-curl "Bonjour, ça va?"))
@@ -585,9 +568,7 @@ Returns them concatenated as a string."
 	 filename))
 
 
-;; gtts-cli:2 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-word-timestamps][Word timestamps:1]]
 ;;;###autoload
   (defun sacha-learn-lang-word-timestamps ()
     "Add timestamps using the MFA French model."
@@ -599,9 +580,7 @@ Returns them concatenated as a string."
        nil nil
        (lambda (&rest _)
          (subed-word-data-add-word-timestamps)))))
-;; Word timestamps:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-ai-feedback][AI feedback:1]]
 ;;;###autoload
 (defun sacha-learn-lang-get-audio-feedback (filename &optional extra-text display)
   (interactive (list (if current-prefix-arg
@@ -670,9 +649,7 @@ Example output:
 	  (goto-char (point-min))
 	  (recenter-top-bottom 0))))
     (map-nested-elt result '(candidates 0 content parts 0 text))))
-;; AI feedback:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-save-journal-entries-for-analysis][Save journal entries for analysis:1]]
 (defvar sacha-learn-lang-analysis-dir "~/proj/french/journal")
 ;;;###autoload
 (defun sacha-learn-lang-write-journal-entries-for-subtree ()
@@ -696,9 +673,7 @@ Example output:
 																						 sacha-learn-lang-analysis-dir)
 						 (insert text)))))
 		 nil 'tree)))
-;; Save journal entries for analysis:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-load-en-fr-dictionary][Load en-fr dictionary:1]]
 (defvar sacha-learn-lang-en-fr-dictionary-file "~/proj/french/dic-en-fr.iso")
 (defvar sacha-learn-lang-dictionary nil)
 ;;;###autoload
@@ -781,9 +756,7 @@ Example output:
 (interactive)
       ;; TODO
 )
-;; Load en-fr dictionary:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-conjugation][Conjugation:1]]
 ;;;###autoload
   (defun sacha-learn-lang-conjugate-grammalecte (input)
     "Query Grammalecte for INPUT."
@@ -850,9 +823,7 @@ Example output:
 			     (point))))
 	(insert value))
       value))
-;; Conjugation:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-looking-up-words-via-wordreference][Looking up words via wordreference:1]]
 (defvar sacha-learn-lang-wordreference-cache nil)
 
 ;;;###autoload
@@ -930,13 +901,9 @@ Example output:
 		       (word-at-point))))
   (browse-url (concat "https://www.reverso.net/text-translation#sl=fra&tl=eng&text="
 		      (url-hexify-string s))))
-;; Looking up words via wordreference:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-lexique][Lexique:1]]
-  (defvar sacha-learn-lang-lexique-db "~/proj/french/lexique.db" "SQLite3 DB")
-;; Lexique:1 ends here
+(defvar sacha-learn-lang-lexique-db "~/proj/french/lexique.db" "SQLite3 DB")
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-lexique][Lexique:4]]
 (defvar sacha-learn-lang-csv-path "/home/sacha/proj/french/french_vocabulary_list.csv")
 (defvar sacha-learn-lang-known-lemmas nil)
 ;;;###autoload
@@ -1017,9 +984,7 @@ Example output:
 			 (point))))
       (insert selection))
     selection)))
-;; Lexique:4 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-write-a-completion-at-point-function-for-french][Complete word at point for French:1]]
 ;;;###autoload
   (defun sacha-learn-lang-lexique-completion-at-point ()
     (let ((bounds (bounds-of-thing-at-point 'word)))
@@ -1043,9 +1008,7 @@ Example output:
               (lambda ()
                 (when (and (buffer-file-name) (string-match "journal-fr\\|french" (buffer-file-name)))
                   (add-hook 'completion-at-point-functions 'sacha-learn-lang-lexique-completion-at-point)))))
-;; Complete word at point for French:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-highlight-and-count-new-words-in-journal-entries][Highlight and count new words in journal entries:1]]
 ;;;###autoload
 (defun sacha-learn-lang-load-known-lemmas ()
   "Parse the CSV and return a hash table of lemma -> info."
@@ -1167,9 +1130,7 @@ Example output:
     (let ((beg (save-excursion (org-back-to-heading t) (point)))
 	  (end (save-excursion (org-end-of-subtree t) (point))))
       (remove-overlays beg end 'sacha-learn-lang-highlight t)))
-;; Highlight and count new words in journal entries:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-correct-encoding-errors][Correct encoding errors:1]]
 ;;;###autoload
   (defun sacha-learn-lang-repair-french-encoding-full ()
     "Repair double and single encoded UTF-8 sequences, including uppercase."
@@ -1193,9 +1154,7 @@ Example output:
           ;; 'nil' for literal search, 't' for case-sensitivity
           (while (search-forward (car pair) nil t)
             (replace-match (cdr pair) t))))))
-;; Correct encoding errors:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-using-emacs-to-visualize-speaking-and-target-words-phrases-in-real-ish-time-noticing-bingo-phrases][Noticing bingo phrases:1]]
 (defvar sacha-learn-lang-bingo-word-file "~/proj/french/bingo.txt")
 (defvar sacha-learn-lang-bingo-words nil "List of words.")
 (defvar sacha-learn-lang-bingo-words-hash nil "Data for the counts.")
@@ -1283,9 +1242,7 @@ Add to `whisper-insert-text-at-point'."
 				      (erase-buffer)
 				      (insert (sacha-learn-lang-bingo-summary))))))
       text)
-;; Noticing bingo phrases:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-using-speech-recognition-for-translations-in-emacs-and-faking-in-buffer-completion-for-the-results][Using speech recognition for on-the-fly translations in Emacs and faking in-buffer completion for the results:1]]
 ;;;###autoload
 (defun sacha-learn-lang-en-to-fr (text &optional display-only)
 (interactive (list (read-string "Text: ") current-prefix-arg))
@@ -1313,7 +1270,6 @@ Add to `whisper-insert-text-at-point'."
 	  (message "%s" translated-text)
 	(insert translated-text)))
     translated-text)))
-;; Using speech recognition for on-the-fly translations in Emacs and faking in-buffer completion for the results:1 ends here
 
 (provide 'sacha-learn-lang)
 ;;; sacha-learn-lang.el ends here

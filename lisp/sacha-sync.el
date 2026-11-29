@@ -1,6 +1,6 @@
 ;;; sacha-sync.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Syncthing
-;;   https://sachachua.com/dotemacs#syncthing
+;;   <dotemacs:syncthing>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#syncthing][Syncthing:2]]
 ;;;###autoload
 (defun sacha-resolve-orgzly-syncthing ()
   (interactive)
@@ -125,7 +124,6 @@
                       (when quit-hook (funcall quit-hook))
                       (set-window-configuration wnd))))
       (error "no more than 2 files should be marked"))))
-;; Syncthing:2 ends here
 
 (provide 'sacha-sync)
 ;;; sacha-sync.el ends here

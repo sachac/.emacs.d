@@ -1,6 +1,6 @@
 ;;; sacha-steno.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,22 +27,21 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Adding steno hints as I type
-;;   https://sachachua.com/dotemacs#adding-steno-hints-as-i-type
+;;   <dotemacs:adding-steno-hints-as-i-type>
 ;;
 ;; - Practising within Emacs
-;;   https://sachachua.com/dotemacs#practising-within-emacs
+;;   <dotemacs:practising-within-emacs>
 ;;
 ;; - Cheat sheets
-;;   https://sachachua.com/dotemacs#cheat-sheets
+;;   <dotemacs:cheat-sheets>
 ;;
 ;; - Displaying frequency-sorted completions with stroke hints
-;;   https://sachachua.com/dotemacs#displaying-frequency-sorted-completions-with-stroke-hints
+;;   <dotemacs:displaying-frequency-sorted-completions-with-stroke-hints>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#adding-steno-hints-as-i-type][Adding steno hints as I type:1]]
 (defvar sacha-steno-hint-dict nil)
 (defvar sacha-steno-hint-dictionaries
 	'("~/.config/plover/user.json"
@@ -200,9 +199,7 @@
 		(when (and sacha-steno-hint-buffer
 							 (get-buffer sacha-steno-hint-buffer))
 			(posframe-delete sacha-steno-hint-buffer))))
-;; Adding steno hints as I type:1 ends here
 
-;; [[file:../Sacha.org::#practising-within-emacs][Practising within Emacs:1]]
 ;;;###autoload
 (defun sacha-practise-steno-interleave (base item)
   "Interleave BASE words with item."
@@ -386,9 +383,7 @@ ITEMS should be a list like ((word) (word) (word))."
 
 
 ;; (call-interactively 'sacha-practise-steno)
-;; Practising within Emacs:1 ends here
 
-;; [[file:../Sacha.org::#cheat-sheets][Cheat sheets:1]]
 ;;;###autoload
 (defun sacha-steno-quick-help ()
       (interactive)
@@ -456,9 +451,7 @@ P `
 H '
 !HR \"PH #TKHR $KPWH percPWHR &SKP *T +K ,W -TP .R /WH :TK ;WR
 =TKPW ?TPW @TKPWHR \\PR ^KPR |PW ~TPWR")
-;; Cheat sheets:1 ends here
 
-;; [[file:../Sacha.org::#displaying-frequency-sorted-completions-with-stroke-hints][Displaying frequency-sorted completions with stroke hints:1]]
 (defvar sacha-company-strokedict--grep-executable "grep")
 
 ;;;###autoload
@@ -496,7 +489,6 @@ loaded."
     (sorted          t)
     (duplicates      t)
     (no-cache        t)))
-;; Displaying frequency-sorted completions with stroke hints:1 ends here
 
 (provide 'sacha-steno)
 ;;; sacha-steno.el ends here

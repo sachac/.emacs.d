@@ -1,6 +1,6 @@
 ;;; sacha-quantified.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,28 +27,27 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Weekly review
-;;   https://sachachua.com/dotemacs#weekly-review
+;;   <dotemacs:weekly-review>
 ;;
 ;; - Monthly reviews
-;;   https://sachachua.com/dotemacs#monthly-reviews
+;;   <dotemacs:monthly-reviews>
 ;;
 ;; - Child time!
-;;   https://sachachua.com/dotemacs#self-tracking-statistics-and-other-data-transformations-quantified-awesome-child-time
+;;   <dotemacs:self-tracking-statistics-and-other-data-transformations-quantified-awesome-child-time>
 ;;
 ;; - Make a tablist of my time entries
-;;   https://sachachua.com/dotemacs#quantified-tablist
+;;   <dotemacs:quantified-tablist>
 ;;
 ;; - Time tracking, previous weekly review
-;;   https://sachachua.com/dotemacs#time-tracking-previous-weekly-review
+;;   <dotemacs:time-tracking-previous-weekly-review>
 ;;
 ;; - Compare time use
-;;   https://sachachua.com/dotemacs#compare-time-use
+;;   <dotemacs:compare-time-use>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#weekly-review][Weekly review:2]]
 (defvar sacha-weekly-review-line-regexp
   "^  \\([^:]+\\): +\\(Sched[^:]+: +\\)?TODO \\(.*?\\)\\(?:[      ]+\\(:[[:alnum:]_@#%:]+:\\)\\)?[        ]*$"
   "Regular expression matching lines to include.")
@@ -122,9 +121,7 @@
   (if (stringp category)
       (if (assoc category time-summary) (/ (cdr (assoc category time-summary)) 3600.0) 0)
     (apply '+ (mapcar (lambda (x) (sacha-quantified-get-hours x time-summary)) category))))
-;; Weekly review:2 ends here
 
-;; [[file:../Sacha.org::#monthly-reviews][Monthly reviews:3]]
 (defvar sacha-quantified-summary-categories '("Business" "Discretionary - Play" "Unpaid work" "A+" "Discretionary - Family" "Sleep" "Discretionary - Productive" "Personal"))
 ;;;###autoload
 (defun sacha-quantified-summarize-time-table-month (month)
@@ -147,9 +144,7 @@
 		(when (called-interactively-p 'any)
 			(insert results))
 		results))
-;; Monthly reviews:3 ends here
 
-;; [[file:../Sacha.org::#self-tracking-statistics-and-other-data-transformations-quantified-awesome-child-time][Child time!:1]]
 ;;;###autoload
 (defun sacha-childcare ()
 	(interactive)
@@ -157,9 +152,7 @@
 			(when (org-clocking-p)
 				(org-clock-out)))
 	(quantified-track "Childcare"))
-;; Child time!:1 ends here
 
-;; [[file:../Sacha.org::#quantified-tablist][Make a tablist of my time entries:1]]
 (define-derived-mode sacha-quantified-list-mode tablist-mode "Time"
 	"Major mode for time entries"
 	(setq tabulated-list-format [("id" 5)
@@ -223,9 +216,7 @@
 						 (format-seconds "%d:%z%.2h:%.2m" seconds)
 						 (/ seconds 3600.0))))
 ;; (sacha-quantified-list "2024-09-30" nil "E1")
-;; Make a tablist of my time entries:1 ends here
 
-;; [[file:../Sacha.org::#time-tracking-previous-weekly-review][Time tracking, previous weekly review:1]]
 (defvar sacha-org-quantified-categories
   '(("Business"
      ("Earn" . "Business - Earn")
@@ -282,9 +273,7 @@
     (if (called-interactively-p 'any)
         (insert result)
       result)))
-;; Time tracking, previous weekly review:1 ends here
 
-;; [[file:../Sacha.org::#compare-time-use][Compare time use:1]]
 ;;;###autoload
 (defun sacha-quantified-compare (start1 end1 start2 end2 &optional categories label1 label2)
   "Return a table comparing the times for START1 - END1 and START2 - END2."
@@ -332,7 +321,6 @@
 		(when (called-interactively-p 'any)
 			(insert (orgtbl-to-orgtbl result nil)))
 		result))
-;; Compare time use:1 ends here
 
 (provide 'sacha-quantified)
 ;;; sacha-quantified.el ends here

@@ -1,6 +1,6 @@
 ;;; sacha-brigade.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,37 +27,37 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Automating buttons
-;;   https://sachachua.com/dotemacs#areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-automating-buttons
+;;   <dotemacs:areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-automating-buttons>
 ;;
 ;; - Removing sections
-;;   https://sachachua.com/dotemacs#areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-transforming-html-removing-sections
+;;   <dotemacs:areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-transforming-html-removing-sections>
 ;;
 ;; - Formatting calls to action
-;;   https://sachachua.com/dotemacs#areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-transforming-html-formatting-calls-to-action
+;;   <dotemacs:areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-transforming-html-formatting-calls-to-action>
 ;;
 ;; - Changing link colours
-;;   https://sachachua.com/dotemacs#areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-transforming-html-changing-link-colours
+;;   <dotemacs:areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-transforming-html-changing-link-colours>
 ;;
 ;; - Just the headings
-;;   https://sachachua.com/dotemacs#collaboration-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-just-the-headings
+;;   <dotemacs:collaboration-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-just-the-headings>
 ;;
 ;; - Wrapping it up
-;;   https://sachachua.com/dotemacs#areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-transforming-html-wrapping-it-up
+;;   <dotemacs:areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-transforming-html-wrapping-it-up>
 ;;
 ;; - Getting a Google Docs draft ready for Mailchimp via Emacs and Org Mode
-;;   https://sachachua.com/dotemacs#collaboration-bike-brigade-extract-information-from-google-docs-export-as-zipped-html
+;;   <dotemacs:collaboration-bike-brigade-extract-information-from-google-docs-export-as-zipped-html>
 ;;
 ;; - Bike Brigade: working with Mailchimp images
-;;   https://sachachua.com/dotemacs#collaboration-bike-brigade-working-with-mailchimp-images
+;;   <dotemacs:collaboration-bike-brigade-working-with-mailchimp-images>
 ;;
-;; - Emacs: Updating a Mailchimp campaign using a template, sending test e-mails, and scheduling it
-;;   https://sachachua.com/dotemacs#collaboration-bike-brigade-updating-mailchimp-directly
+;; - Emacs: Updating a Mailchimp campaign using a template, sending test
+;;   e-mails, and scheduling it
+;;   <dotemacs:collaboration-bike-brigade-updating-mailchimp-directly>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-automating-buttons][Automating buttons:1]]
 ;;;###autoload
 (defun sacha-brigade-copy-signup-block (date)
 	(interactive (list (if current-prefix-arg (org-read-date nil t nil "Date: ")
@@ -92,9 +92,7 @@
 			(kill-new result)
 			(shell-command "xdotool search  --onlyvisible --all Chrome windowactivate windowfocus"))
 		result))
-;; Automating buttons:1 ends here
 
-;; [[file:../Sacha.org::#areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-transforming-html-removing-sections][Removing sections:1]]
 (defvar sacha-brigade-section nil)
 ;;;###autoload
 (defun sacha-brigade-remove-meta-recursively (node &optional recursing)
@@ -119,9 +117,7 @@ Resume at the next h1 heading."
 								(sacha-brigade-remove-meta-recursively child t)))
 						(dom-children node))))
 			`(,(dom-tag node) ,(dom-attributes node) ,@processed)))))
-;; Removing sections:1 ends here
 
-;; [[file:../Sacha.org::#areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-transforming-html-formatting-calls-to-action][Formatting calls to action:1]]
 ;;;###autoload
 (defun sacha-brigade-format-buttons (dom)
 	(dolist (node (dom-by-tag dom 'a))
@@ -140,9 +136,7 @@ Resume at the next h1 heading."
 							 parent-paragraph)
 							(dom-remove-node dom parent-paragraph))))))
 	dom)
-;; Formatting calls to action:1 ends here
 
-;; [[file:../Sacha.org::#areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-transforming-html-changing-link-colours][Changing link colours:1]]
 (defvar sacha-brigade-community-text-style "color: #ffffff")
 (defvar sacha-brigade-community-link-style "color: #aed9ef")
 ;;;###autoload
@@ -165,9 +159,7 @@ Uses `sacha-brigade-community-text-style' and `sacha-brigade-community-link-styl
 								 (sacha-brigade-recolor-recursively child)))
 						 (dom-children node))))
 			 `(,(dom-tag node) ,(dom-attributes node) ,@processed)))))
-;; Changing link colours:1 ends here
 
-;; [[file:../Sacha.org::#collaboration-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-just-the-headings][Just the headings:1]]
 ;;;###autoload
 (defun sacha-brigade-just-headings (dom)
 	(let ((entries
@@ -177,9 +169,7 @@ Uses `sacha-brigade-community-text-style' and `sacha-brigade-community-link-styl
 				(unless (string= text "")
 					(dom-append-child entries (dom-node 'li nil text)))))
 		entries))
-;; Just the headings:1 ends here
 
-;; [[file:../Sacha.org::#areas-transforming-html-clipboard-contents-with-emacs-to-smooth-out-mailchimp-annoyances-dates-images-comments-colours-transforming-html-wrapping-it-up][Wrapping it up:1]]
 ;;;###autoload
 (defun sacha-brigade-transform-html (&optional recolor file as-rich-text)
 	(interactive (list nil (when current-prefix-arg (read-file-name "File: "))))
@@ -211,9 +201,7 @@ Uses `sacha-brigade-community-text-style' and `sacha-brigade-community-link-styl
 		 (with-temp-buffer (insert-file-contents file) (buffer-string)))
 	as-rich-text))
 
-;; Wrapping it up:1 ends here
 
-;; [[file:../Sacha.org::#collaboration-bike-brigade-extract-information-from-google-docs-export-as-zipped-html][Getting a Google Docs draft ready for Mailchimp via Emacs and Org Mode:1]]
 ;;;###autoload
 (defun sacha-brigade-process-latest-newsletter-draft (date)
 	"Create an Org file with the HTML for different blocks."
@@ -338,9 +326,7 @@ Uses `sacha-brigade-community-text-style' and `sacha-brigade-community-link-styl
 		(directory-files sacha-brigade-newsletter-images-directory
 												t (regexp-quote (sacha-brigade-newsletter-heading-to-image-file-name heading))))))
 
-;; Getting a Google Docs draft ready for Mailchimp via Emacs and Org Mode:1 ends here
 
-;; [[file:../Sacha.org::#collaboration-bike-brigade-working-with-mailchimp-images][Bike Brigade: working with Mailchimp images:2]]
 ;;;###autoload
 (defun sacha-brigade-reuse-or-upload-images (images)
   "Return an updated list of (section . images)."
@@ -557,9 +543,7 @@ IMAGES is an alist of (filename . URL)."
 			(kill-new html))
 		html))
 
-;; Bike Brigade: working with Mailchimp images:2 ends here
 
-;; [[file:../Sacha.org::#collaboration-bike-brigade-updating-mailchimp-directly][Emacs: Updating a Mailchimp campaign using a template, sending test e-mails, and scheduling it:1]]
 ;;;###autoload
 (defun sacha-brigade-next-campaign (&optional date)
   (setq date (or date (org-read-date nil nil "+Sun")))
@@ -642,9 +626,7 @@ IMAGES is an alist of (filename . URL)."
         (insert (alist-get 'html (mailchimp--request-json (format "/campaigns/%s/content" (alist-get 'id campaign)))))))
     (browse-url (concat "https://sachachua.com/bike-brigade/" (file-name-nondirectory sacha-bike-brigade-output-file)))
     (message "%s" "Done!")))
-;; Emacs: Updating a Mailchimp campaign using a template, sending test e-mails, and scheduling it:1 ends here
 
-;; [[file:../Sacha.org::#collaboration-bike-brigade-updating-mailchimp-directly][Emacs: Updating a Mailchimp campaign using a template, sending test e-mails, and scheduling it:2]]
 (defvar sacha-brigade-test-emails nil "Set to a list of e-mail addresses.")
 ;;;###autoload
 (defun sacha-brigade-send-test-to-me ()
@@ -657,9 +639,7 @@ IMAGES is an alist of (filename . URL)."
   (if sacha-brigade-test-emails
       (mailchimp-campaign-send-test-email (sacha-brigade-next-campaign) sacha-brigade-test-emails)
     (error "Set `sacha-brigade-test-emails'.")))
-;; Emacs: Updating a Mailchimp campaign using a template, sending test e-mails, and scheduling it:2 ends here
 
-;; [[file:../Sacha.org::#collaboration-bike-brigade-updating-mailchimp-directly][Emacs: Updating a Mailchimp campaign using a template, sending test e-mails, and scheduling it:3]]
 ;;;###autoload
 (defun sacha-brigade-schedule ()
   (interactive)
@@ -667,7 +647,6 @@ IMAGES is an alist of (filename . URL)."
          (sched (format-time-string "%FT%T%z" (org-read-date t t "+Sun 11:00") t)))
     (mailchimp-campaign-schedule campaign sched)
     (message "Scheduled %s" (alist-get 'title (alist-get 'settings campaign)))))
-;; Emacs: Updating a Mailchimp campaign using a template, sending test e-mails, and scheduling it:3 ends here
 
 (provide 'sacha-brigade)
 ;;; sacha-brigade.el ends here

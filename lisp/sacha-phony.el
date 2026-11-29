@@ -1,6 +1,6 @@
 ;;; sacha-phony.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,48 +27,64 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Starting up
-;;   https://sachachua.com/dotemacs#starting-up
+;;   <dotemacs:starting-up>
+;;
+;; - Replace with latest download
+;;   <dotemacs:navigation-downloaded-files-replace-with-latest-download>
 ;;
 ;; - Emacslisten
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-emacslisten
+;;   <dotemacs:writing-and-editing-speech-recognition-emacslisten>
 ;;
 ;; - Create Org tasks
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-emacslisten-create-org-tasks
+;;   <dotemacs:writing-and-editing-speech-recognition-emacslisten-create-org-tasks>
 ;;
 ;; - Speech shortcuts with phony
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-emacslisten-speech-shortcuts
+;;   <dotemacs:writing-and-editing-speech-recognition-emacslisten-speech-shortcuts>
 ;;
 ;; - Trackers
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-emacslisten-trackers
+;;   <dotemacs:writing-and-editing-speech-recognition-emacslisten-trackers>
 ;;
 ;; - gptel and phony
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-emacslisten-gptel-and-phony
+;;   <dotemacs:writing-and-editing-speech-recognition-emacslisten-gptel-and-phony>
 ;;
 ;; - OBS voice commands
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-emacslisten-obs-voice-commands
+;;   <dotemacs:writing-and-editing-speech-recognition-emacslisten-obs-voice-commands>
+;;
+;; - Tinker with numbers
+;;   <dotemacs:writing-and-editing-speech-recognition-emacslisten>
 ;;
 ;; - Numbers in French
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-emacslisten-numbers-in-french
+;;   <dotemacs:writing-and-editing-speech-recognition-emacslisten-numbers-in-french>
 ;;
-;; - Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere
-;;   https://sachachua.com/dotemacs#multimedia-whisper
+;; - Using whisper.el to convert speech to text and save it to the
+;;   currently clocked task in Org Mode or elsewhere
+;;   <dotemacs:multimedia-whisper>
+;;
+;; - Use Tesseract to OCR an image and get line/word coordinates
+;;   <dotemacs:multimedia-images-use-tesseract-to-ocr-an-image-and-get-line-word-coordinates>
 ;;
 ;; - Find current page in the buffer
-;;   https://sachachua.com/dotemacs#web-spookfox-find-current-page-in-the-buffer
+;;   <dotemacs:web-spookfox-find-current-page-in-the-buffer>
 ;;
 ;; - Laser pointer
-;;   https://sachachua.com/dotemacs#streaming-and-videos-laser-pointer
+;;   <dotemacs:streaming-and-videos-laser-pointer>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#starting-up][Starting up:3]]
 (require 'phony)
 (eval-when-compile (require 'phony))
-;; Starting up:3 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-emacslisten][Emacslisten:1]]
+(phony-defun clear-yank-save ("clear yank save")
+  "Replace file contents with clipboard and save."
+  (sacha-replace-with-clipboard-and-save))
+
+;;;###autoload
+(defun sacha-phony-sanitize-literal (s)
+  "Lowercase and remove punctuation in S."
+  (replace-regexp-in-string "[-,\\.!?:]" "" (downcase s)))
+
 (require 'phony-parser)
 
 (define-error 'sacha-phony-not-parsed "Sentence not parsed." 'error)
@@ -107,9 +123,7 @@ Useful in `speech-input-commands'."
 
 (phony-defun hello-world ("hello" "world")
 	(sacha-whisper-audio-feedback "Hello too"))
-;; Emacslisten:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-emacslisten-create-org-tasks][Create Org tasks:1]]
 (phony-define-open-rule date)
 (phony-defun in-minutes ("in" (number phony-stdlib--number-component) "minutes")
 	:contributes-to date
@@ -220,9 +234,7 @@ If DATE is t, clock in immediately."
 
 (phony-defun inbox ("inbox")
 	"Jump to inbox."
-	(sacha-org-goto-inbox-target)
-	(widen)
-  (sacha-org-goto-inbox-target))
+	(call-interactively #'sacha-org-goto-inbox-target))
 
 ;; org edit source block
 (phony-defun sacha-phony-edit-block ("edit block")
@@ -263,7 +275,7 @@ If DATE is t, clock in immediately."
 				(forward-line 1)
 				(hl-line-highlight))
 		(org-todo status)
-		(org-next-visible-heading)))
+		(org-next-visible-heading 1)))
 (phony-defun agenda ("agenda")
 	(sacha-org-check-agenda))
 (phony-defun org-reschedule ((date date))
@@ -276,29 +288,31 @@ If DATE is t, clock in immediately."
 		(org-schedule nil date)
 		(org-next-visible-heading 1)))
 
-(phony-defun mark-done ((| "done" "task done"))
+(phony-define-dictionary org-task-status
+	"Org task status"
+	'(("done" . "DONE")
+		("waiting" . "WAITING")
+		("started" . "STARTED")
+		("cancelled" . "CANCELLED")
+		("running" . "RUNNING")
+		("ready" . "READY")))
+
+(phony-defun org-update-task-status ((status org-task-status))
+  "Change TODO state of an item."
+	(sacha-phony-org-todo-and-next status))
+(phony-defun org-done ("got it")
   "Change TODO state of an item."
 	(sacha-phony-org-todo-and-next "DONE"))
-(phony-defun mark-waiting ("waiting")
-  "Change TODO state of an item."
-  (sacha-phony-org-todo-and-next "WAITING"))
-(phony-defun mark-started ("started")
-  "Change TODO state of an item."
-  (sacha-phony-org-todo-and-next "STARTED"))
-(phony-defun mark-cancelled ("cancelled")
-  "Change TODO state of an item."
-  (sacha-phony-org-todo-and-next "CANCELLED"))
-(phony-defun mark-started ("started")
-  "Change TODO state of an item."
-  (sacha-phony-org-todo-and-next "STARTED"))
+
+(phony-defun org-log-note ("log" phrase)
+	"Log PHRASE to the logbook."
+	(sacha-org-log-note phrase))
 
 (phony-defun refresh ("refresh")
 	(pcase major-mode
 		('org-agenda-mode
 		 (org-agenda-redo-all))))
-;; Create Org tasks:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-emacslisten-create-org-tasks][Create Org tasks:2]]
 (phony-defun rephrase ("rephrase" (text phrase))
 	"Delete this sentence and reinsert it."
 	(save-excursion
@@ -320,9 +334,7 @@ If DATE is t, clock in immediately."
 							orig-duration ,(get-text-property 0 'orig-duration text)
 							ratio ,(get-text-property 0 'ratio text))))))
 
-;; Create Org tasks:2 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-emacslisten-create-org-tasks][Create Org tasks:3]]
 (defun sacha-doctor (input)
       "Get the doctor response to INPUT."
       (with-current-buffer (get-buffer-create "*doctor*")
@@ -388,12 +400,7 @@ Set `learn-lang-language' and `learn-lang-tts-function' as needed."
 ;; (sacha-phony-evaluate "rappele-moi demain à faire la chose")
 ;; (sacha-phony-evaluate "doctor I'm trying to get Emacs to talk to me.")
 ;; (speech-input-commands-process "Remind me next month to verify if this works")
-;; Create Org tasks:3 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-emacslisten-speech-shortcuts][Speech shortcuts with phony:1]]
-(phony-defun undo ("undo") (undo))
-(phony-defun redo ("redo") (undo-redo))
-(phony-defun winner ("winner") (winner-undo))
 
 (defun sacha-maybe-capitalize-for-insertion (text)
   "Maybe capitalize TEXT."
@@ -413,6 +420,7 @@ Set `learn-lang-language' and `learn-lang-tts-function' as needed."
 	"Insert phrase but capitalize the first letter."
 	(sacha-whisper-insert (upcase (substring text 0 1))
 					(substring text 1)))
+
 (phony-defun kebab ("kebab" (text phrase))
 	"Insert phrase with dashes."
 	(insert (replace-regexp-in-string "-$" "" (downcase (replace-regexp-in-string "[,\\. ]+" "-" text)))))
@@ -432,23 +440,24 @@ Set `learn-lang-language' and `learn-lang-tts-function' as needed."
 	:contributes-to target
 	(cons 'function
 				(bounds-of-thing-at-point 'defun)))
-(phony-defun sentence "sentence"
-	:contributes-to target
-	(cons 'sentence
-				(bounds-of-thing-at-point 'sentence)))
 (phony-defun sentence-fr "phrase"
 	:contributes-to target
 	(cons 'sentence
 				(bounds-of-thing-at-point 'sentence)))
+
+(phony-defun sentence "sentence"
+	:contributes-to target
+	(cons 'sentence
+				(bounds-of-thing-at-point 'sentence)))
+
 (phony-defun buffer "buffer"
 	:contributes-to target
 	(cons 'buffer
-				(bounds-of-thing-at-point 'buffer)))
+				(cons (point-min) (point-max))))
 (phony-defun line "line"
 	:contributes-to target
 	(cons 'line
 				(bounds-of-thing-at-point 'line)))
-
 (phony-defun voice "voice"
 	"Current voice region context."
 	:contributes-to target
@@ -539,44 +548,25 @@ Set `learn-lang-language' and `learn-lang-tts-function' as needed."
 			(mark-paragraph)))
 	(org-toggle-item nil))
 
-(phony-defun open-file ("open" "file")
-  "Open file under cursor."
-  (ffap))
-(phony-defun save ("save")
-  "Save buffer."
-  (save-buffer))
-(phony-defun close ("close")
-  "Close current buffer."
-  (kill-current-buffer))
-(phony-defun buffer ("buffer" (? (text phrase)))
-  "Switch to buffer."
-	(if text
-			(setq unread-command-events (listify-key-sequence (concat text (kbd "RET")))))
-	(let ((vertico-sort-function 'vertico-sort-length-alpha))
-    (call-interactively #'consult-buffer)))
+(phony-defun open-favorite ("open" phrase)
+  "Open the favorite."
+  (if-let* ((url (sacha-org-favorite-match phrase)))
+      (org-link-open-from-string url)
+    (browse-url (concat "https://www.google.com/search?q=" (url-encode-url phrase))))
+  "")
 
-(phony-defun other ("other")
-	"Switch to other window."
-	(other-window 1))
+(phony-defun open-favorite-in-background ((| "web" "background") "open" phrase)
+  "Open the favorite in the background."
+  (if-let* ((url (sacha-org-favorite-match (sacha-phony-parser--sanitize phrase))))
+			(let ((browse-url-browser-function #'sacha-spookfox-background-tab))
+				(org-link-open-from-string url))
+    (sacha-spookfox-background-tab (concat "https://www.google.com/search?q=" (url-encode-url phrase))))
+  "")
 
-(phony-defun delete-window ("delete" "window")
-	"Delete window."
-	(delete-window))
-(phony-defun delete-other-window ("delete" "other" "windows")
-	"Delete other window."
-	(delete-other-windows))
-(phony-defun transpose ("transpose")
-	"Transpose windows."
-	(transpose-windows))
+
 
 ;; You know what I need?
 ;; I want to delete the last three lines sort of command.
-
-(phony-defun delete-last-n-lines ("delete the last" (number phony-stdlib--number-component) "lines")
-	"Delete the last N lines."
-	(let ((end (line-end-position)))
-		(forward-line (- (1- number)))
-		(delete-region (line-beginning-position) end)))
 
 (phony-defun delete-target ("delete" (target target))
 	"Delete TARGET."
@@ -590,37 +580,11 @@ Set `learn-lang-language' and `learn-lang-tts-function' as needed."
 	(sacha-mark-bounds (cdr target))
 	(kill-new (buffer-substring (cadr target) (cddr target))))
 
-(phony-defun next-sentence ("next sentence")
-  (forward-sentence))
-(phony-defun previous-sentence ("previous sentence")
-  (previous-sentence))
-
-(phony-defun next-paragraph ("next paragraph")
-  "Go to next paragraph."
-  (forward-paragraph))
-
-(phony-defun previous-paragraph ("previous paragraph")
-  "Go to previous paragraph."
-  (backward-paragraph))
-(phony-defun next-heading ("previous heading")
-	(org-previous-visible-heading))
-(phony-defun previous-heading ("next heading")
-	(org-next-visible-heading))
-(phony-defun beginning-of-buffer ("top")
-  (beginning-of-buffer))
-(phony-defun bottom ("bottom")
-  (end-of-buffer))
-(phony-defun end-of-buffer ("bottom")
-  (end-of-buffer))
-
 (phony-defun narrow ("narrow" (target target))
 	(narrow-to-region (cadr target)
 										(cddr target)))
 
-(phony-defun widen ("widen")
-	(widen))
-(phony-defun zoom-out ("zoom out")
-	(widen))
+
 
 (phony-define-dictionary on-or-off
   "t or nil."
@@ -635,7 +599,7 @@ Set `learn-lang-language' and `learn-lang-tts-function' as needed."
 		(speech-input-vad-stop))
 	(sacha-whisper-audio-feedback (if state "on" "off")))
 
-(phony-defun emoji ("emoji" phrase)
+(phony-defun emoji ("emoji" phrase)    	; simulate keyboard
 	"Insert the named emoji."
 	(setq unread-command-events
 				(listify-key-sequence
@@ -646,20 +610,77 @@ Set `learn-lang-language' and `learn-lang-tts-function' as needed."
 	(let ((vertico-sort-function 'vertico-sort-length-alpha))
     (call-interactively #'emoji-search)))
 
+(phony-defun web-search-focus ((| "web search" "google" "search web for" "search the web for" "look up") "focus" phrase)
+	"Search the web for PHRASE."
+	(browse-url (concat "https://www.google.com/search?q=" (url-hexify-string phrase))))
+
+(phony-defun web-search ((| "web search" "google" "search web for" "search the web for" "look up") phrase)
+	"Search the web for PHRASE."
+	(sacha-spookfox-background-tab (concat "https://www.google.com/search?q=" (url-hexify-string phrase))))
+
+(phony-defun web-search-no-ai ("web search plain" phrase)
+	"Search the web for PHRASE, no AI summary."
+	(sacha-spookfox-background-tab (concat "https://www.google.com/search?udm=14&q=" (url-hexify-string phrase))))
+
+(phony-defun web-scroll ("web scroll")
+	"Scroll the browser down."
+	(sacha-spookfox-scroll-down))
+
+(phony-defun web-scroll-up ("web scroll up")
+	"Scroll the browser up."
+	(sacha-spookfox-scroll-up))
+
+(phony-defun web-click ("web click" phrase)
+	"Try to click on a link."
+	(sacha-spookfox-click phrase))
+
+(phony-defun copy-this-post ((| "copy this post" "copy post"))
+  "Copy this post to my webserver."
+	(call-interactively #'sacha-org-11ty-copy-just-this-post))
+
+(phony-defun publish-my-blog ((| "publish" "publish my blog"))
+  "Publish my full blog."
+	(make-process :name "publish-my-blog"
+								:buffer (get-buffer-create "*publish*")
+								:command '("/bin/bash" "/home/sacha/bin/publish-my-blog")))
+
+
+(phony-define-dictionary keyboard-layout
+  "Keyboard layouts."
+  `(("qwerty" . "us")
+		("main" . "us -variant dvorak")
+		("reset" . "us -variant dvorak")
+		("dvorak" . "us -variant dvorak")
+		("french" . "us -variant dvorak-intl")))
+
+(phony-defun keyboard (keyboard-layout "layout")
+  "Change keyboard layout."
+	(shell-command-to-string (concat "setxkbmap -layout " keyboard-layout))
+	(shell-command-to-string "notify-send \"Keyboard Layout changed\" --icon=input-keyboard"))
+
+(phony-defun permalink "permalink"
+  "Copy the permalink for this post."
+	(sacha-org-11ty-copy-permalink))
+
+(phony-defun export-subtree ((| "export subtree" "export sub tree" "export tree"))
+  "Export this post."
+	(save-excursion
+		(when (org-entry-get-with-inheritance "EXPORT_ELEVENTY_PERMALINK")
+			(goto-char (org-find-property
+									"EXPORT_ELEVENTY_PERMALINK"
+									(org-entry-get-with-inheritance "EXPORT_ELEVENTY_PERMALINK"))))
+		(sacha-org-11ty-export-and-copy t t nil nil)))
+
 ;;
 ;; implement up/down five lines / sentences / paragraphs
-;; Speech shortcuts with phony:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-emacslisten-trackers][Trackers:1]]
 (require 'phony)
 (eval-when-compile (require 'phony))
 (phony-defun emacs-news ("emacs" "news")
 	"Start tracking Emacs News."
 	(quantified-track "Emacs | Emacs News")
 	(find-file "~/sync/emacs-news/index.org"))
-;; Trackers:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-emacslisten-gptel-and-phony][gptel and phony:1]]
 (require 'phony)
 (eval-when-compile (require 'phony))
 (require 'gptel)
@@ -773,129 +794,130 @@ Set `learn-lang-language' and `learn-lang-tts-function' as needed."
 		(sacha-whisper-conversation-mode)
 		(gptel-send)
 		(display-buffer (current-buffer))))
-;; gptel and phony:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-emacslisten-obs-voice-commands][OBS voice commands:1]]
-(phony-defun break-time ("stepping" "out")
+(phony-defun break-time ("stepping out")
 	(obs-websocket-set-scene "Break")
 	(sacha-whisper-audio-feedback "See you soon"))
 (phony-defun break-time-2 ("break" "time")
 	(obs-websocket-set-scene "Break")
 	(sacha-whisper-audio-feedback "See you soon"))
-(phony-defun im-back ("I'm" "back")
+(phony-defun im-back ("I'm back")
 	(obs-websocket-set-scene "Current task and webcam")
 	(sacha-whisper-audio-feedback "Welcome back"))
-(phony-defun share-my-screen ("share" "my" "screen")
+(phony-defun share-my-screen ("share my screen")
 	(obs-websocket-set-scene "Current task and webcam")
 	(sacha-whisper-audio-feedback "Shared"))
-(phony-defun webcam ("webcam")
+(phony-defun webcam ("just webcam")
 	(obs-websocket-set-scene "Just webcam"))
-;; OBS voice commands:1 ends here
+(phony-defun hide-webcam ((| "hide webcam" "webcam off"))
+	(obs-websocket-set-scene-item-enabled :sourceName "Webcam" :sceneItemEnabled :json-false)
+	(when (string-match "webcam" obs-websocket-scene)
+		(obs-websocket-set-scene "Current task and webcam")))
+(phony-defun show-webcam ((| "show webcam" "webcam on"))
+	(obs-websocket-set-scene-item-enabled :sourceName "Webcam" :sceneItemEnabled t))
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-emacslisten-numbers-in-french][Numbers in French:1]]
+(phony-dictionary-put "twenty-one" 'phony-stdlib--number-component 21)
+;; (phony-parser--parse-utterance "chuck twenty")
+;; (phony-parser--parse-utterance "chuck twenty-one")
+
+
 (phony-define-dictionary sacha-phony-fr-digit
-"A number between 0 and 9."
-:provides digit
-'(("zéro" . 0)
-  ("un" . 1)
-  ("une" . 1)
-  ("deux" . 2)
-  ("trois" . 3)
-  ("quatre" . 4)
-  ("cinq" . 5)
-  ("six" . 6)
-  ("sept" . 7)
-  ("huit" . 8)
-  ("neuf" . 9)))
+	"A number between 0 and 9."
+	'(("zéro" . 0)
+		("un" . 1)
+		("une" . 1)
+		("deux" . 2)
+		("trois" . 3)
+		("quatre" . 4)
+		("cinq" . 5)
+		("six" . 6)
+		("sept" . 7)
+		("huit" . 8)
+		("neuf" . 9)))
 
 (phony-define-dictionary sacha-phony-fr-teens
-"A number between 10 and 19."
-      '(("onze" . 11)
-  ("douze" . 12)
-  ("treize" . 13)
-  ("quatorze" . 14)
-  ("quinze" . 15)
-  ("seize" . 16)
-  ("dix sept" . 17)
-  ("dix-sept" . 17)
-  ("dix huit" . 18)
-  ("dix-huit" . 18)
-  ("dix neuf" . 19)
-  ("dix-neuf" . 19)
-	      ("dix" . 10)))
+	"A number between 10 and 19."
+  '(("onze" . 11)
+		("douze" . 12)
+		("treize" . 13)
+		("quatorze" . 14)
+		("quinze" . 15)
+		("seize" . 16)
+		("dix sept" . 17)
+		("dix-sept" . 17)
+		("dix huit" . 18)
+		("dix-huit" . 18)
+		("dix neuf" . 19)
+		("dix-neuf" . 19)
+	  ("dix" . 10)))
 
 (phony-define-dictionary sacha-phony-fr-tens
-"A number between 20 and 90 divisible by 10."
-'(("vingt" . 20)
-  ("trente" . 30)
-  ("quarante" . 40)
-  ("cinquante" . 50)
-  ("soixante" . 60)
-  ("soixante dix" . 70)
-  ("quatre vingt" . 80)
-  ("quatre vingt dix" . 90)))
+	"A number between 20 and 90 divisible by 10."
+	'(("vingt" . 20)
+		("trente" . 30)
+		("quarante" . 40)
+		("cinquante" . 50)
+		("soixante" . 60)
+		("soixante dix" . 70)
+		("quatre vingt" . 80)
+		("quatre vingt dix" . 90)))
 
 (phony-define-dictionary sacha-phony-fr-numbers-scale
-"A number 10^(3*n), or 100."
-      '(("cent" . 100)
-	      ("mille" . 1000)))
+	"A number 10^(3*n), or 100."
+  '(("cent" . 100)
+	  ("mille" . 1000)))
 
 (phony-define-dictionary sacha-phony-fr-number-component
-"A number that partakes in the utterance of a number."
-(append
-       (phony-dictionary-alist 'sacha-phony-fr-tens)
-       (phony-dictionary-alist 'sacha-phony-fr-teens)
-       (phony-dictionary-alist 'sacha-phony-fr-digit)
- (phony-dictionary-alist 'sacha-phony-fr-numbers-scale)))
+	"A number that partakes in the utterance of a number."
+	(append
+   (phony-dictionary-alist 'sacha-phony-fr-tens)
+   (phony-dictionary-alist 'sacha-phony-fr-teens)
+   (phony-dictionary-alist 'sacha-phony-fr-digit)
+	 (phony-dictionary-alist 'sacha-phony-fr-numbers-scale)))
 
 (defun sacha-phony-fr-parse-number (parts)
-"Parse PARTS, a number sequence, into a number.
+	"Parse PARTS, a number sequence, into a number.
 
 PARTS corresponds to how the number would be uttered.  E.g.,
 
 (2 1000 5 100 20 3)
 
 parses into 2523."
-(setq parts (phony-stdlib--collapse-tens parts))
-(let ((scales (seq-map #'cdr (phony-dictionary-alist
-			      'sacha-phony-fr-numbers-scale))))
-  (seq-doseq (scale scales)
-    (setq parts (phony-stdlib--collapse-scale parts scale))))
-(string-to-number
- (string-join (seq-map #'number-to-string parts))))
+	(setq parts (phony-stdlib--collapse-tens parts))
+	(let ((scales (seq-map #'cdr (phony-dictionary-alist
+																'sacha-phony-fr-numbers-scale))))
+		(seq-doseq (scale scales)
+			(setq parts (phony-stdlib--collapse-scale parts scale))))
+	(string-to-number
+	 (string-join (seq-map #'number-to-string parts))))
 
 (phony-defun sacha-phony-fr-number-string
-  ((+ (? "et") (components sacha-phony-fr-number-component)))
-"A string containing a number, parsed from COMPONENTS.
+		((+ (? "et") (components sacha-phony-fr-number-component)))
+	"A string containing a number, parsed from COMPONENTS.
 
 If COMPONENTS contains leading zeroes, the number string does as well."
-:interactive nil
-(let* ((parts components)
-       (initial-zeroes (seq-take-while (apply-partially #'= 0) parts))
-       (initial-zero-string (seq-into (seq-map (lambda (_) ?0) initial-zeroes) 'string)))
-  (if (= (seq-length initial-zeroes) (seq-length parts))
-      initial-zero-string
-    (concat initial-zero-string
-	    (number-to-string (phony-stdlib--parse-number parts))))))
+	:interactive nil
+	(let* ((parts components)
+				 (initial-zeroes (seq-take-while (apply-partially #'= 0) parts))
+				 (initial-zero-string (seq-into (seq-map (lambda (_) ?0) initial-zeroes) 'string)))
+		(if (= (seq-length initial-zeroes) (seq-length parts))
+				initial-zero-string
+			(concat initial-zero-string
+							(number-to-string (phony-stdlib--parse-number parts))))))
 
-(phony-defun sacha-phony-fr-number ((number-string sacha-phony-fr-number-string))
-"A number.
+;; (phony-defun sacha-phony-fr-number ((number-string sacha-phony-fr-number-string))
+;; 	"A number.
 
-NUMBER-STRING is parsed by `string-to-number'."
-:interactive nil
-:provides number
-(string-to-number number-string))
+;; NUMBER-STRING is parsed by `string-to-number'."
+;; 	:interactive nil
+;; 	:contributes-to number
+;; 	(string-to-number number-string))
 
 ;; (phony--export-all)
-;; (sacha-phony-evaluate "dix neuf")
-;(sacha-phony-evaluate "mille neuf cent quatre vingt dix neuf")
+;; (phony-parser--parse-utterance "double one")
+;; (phony-parser--parse-utterance "dix neuf")
+																				;(sacha-phony-evaluate "mille neuf cent quatre vingt dix neuf")
 
-(defun sacha-phony-sanitize-literal (s)
-  "Lowercase and remove punctuation in S."
-  (replace-regexp-in-string "[-,\\.!?:]" "" (downcase s)))
-;; Numbers in French:1 ends here
-
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:11]]
 (eval-when-compile (require 'phony))
 (require 'phony)
 
@@ -919,26 +941,36 @@ NUMBER-STRING is parsed by `string-to-number'."
 	"Set the voice cursor to the clocked task."
 	(sacha-whisper-use-currently-clocked-task)
 	(sacha-whisper-audio-feedback "Clock."))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:11 ends here
 
-;; [[file:../Sacha.org::#web-spookfox-find-current-page-in-the-buffer][Find current page in the buffer:2]]
-;;;###autoload
-(defun sacha-spookfox-find-link ()
-  "Look for the current link in the buffer.
-If not found, report the error and stay at the current position."
-  (interactive)
-	(let ((pos (point))
-				(url (spookfox-js-injection-eval-in-active-tab "window.location.href" t)))
-		(goto-char (point-min))
-		(unless (re-search-forward (regexp-quote url) nil t)
-			(goto-char pos)
-			(error "%s not found" url))))
-;; Find current page in the buffer:2 ends here
+(phony-defun voice-continue ("voice continue")
+	"Set the voice cursor to the end of the voice overlay."
+	(with-current-buffer (overlay-buffer sacha-whisper-voice-region-overlay)
+		(save-excursion
+			(goto-char (overlay-end sacha-whisper-voice-region-overlay))
+			(setq sacha-whisper-target-markers (list (point-marker)))))
+	(sacha-whisper-audio-feedback "Continue."))
 
-;; [[file:../Sacha.org::#streaming-and-videos-laser-pointer][Laser pointer:2]]
+(phony-defun voice-move ("voice move")
+	"Move the contents of the voice overlay here instead."
+	(let ((text (with-current-buffer (overlay-buffer sacha-whisper-voice-region-overlay)
+								(prog1 (buffer-substring (overlay-start sacha-whisper-voice-region-overlay)
+																				 (overlay-end sacha-whisper-voice-region-overlay))
+									(delete-region (overlay-start sacha-whisper-voice-region-overlay)
+																 (overlay-end sacha-whisper-voice-region-overlay))
+									(delete-overlay sacha-whisper-voice-region-overlay)
+									(setq sacha-whisper-target-markers nil)))))
+		(insert text)))
+
+
+(phony-defun grab-line "grab line"
+	(sacha-subed-mpv-ocr-and-select-line-as-comment))
+
+(phony-defun find-current-link "find current link"
+	(sacha-spookfox-find-link)
+	)
+
 ;(with-eval-after-load 'phony
 ;	(phony-defun laser ("laser") (sacha-highlight-pointer-minor-mode)))
-;; Laser pointer:2 ends here
 
 (provide 'sacha-phony)
 ;;; sacha-phony.el ends here

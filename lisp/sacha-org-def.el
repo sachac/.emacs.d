@@ -1,6 +1,6 @@
 ;;; sacha-org-def.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,19 +27,18 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Linking to and exporting function definitions in Org Mode
-;;   https://sachachua.com/dotemacs#linking-to-and-exporting-function-definitions-in-org-mode
+;;   <dotemacs:linking-to-and-exporting-function-definitions-in-org-mode>
 ;;
 ;; - Still allow linking to the file
-;;   https://sachachua.com/dotemacs#org-mode-linking-to-and-exporting-function-definitions-in-org-mode-still-allow-linking-to-the-file
+;;   <dotemacs:org-mode-linking-to-and-exporting-function-definitions-in-org-mode-still-allow-linking-to-the-file>
 ;;
 ;; - Including variables
-;;   https://sachachua.com/dotemacs#including-variables
+;;   <dotemacs:including-variables>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::org-defun-link][org-defun-link]]
 ;;;###autoload
 (defun sacha-org-defun-complete ()
 	"Return function definitions."
@@ -163,18 +162,14 @@ If it's from a tangled file, follow the link."
 												 :export #'sacha-org-defun-open-export
 												 :complete #'sacha-org-defun-open-complete
 												 :insert-description #'sacha-org-defun-link-description)
-;; org-defun-link ends here
 
-;; [[file:../Sacha.org::#org-mode-linking-to-and-exporting-function-definitions-in-org-mode-still-allow-linking-to-the-file][Still allow linking to the file:1]]
 ;;;###autoload
 (defun sacha-org-defun-store-file-link ()
 	"Store a link to the file itself."
 	(when (derived-mode-p 'emacs-lisp-mode)
 		(org-link-store-props :type "file"
 													:link (concat "file:" (buffer-file-name)))))
-;; Still allow linking to the file:1 ends here
 
-;; [[file:../Sacha.org::org-defvar-link][org-defvar-link]]
 ;;;###autoload
 (defun sacha-org-defvar-complete ()
 	"Return variable definitions."
@@ -264,7 +259,6 @@ If it's from a tangled file, follow the link."
 												 :insert-description #'sacha-org-defvar-link-description
 												 ; :store #'sacha-org-def-store  ; already added by defun link
 												 )
-;; org-defvar-link ends here
 
 (provide 'sacha-org-def)
 ;;; sacha-org-def.el ends here

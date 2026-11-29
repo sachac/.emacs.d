@@ -1,6 +1,6 @@
 ;;; sacha-tts.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,16 +27,15 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Foot pedal
-;;   https://sachachua.com/dotemacs#keybindings-foot-pedal
+;;   <dotemacs:keybindings-foot-pedal>
 ;;
 ;; - Speech synthesis (experimental)
-;;   https://sachachua.com/dotemacs#speech-synthesis-experimental
+;;   <dotemacs:speech-synthesis-experimental>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#keybindings-foot-pedal][Foot pedal:1]]
 (defun sacha-speechd-speak-sentence-and-advance ()
   "Speak the current sentence and move forward."
   (interactive)
@@ -49,16 +48,13 @@
   (backward-sentence)
   (call-interactively #'speechd-speak-read-sentence)
   (forward-sentence))
-;; Foot pedal:1 ends here
 
-;; [[file:../Sacha.org::#speech-synthesis-experimental][Speech synthesis (experimental):2]]
 (defvar sacha-espeak-command "c:/program files (x86)/espeak/command_line/espeak.exe")
 ;;;###autoload
 (defun sacha-say (string &optional speed)
   (interactive "MString: ")
   (setq speed (or speed 175))
   (call-process sacha-espeak-command nil nil nil string "-s" speed))
-;; Speech synthesis (experimental):2 ends here
 
 (provide 'sacha-tts)
 ;;; sacha-tts.el ends here

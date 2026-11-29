@@ -1,6 +1,6 @@
 ;;; sacha-org-refile.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,37 +27,36 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Org Mode: Prompt for a heading and then refile it to point
-;;   https://sachachua.com/dotemacs#org-mode-filing-org-mode-prompt-for-a-heading-and-then-refile-it-to-point
+;;   <dotemacs:org-mode-filing-org-mode-prompt-for-a-heading-and-then-refile-it-to-point>
 ;;
 ;; - Bounce to another file
-;;   https://sachachua.com/dotemacs#bounce-to-another-file
+;;   <dotemacs:bounce-to-another-file>
 ;;
-;; - Jump to Org location by substring
-;;   https://sachachua.com/dotemacs#jump-to-org-location-by-substring
+;; - TEACH Jump to Org location by substring
+;;   <dotemacs:jump-to-org-location-by-substring>
 ;;
 ;; - Quick way to jump
-;;   https://sachachua.com/dotemacs#quick-way-to-jump
+;;   <dotemacs:quick-way-to-jump>
 ;;
 ;; - Refile inbox entries to a smaller set of org-refile-targets
-;;   https://sachachua.com/dotemacs#refile-inbox
+;;   <dotemacs:refile-inbox>
 ;;
 ;; - Automatically refiling Org Mode headings based on tags
-;;   https://sachachua.com/dotemacs#refile-tags
+;;   <dotemacs:refile-tags>
 ;;
 ;; - Moving lines around
-;;   https://sachachua.com/dotemacs#destination
+;;   <dotemacs:destination>
 ;;
 ;; - Organizing my blog index
-;;   https://sachachua.com/dotemacs#organizing-sacha-blog-index
+;;   <dotemacs:organizing-sacha-blog-index>
 ;;
 ;; - Refiling Org Mode notes to headings in the same file
-;;   https://sachachua.com/dotemacs#quickly-refiling-org-mode-notes-to-headings-in-the-same-file
+;;   <dotemacs:quickly-refiling-org-mode-notes-to-headings-in-the-same-file>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#org-mode-filing-org-mode-prompt-for-a-heading-and-then-refile-it-to-point][Org Mode: Prompt for a heading and then refile it to point:1]]
 ;;;###autoload
 (defun sacha-org-refile-to-point (refloc)
 	"Prompt for a heading and refile it to point."
@@ -72,9 +71,7 @@
 						(goto-char pos)
 						(org-copy-subtree 1 t))))
 			(org-paste-subtree nil nil nil t))))
-;; Org Mode: Prompt for a heading and then refile it to point:1 ends here
 
-;; [[file:../Sacha.org::#bounce-to-another-file][Bounce to another file:1]]
 ;;;###autoload
 (defun sacha-org-bounce-to-file (file)
 "Toggle subtree between its home file and another file.
@@ -105,9 +102,7 @@ Limitations: Reinserts entry at bottom of subtree, uses kill ring."
       (unless (bolp) (insert "\n"))
       (org-yank)
       (save-buffer)))))
-;; Bounce to another file:1 ends here
 
-;; [[file:../Sacha.org::#jump-to-org-location-by-substring][Jump to Org location by substring:1]]
 ;; Example: (org-refile 4 nil (sacha-org-refile-get-location-by-substring "Other Emacs"))
 ;;;###autoload
 (defun sacha-org-refile-get-location-by-substring (regexp &optional file)
@@ -173,17 +168,13 @@ Limitations: Reinserts entry at bottom of subtree, uses kill ring."
 (eval-when-compile (require 'quantified nil t))
 (sacha-org-clock-in-refile "Off my computer")
 (quantified-track category))
-;; Jump to Org location by substring:1 ends here
 
-;; [[file:../Sacha.org::#quick-way-to-jump][Quick way to jump:1]]
 ;;;###autoload
 (defun sacha-org-jump ()
   (interactive)
   (let ((current-prefix-arg '(4)))
     (call-interactively 'org-refile)))
-;; Quick way to jump:1 ends here
 
-;; [[file:../Sacha.org::#refile-inbox][Refile inbox entries to a smaller set of org-refile-targets:1]]
 ;;;###autoload
 (defun sacha-org-refile-to-subset (arg)
 	"Refile to a smaller set of targets."
@@ -204,17 +195,13 @@ Limitations: Reinserts entry at bottom of subtree, uses kill ring."
 	(or (sacha-org-refile-current-entry-to-tag-target)
 			(sacha-org-refile-to-subset arg)))
 
-;; Refile inbox entries to a smaller set of org-refile-targets:1 ends here
 
-;; [[file:../Sacha.org::#refile-tags][Automatically refiling Org Mode headings based on tags:1]]
 (defcustom sacha-org-refile-tag-targets nil
 	"Searches and IDs."
 	:group 'sacha
 	:type '(repeat (cons string string string)))
 
-;; Automatically refiling Org Mode headings based on tags:1 ends here
 
-;; [[file:../Sacha.org::#refile-tags][Automatically refiling Org Mode headings based on tags:3]]
 (defvar sacha-org-tag-target-files
       nil
       "Files to check for tag targets.")
@@ -307,9 +294,7 @@ Limitations: Reinserts entry at bottom of subtree, uses kill ring."
       (with-current-buffer (find-file-noselect sacha-org-inbox-file)
 	      (dolist (rule sacha-org-refile-tag-targets)
 		      (sacha-org-refile-matches-to-heading (car rule) (cadr rule) 'file))))
-;; Automatically refiling Org Mode headings based on tags:3 ends here
 
-;; [[file:../Sacha.org::#destination][Moving lines around:1]]
 ;;;###autoload
 (defun sacha-org-move-line-to-destination ()
 "Moves the current list item to DESTINATION in the current buffer.
@@ -333,9 +318,7 @@ and indent it one level."
 	(org-end-of-item-list)
 	(insert string "\n"))))))
 
-;; Moving lines around:1 ends here
 
-;; [[file:../Sacha.org::#destination][Moving lines around:2]]
 ;;;###autoload
 (defun sacha-org-move-line-to-end-of-list ()
   "Move the current list item to the end of the list."
@@ -347,9 +330,7 @@ and indent it one level."
       (org-end-of-item-list)
       (insert string))))
 
-;; Moving lines around:2 ends here
 
-;; [[file:../Sacha.org::#organizing-sacha-blog-index][Organizing my blog index:1]]
 ;;;###autoload
 (defun sacha-org-file-blog-index-entries ()
 "Keep filing until I press `C-g'."
@@ -390,9 +371,7 @@ and indent it one level."
 	  (goto-char (line-beginning-position))
 	  (insert s)
 	  (org-update-statistics-cookies nil)))))))
-;; Organizing my blog index:1 ends here
 
-;; [[file:../Sacha.org::sacha-org-refile-in-file][sacha-org-refile-in-file]]
 ;;;###autoload
 (defun sacha-org-refile-in-file (&optional prefix)
 "Refile to a target within the current file."
@@ -415,7 +394,6 @@ and indent it one level."
 				      (org-end-of-subtree t t)
 				      (org-paste-subtree))))))
 
-;; sacha-org-refile-in-file ends here
 
 (provide 'sacha-org-refile)
 ;;; sacha-org-refile.el ends here

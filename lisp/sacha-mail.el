@@ -1,6 +1,6 @@
 ;;; sacha-mail.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,22 +27,21 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Turn Org subtree into an e-mail
-;;   https://sachachua.com/dotemacs#mail-and-news-turn-org-subtree-into-an-e-mail
+;;   <dotemacs:mail-and-news-turn-org-subtree-into-an-e-mail>
 ;;
-;; - Send mail asynchronously
-;;   https://sachachua.com/dotemacs#async-smtpmail
+;; - TOBLOG Send mail asynchronously
+;;   <dotemacs:async-smtpmail>
 ;;
 ;; - Add comment to blog post
-;;   https://sachachua.com/dotemacs#mail-and-news-notmuch-add-comment-to-blog-post
+;;   <dotemacs:mail-and-news-notmuch-add-comment-to-blog-post>
 ;;
 ;; - Approve or discard Mailman messages
-;;   https://sachachua.com/dotemacs#approve-or-discard-mailman-messages
+;;   <dotemacs:approve-or-discard-mailman-messages>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#mail-and-news-turn-org-subtree-into-an-e-mail][Turn Org subtree into an e-mail:1]]
 ;;;###autoload
 (defun sacha-mail-compose-org-subtree ()
   "Put this Org subtree into an e-mail. Remove drawers."
@@ -53,9 +52,7 @@
 		(save-excursion
 			(message-goto-body)
 			(insert text))))
-;; Turn Org subtree into an e-mail:1 ends here
 
-;; [[file:../Sacha.org::#async-smtpmail][Send mail asynchronously:1]]
 ;;;###autoload
 (defun sacha-async-smtpmail-send-it ()
   (let ((to          (message-field-value "To"))
@@ -75,9 +72,7 @@
           (smtpmail-send-it)))
      `(lambda (&optional _ignore)
 				(message "Delivering message to %s...done" ,to)))))
-;; Send mail asynchronously:1 ends here
 
-;; [[file:../Sacha.org::#mail-and-news-notmuch-add-comment-to-blog-post][Add comment to blog post:1]]
 ;;;###autoload
 (defun sacha-message-add-blog-comment (url)
 	(interactive (list (sacha-complete-blog-post-url)))
@@ -99,9 +94,7 @@
 																	(org-export-string-as message 'html t)
 																	)))))
 			(find-file (sacha-11ty-add-blog-comment new-comment url)))))
-;; Add comment to blog post:1 ends here
 
-;; [[file:../Sacha.org::#approve-or-discard-mailman-messages][Approve or discard Mailman messages:1]]
 ;;;###autoload
 (defun sacha-mailman-approve ()
   "Approve this mailing list message."
@@ -138,7 +131,6 @@
 	(browse-url (concat "https://lists.gnu.org/mailman/admindb/" list-id "?adminpw="
 												(url-hexify-string (string-trim (shell-command-to-string
 																												 (concat "pass " list-id)))))))
-;; Approve or discard Mailman messages:1 ends here
 
 (provide 'sacha-mail)
 ;;; sacha-mail.el ends here

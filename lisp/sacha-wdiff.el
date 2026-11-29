@@ -1,6 +1,6 @@
 ;;; sacha-wdiff.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Wdiff
-;;   https://sachachua.com/dotemacs#wdiff
+;;   <dotemacs:wdiff>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#wdiff][Wdiff:1]]
 (defvar sacha-wdiff-mode-font-lock-keywords
 `(("{\\+\\(.*?\\)\\+}" . 'diff-added)
   ("\\[\\-\\(.*?\\)\\-\\]" . 'diff-removed)))
@@ -115,7 +114,6 @@
 (defun sacha-wdiff-next-loop ()
 (interactive)
 (while (sacha-wdiff-next)))
-;; Wdiff:1 ends here
 
 (provide 'sacha-wdiff)
 ;;; sacha-wdiff.el ends here

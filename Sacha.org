@@ -176,6 +176,21 @@ If things break, I can use:
 - ~trace-function-background~ to get information printed to a buffer
 - ~profiler-start~ to find out more about slow functions
 
+I've set my ~bug-hunter-header~ to load my ~early-init.el~.
+
+#+begin_src emacs-lisp :eval never-export :tangle no
+(bug-hunter-file
+ "~/sync/emacs/Sacha.el"
+ '(progn
+	 (package-initialize)
+	 (add-to-list 'load-path "~/proj/subed/subed")
+	 (require 'subed-config)
+	 (find-file "~/proj/yay-emacs/ye24-sacha-and-prot-emacs-newbies-and-starter-kits.vtt")
+	 (equal (face-attribute 'subed-time-face :inherit) 'magit-dimmed)))
+;	 (cl-assert (not )))
+
+#+end_src
+
 ** Starting up
 :PROPERTIES:
 :CUSTOM_ID: starting-up
@@ -6028,13 +6043,13 @@ and some code to clean things up:
 
 #+begin_src emacs-lisp :tangle lisp/sacha-subed.el
 ;;;###autoload
-(defun sacha-subed-clean-up-youtube-vtt ()
+(defun sacha-subed-clean-up-youtube-vtt (&optional list)
   "Remove duplicate lines and word timestamps."
   (interactive)
-	(goto-char (point-min))
-	(subed-word-data-remove-word-timestamps)
-	(goto-char (point-min))
-	(subed-delete-duplicate-lines))
+	(unless list (goto-char (point-min)))
+	(subed-word-data-remove-word-timestamps nil nil list)
+	(unless list (goto-char (point-min)))
+	(subed-delete-duplicate-lines nil nil list))
 
 ;;;###autoload
 (defun sacha-subed-clean-up-youtube-vtt-and-convert-to-sentence-lines ()
@@ -9213,6 +9228,7 @@ From https://code.tecosaur.net/tec/emacs-config/commit/1e6e64991e"
 #+end_src
 
 #+begin_src emacs-lisp
+(require 'sacha-misc)
 (add-function :after after-focus-change-function #'sacha-track-active-frame)
 #+end_src
 
@@ -9302,6 +9318,40 @@ emacsclient --eval "(sacha-whisper-emacsclient)"
 :END:
 
 https://emacslisten.org
+
+
+#+begin_src emacs-lisp :tangle lisp/sacha-phony.el
+;;;###autoload
+(defun sacha-phony-sanitize-literal (s)
+  "Lowercase and remove punctuation in S."
+  (replace-regexp-in-string "[-,\\.!?:]" "" (downcase s)))
+#+end_src
+
+#+begin_src emacs-lisp
+  (use-package simulacrum)
+  (use-package phony
+    :load-path "~/vendor/phony.el"
+		:commands (phony-mode)
+    :init
+    (server-mode 1)
+    (setq phony-recognition-engine nil)
+    (phony-mode 1)
+    :config
+		(require 'phony-experimental)
+		(phony-experimental-set-parser-literal-normalizer
+     #'sacha-phony-sanitize-literal)
+		(load-file "~/sync/emacs/lisp/sacha-phony.el")
+		(setq phony--debounce-export-requests nil)
+		(phony--export-all))
+
+(use-package phony-talon-community-bindings
+  :load-path "~/vendor/phony.el")
+  (use-package cursorfree
+  	:load-path "~/vendor/cursorfree.el"
+  	:config
+  	(cursorfree-phony-mode)
+  	)
+#+end_src
 
 #+begin_src emacs-lisp :tangle lisp/sacha-phony.el
 (require 'phony-parser)
@@ -9458,9 +9508,7 @@ If DATE is t, clock in immediately."
 
 (phony-defun inbox ("inbox")
 	"Jump to inbox."
-	(sacha-org-goto-inbox-target)
-	(widen)
-  (sacha-org-goto-inbox-target))
+	(call-interactively #'sacha-org-goto-inbox-target))
 
 ;; org edit source block
 (phony-defun sacha-phony-edit-block ("edit block")
@@ -9501,7 +9549,7 @@ If DATE is t, clock in immediately."
 				(forward-line 1)
 				(hl-line-highlight))
 		(org-todo status)
-		(org-next-visible-heading)))
+		(org-next-visible-heading 1)))
 (phony-defun agenda ("agenda")
 	(sacha-org-check-agenda))
 (phony-defun org-reschedule ((date date))
@@ -9514,21 +9562,25 @@ If DATE is t, clock in immediately."
 		(org-schedule nil date)
 		(org-next-visible-heading 1)))
 
-(phony-defun mark-done ((| "done" "task done"))
+(phony-define-dictionary org-task-status
+	"Org task status"
+	'(("done" . "DONE")
+		("waiting" . "WAITING")
+		("started" . "STARTED")
+		("cancelled" . "CANCELLED")
+		("running" . "RUNNING")
+		("ready" . "READY")))
+
+(phony-defun org-update-task-status ((status org-task-status))
+  "Change TODO state of an item."
+	(sacha-phony-org-todo-and-next status))
+(phony-defun org-done ("got it")
   "Change TODO state of an item."
 	(sacha-phony-org-todo-and-next "DONE"))
-(phony-defun mark-waiting ("waiting")
-  "Change TODO state of an item."
-  (sacha-phony-org-todo-and-next "WAITING"))
-(phony-defun mark-started ("started")
-  "Change TODO state of an item."
-  (sacha-phony-org-todo-and-next "STARTED"))
-(phony-defun mark-cancelled ("cancelled")
-  "Change TODO state of an item."
-  (sacha-phony-org-todo-and-next "CANCELLED"))
-(phony-defun mark-started ("started")
-  "Change TODO state of an item."
-  (sacha-phony-org-todo-and-next "STARTED"))
+
+(phony-defun org-log-note ("log" phrase)
+	"Log PHRASE to the logbook."
+	(sacha-org-log-note phrase))
 
 (phony-defun refresh ("refresh")
 	(pcase major-mode
@@ -9636,10 +9688,18 @@ Set `learn-lang-language' and `learn-lang-tts-function' as needed."
 
 Lots of inspiration from https://github.com/NapoleonWils0n/freebsd-dotfiles-xps/blob/master/.config/emacs/lisp/phony-speech-commands.el
 
+Started moving some of my commands to https://github.com/sachac/speech-commands-phony
+
+#+begin_src emacs-lisp
+(use-package speech-commands-phony
+	:load-path "~/proj/speech-commands-phony"
+	:init
+	(require 'sc-basic)  ; add require lines for the different modules you want
+	(require 'sc-subed)
+	(require 'sc-org)
+	)
+#+end_src
 #+begin_src emacs-lisp :tangle lisp/sacha-phony.el
-(phony-defun undo ("undo") (undo))
-(phony-defun redo ("redo") (undo-redo))
-(phony-defun winner ("winner") (winner-undo))
 
 (defun sacha-maybe-capitalize-for-insertion (text)
   "Maybe capitalize TEXT."
@@ -9659,6 +9719,7 @@ Lots of inspiration from https://github.com/NapoleonWils0n/freebsd-dotfiles-xps/
 	"Insert phrase but capitalize the first letter."
 	(sacha-whisper-insert (upcase (substring text 0 1))
 					(substring text 1)))
+
 (phony-defun kebab ("kebab" (text phrase))
 	"Insert phrase with dashes."
 	(insert (replace-regexp-in-string "-$" "" (downcase (replace-regexp-in-string "[,\\. ]+" "-" text)))))
@@ -9678,23 +9739,24 @@ Lots of inspiration from https://github.com/NapoleonWils0n/freebsd-dotfiles-xps/
 	:contributes-to target
 	(cons 'function
 				(bounds-of-thing-at-point 'defun)))
-(phony-defun sentence "sentence"
-	:contributes-to target
-	(cons 'sentence
-				(bounds-of-thing-at-point 'sentence)))
 (phony-defun sentence-fr "phrase"
 	:contributes-to target
 	(cons 'sentence
 				(bounds-of-thing-at-point 'sentence)))
+
+(phony-defun sentence "sentence"
+	:contributes-to target
+	(cons 'sentence
+				(bounds-of-thing-at-point 'sentence)))
+
 (phony-defun buffer "buffer"
 	:contributes-to target
 	(cons 'buffer
-				(bounds-of-thing-at-point 'buffer)))
+				(cons (point-min) (point-max))))
 (phony-defun line "line"
 	:contributes-to target
 	(cons 'line
 				(bounds-of-thing-at-point 'line)))
-
 (phony-defun voice "voice"
 	"Current voice region context."
 	:contributes-to target
@@ -9785,44 +9847,25 @@ Lots of inspiration from https://github.com/NapoleonWils0n/freebsd-dotfiles-xps/
 			(mark-paragraph)))
 	(org-toggle-item nil))
 
-(phony-defun open-file ("open" "file")
-  "Open file under cursor."
-  (ffap))
-(phony-defun save ("save")
-  "Save buffer."
-  (save-buffer))
-(phony-defun close ("close")
-  "Close current buffer."
-  (kill-current-buffer))
-(phony-defun buffer ("buffer" (? (text phrase)))
-  "Switch to buffer."
-	(if text
-			(setq unread-command-events (listify-key-sequence (concat text (kbd "RET")))))
-	(let ((vertico-sort-function 'vertico-sort-length-alpha))
-    (call-interactively #'consult-buffer)))
+(phony-defun open-favorite ("open" phrase)
+  "Open the favorite."
+  (if-let* ((url (sacha-org-favorite-match phrase)))
+      (org-link-open-from-string url)
+    (browse-url (concat "https://www.google.com/search?q=" (url-encode-url phrase))))
+  "")
 
-(phony-defun other ("other")
-	"Switch to other window."
-	(other-window 1))
+(phony-defun open-favorite-in-background ((| "web" "background") "open" phrase)
+  "Open the favorite in the background."
+  (if-let* ((url (sacha-org-favorite-match (sacha-phony-parser--sanitize phrase))))
+			(let ((browse-url-browser-function #'sacha-spookfox-background-tab))
+				(org-link-open-from-string url))
+    (sacha-spookfox-background-tab (concat "https://www.google.com/search?q=" (url-encode-url phrase))))
+  "")
 
-(phony-defun delete-window ("delete" "window")
-	"Delete window."
-	(delete-window))
-(phony-defun delete-other-window ("delete" "other" "windows")
-	"Delete other window."
-	(delete-other-windows))
-(phony-defun transpose ("transpose")
-	"Transpose windows."
-	(transpose-windows))
+
 
 ;; You know what I need?
 ;; I want to delete the last three lines sort of command.
-
-(phony-defun delete-last-n-lines ("delete the last" (number phony-stdlib--number-component) "lines")
-	"Delete the last N lines."
-	(let ((end (line-end-position)))
-		(forward-line (- (1- number)))
-		(delete-region (line-beginning-position) end)))
 
 (phony-defun delete-target ("delete" (target target))
 	"Delete TARGET."
@@ -9836,37 +9879,11 @@ Lots of inspiration from https://github.com/NapoleonWils0n/freebsd-dotfiles-xps/
 	(sacha-mark-bounds (cdr target))
 	(kill-new (buffer-substring (cadr target) (cddr target))))
 
-(phony-defun next-sentence ("next sentence")
-  (forward-sentence))
-(phony-defun previous-sentence ("previous sentence")
-  (previous-sentence))
-
-(phony-defun next-paragraph ("next paragraph")
-  "Go to next paragraph."
-  (forward-paragraph))
-
-(phony-defun previous-paragraph ("previous paragraph")
-  "Go to previous paragraph."
-  (backward-paragraph))
-(phony-defun next-heading ("previous heading")
-	(org-previous-visible-heading))
-(phony-defun previous-heading ("next heading")
-	(org-next-visible-heading))
-(phony-defun beginning-of-buffer ("top")
-  (beginning-of-buffer))
-(phony-defun bottom ("bottom")
-  (end-of-buffer))
-(phony-defun end-of-buffer ("bottom")
-  (end-of-buffer))
-
 (phony-defun narrow ("narrow" (target target))
 	(narrow-to-region (cadr target)
 										(cddr target)))
 
-(phony-defun widen ("widen")
-	(widen))
-(phony-defun zoom-out ("zoom out")
-	(widen))
+
 
 (phony-define-dictionary on-or-off
   "t or nil."
@@ -9881,7 +9898,7 @@ Lots of inspiration from https://github.com/NapoleonWils0n/freebsd-dotfiles-xps/
 		(speech-input-vad-stop))
 	(sacha-whisper-audio-feedback (if state "on" "off")))
 
-(phony-defun emoji ("emoji" phrase)
+(phony-defun emoji ("emoji" phrase)    	; simulate keyboard
 	"Insert the named emoji."
 	(setq unread-command-events
 				(listify-key-sequence
@@ -9891,6 +9908,67 @@ Lots of inspiration from https://github.com/NapoleonWils0n/freebsd-dotfiles-xps/
 					(kbd "RET"))))
 	(let ((vertico-sort-function 'vertico-sort-length-alpha))
     (call-interactively #'emoji-search)))
+
+(phony-defun web-search-focus ((| "web search" "google" "search web for" "search the web for" "look up") "focus" phrase)
+	"Search the web for PHRASE."
+	(browse-url (concat "https://www.google.com/search?q=" (url-hexify-string phrase))))
+
+(phony-defun web-search ((| "web search" "google" "search web for" "search the web for" "look up") phrase)
+	"Search the web for PHRASE."
+	(sacha-spookfox-background-tab (concat "https://www.google.com/search?q=" (url-hexify-string phrase))))
+
+(phony-defun web-search-no-ai ("web search plain" phrase)
+	"Search the web for PHRASE, no AI summary."
+	(sacha-spookfox-background-tab (concat "https://www.google.com/search?udm=14&q=" (url-hexify-string phrase))))
+
+(phony-defun web-scroll ("web scroll")
+	"Scroll the browser down."
+	(sacha-spookfox-scroll-down))
+
+(phony-defun web-scroll-up ("web scroll up")
+	"Scroll the browser up."
+	(sacha-spookfox-scroll-up))
+
+(phony-defun web-click ("web click" phrase)
+	"Try to click on a link."
+	(sacha-spookfox-click phrase))
+
+(phony-defun copy-this-post ((| "copy this post" "copy post"))
+  "Copy this post to my webserver."
+	(call-interactively #'sacha-org-11ty-copy-just-this-post))
+
+(phony-defun publish-my-blog ((| "publish" "publish my blog"))
+  "Publish my full blog."
+	(make-process :name "publish-my-blog"
+								:buffer (get-buffer-create "*publish*")
+								:command '("/bin/bash" "/home/sacha/bin/publish-my-blog")))
+
+
+(phony-define-dictionary keyboard-layout
+  "Keyboard layouts."
+  `(("qwerty" . "us")
+		("main" . "us -variant dvorak")
+		("reset" . "us -variant dvorak")
+		("dvorak" . "us -variant dvorak")
+		("french" . "us -variant dvorak-intl")))
+
+(phony-defun keyboard (keyboard-layout "layout")
+  "Change keyboard layout."
+	(shell-command-to-string (concat "setxkbmap -layout " keyboard-layout))
+	(shell-command-to-string "notify-send \"Keyboard Layout changed\" --icon=input-keyboard"))
+
+(phony-defun permalink "permalink"
+  "Copy the permalink for this post."
+	(sacha-org-11ty-copy-permalink))
+
+(phony-defun export-subtree ((| "export subtree" "export sub tree" "export tree"))
+  "Export this post."
+	(save-excursion
+		(when (org-entry-get-with-inheritance "EXPORT_ELEVENTY_PERMALINK")
+			(goto-char (org-find-property
+									"EXPORT_ELEVENTY_PERMALINK"
+									(org-entry-get-with-inheritance "EXPORT_ELEVENTY_PERMALINK"))))
+		(sacha-org-11ty-export-and-copy t t nil nil)))
 
 ;;
 ;; implement up/down five lines / sentences / paragraphs
@@ -10035,20 +10113,36 @@ Lots of inspiration from https://github.com/NapoleonWils0n/freebsd-dotfiles-xps/
 :END:
 
 #+begin_src emacs-lisp :tangle lisp/sacha-phony.el
-(phony-defun break-time ("stepping" "out")
+(phony-defun break-time ("stepping out")
 	(obs-websocket-set-scene "Break")
 	(sacha-whisper-audio-feedback "See you soon"))
 (phony-defun break-time-2 ("break" "time")
 	(obs-websocket-set-scene "Break")
 	(sacha-whisper-audio-feedback "See you soon"))
-(phony-defun im-back ("I'm" "back")
+(phony-defun im-back ("I'm back")
 	(obs-websocket-set-scene "Current task and webcam")
 	(sacha-whisper-audio-feedback "Welcome back"))
-(phony-defun share-my-screen ("share" "my" "screen")
+(phony-defun share-my-screen ("share my screen")
 	(obs-websocket-set-scene "Current task and webcam")
 	(sacha-whisper-audio-feedback "Shared"))
-(phony-defun webcam ("webcam")
+(phony-defun webcam ("just webcam")
 	(obs-websocket-set-scene "Just webcam"))
+(phony-defun hide-webcam ((| "hide webcam" "webcam off"))
+	(obs-websocket-set-scene-item-enabled :sourceName "Webcam" :sceneItemEnabled :json-false)
+	(when (string-match "webcam" obs-websocket-scene)
+		(obs-websocket-set-scene "Current task and webcam")))
+(phony-defun show-webcam ((| "show webcam" "webcam on"))
+	(obs-websocket-set-scene-item-enabled :sourceName "Webcam" :sceneItemEnabled t))
+#+end_src
+**** Tinker with numbers
+
+Sometimes Orukeet recognizes numbers with hyphens.
+
+#+begin_src emacs-lisp :tangle lisp/sacha-phony.el
+(phony-dictionary-put "twenty-one" 'phony-stdlib--number-component 21)
+;; (phony-parser--parse-utterance "chuck twenty")
+;; (phony-parser--parse-utterance "chuck twenty-one")
+
 #+end_src
 **** Numbers in French
 :PROPERTIES:
@@ -10058,130 +10152,103 @@ Work in progress
 
 #+begin_src emacs-lisp :tangle lisp/sacha-phony.el
 (phony-define-dictionary sacha-phony-fr-digit
-"A number between 0 and 9."
-:provides digit
-'(("zéro" . 0)
-  ("un" . 1)
-  ("une" . 1)
-  ("deux" . 2)
-  ("trois" . 3)
-  ("quatre" . 4)
-  ("cinq" . 5)
-  ("six" . 6)
-  ("sept" . 7)
-  ("huit" . 8)
-  ("neuf" . 9)))
+	"A number between 0 and 9."
+	'(("zéro" . 0)
+		("un" . 1)
+		("une" . 1)
+		("deux" . 2)
+		("trois" . 3)
+		("quatre" . 4)
+		("cinq" . 5)
+		("six" . 6)
+		("sept" . 7)
+		("huit" . 8)
+		("neuf" . 9)))
 
 (phony-define-dictionary sacha-phony-fr-teens
-"A number between 10 and 19."
-      '(("onze" . 11)
-  ("douze" . 12)
-  ("treize" . 13)
-  ("quatorze" . 14)
-  ("quinze" . 15)
-  ("seize" . 16)
-  ("dix sept" . 17)
-  ("dix-sept" . 17)
-  ("dix huit" . 18)
-  ("dix-huit" . 18)
-  ("dix neuf" . 19)
-  ("dix-neuf" . 19)
-	      ("dix" . 10)))
+	"A number between 10 and 19."
+  '(("onze" . 11)
+		("douze" . 12)
+		("treize" . 13)
+		("quatorze" . 14)
+		("quinze" . 15)
+		("seize" . 16)
+		("dix sept" . 17)
+		("dix-sept" . 17)
+		("dix huit" . 18)
+		("dix-huit" . 18)
+		("dix neuf" . 19)
+		("dix-neuf" . 19)
+	  ("dix" . 10)))
 
 (phony-define-dictionary sacha-phony-fr-tens
-"A number between 20 and 90 divisible by 10."
-'(("vingt" . 20)
-  ("trente" . 30)
-  ("quarante" . 40)
-  ("cinquante" . 50)
-  ("soixante" . 60)
-  ("soixante dix" . 70)
-  ("quatre vingt" . 80)
-  ("quatre vingt dix" . 90)))
+	"A number between 20 and 90 divisible by 10."
+	'(("vingt" . 20)
+		("trente" . 30)
+		("quarante" . 40)
+		("cinquante" . 50)
+		("soixante" . 60)
+		("soixante dix" . 70)
+		("quatre vingt" . 80)
+		("quatre vingt dix" . 90)))
 
 (phony-define-dictionary sacha-phony-fr-numbers-scale
-"A number 10^(3*n), or 100."
-      '(("cent" . 100)
-	      ("mille" . 1000)))
+	"A number 10^(3*n), or 100."
+  '(("cent" . 100)
+	  ("mille" . 1000)))
 
 (phony-define-dictionary sacha-phony-fr-number-component
-"A number that partakes in the utterance of a number."
-(append
-       (phony-dictionary-alist 'sacha-phony-fr-tens)
-       (phony-dictionary-alist 'sacha-phony-fr-teens)
-       (phony-dictionary-alist 'sacha-phony-fr-digit)
- (phony-dictionary-alist 'sacha-phony-fr-numbers-scale)))
+	"A number that partakes in the utterance of a number."
+	(append
+   (phony-dictionary-alist 'sacha-phony-fr-tens)
+   (phony-dictionary-alist 'sacha-phony-fr-teens)
+   (phony-dictionary-alist 'sacha-phony-fr-digit)
+	 (phony-dictionary-alist 'sacha-phony-fr-numbers-scale)))
 
 (defun sacha-phony-fr-parse-number (parts)
-"Parse PARTS, a number sequence, into a number.
+	"Parse PARTS, a number sequence, into a number.
 
 PARTS corresponds to how the number would be uttered.  E.g.,
 
 (2 1000 5 100 20 3)
 
 parses into 2523."
-(setq parts (phony-stdlib--collapse-tens parts))
-(let ((scales (seq-map #'cdr (phony-dictionary-alist
-			      'sacha-phony-fr-numbers-scale))))
-  (seq-doseq (scale scales)
-    (setq parts (phony-stdlib--collapse-scale parts scale))))
-(string-to-number
- (string-join (seq-map #'number-to-string parts))))
+	(setq parts (phony-stdlib--collapse-tens parts))
+	(let ((scales (seq-map #'cdr (phony-dictionary-alist
+																'sacha-phony-fr-numbers-scale))))
+		(seq-doseq (scale scales)
+			(setq parts (phony-stdlib--collapse-scale parts scale))))
+	(string-to-number
+	 (string-join (seq-map #'number-to-string parts))))
 
 (phony-defun sacha-phony-fr-number-string
-  ((+ (? "et") (components sacha-phony-fr-number-component)))
-"A string containing a number, parsed from COMPONENTS.
+		((+ (? "et") (components sacha-phony-fr-number-component)))
+	"A string containing a number, parsed from COMPONENTS.
 
 If COMPONENTS contains leading zeroes, the number string does as well."
-:interactive nil
-(let* ((parts components)
-       (initial-zeroes (seq-take-while (apply-partially #'= 0) parts))
-       (initial-zero-string (seq-into (seq-map (lambda (_) ?0) initial-zeroes) 'string)))
-  (if (= (seq-length initial-zeroes) (seq-length parts))
-      initial-zero-string
-    (concat initial-zero-string
-	    (number-to-string (phony-stdlib--parse-number parts))))))
+	:interactive nil
+	(let* ((parts components)
+				 (initial-zeroes (seq-take-while (apply-partially #'= 0) parts))
+				 (initial-zero-string (seq-into (seq-map (lambda (_) ?0) initial-zeroes) 'string)))
+		(if (= (seq-length initial-zeroes) (seq-length parts))
+				initial-zero-string
+			(concat initial-zero-string
+							(number-to-string (phony-stdlib--parse-number parts))))))
 
-(phony-defun sacha-phony-fr-number ((number-string sacha-phony-fr-number-string))
-"A number.
+;; (phony-defun sacha-phony-fr-number ((number-string sacha-phony-fr-number-string))
+;; 	"A number.
 
-NUMBER-STRING is parsed by `string-to-number'."
-:interactive nil
-:provides number
-(string-to-number number-string))
+;; NUMBER-STRING is parsed by `string-to-number'."
+;; 	:interactive nil
+;; 	:contributes-to number
+;; 	(string-to-number number-string))
 
 ;; (phony--export-all)
-;; (sacha-phony-evaluate "dix neuf")
-;(sacha-phony-evaluate "mille neuf cent quatre vingt dix neuf")
-
-(defun sacha-phony-sanitize-literal (s)
-  "Lowercase and remove punctuation in S."
-  (replace-regexp-in-string "[-,\\.!?:]" "" (downcase s)))
+;; (phony-parser--parse-utterance "double one")
+;; (phony-parser--parse-utterance "dix neuf")
+																				;(sacha-phony-evaluate "mille neuf cent quatre vingt dix neuf")
 #+end_src
 
-
-
-#+begin_src emacs-lisp
-  (use-package simulacrum)
-  (use-package phony
-    :load-path "~/vendor/phony.el"
-    :init
-    (server-mode 1)
-  	(setq phony-export-function #'ignore)  ; don't actually use Talon for the recognition
-    :config
-    (phony-mode 1))
-  (with-eval-after-load 'phony
-    (require 'phony-experimental)
-    (phony-experimental-set-parser-literal-normalizer
-     #'sacha-phony-sanitize-literal))
-  (use-package phony-talon-community-bindings
-    :load-path "~/vendor/phony.el")
-  (use-package cursorfree
-  	:load-path "~/vendor/cursorfree.el"
-  	:config
-  	(cursorfree-phony-mode)
-  	)
-#+end_src
 *** Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere :speech:
 :PROPERTIES:
 :CUSTOM_ID: multimedia-whisper
@@ -10334,8 +10401,7 @@ Update [2026-10-02 Fri]: Il peut aussi comprendre le français. I used to have c
 #+end_src
 
 #+begin_src emacs-lisp
-(with-eval-after-load 'sacha-whisper
-	(add-hook 'modus-themes-after-load-theme-hook #'sacha-whisper-custom-faces))
+(add-hook 'modus-themes-after-load-theme-hook #'sacha-whisper-custom-faces)
 #+end_src
 
 #+begin_src emacs-lisp :tangle lisp/sacha-whisper.el
@@ -10483,10 +10549,12 @@ These commands get processed regardless of the mode:
 (defvar sacha-whisper-voice-region-overlay nil "Overlay highlighting current speech context.")
 (defvar sacha-whisper-voice-region-show-overlay t "Non-nil means highlight current speech context.")
 (eval-when-compile (require 'modus-themes))
+
+;;;###autoload
 (defun sacha-whisper-custom-faces (&rest _)
   (modus-themes-with-colors
     (custom-set-faces
-     `(sacha-whisper-voice-region-face ((,c :underline (:color ,border :style line)))))))
+     `(sacha-whisper-voice-region-face ((,c :underline (:color ,fg-dim :style line)))))))
 
 (defface sacha-whisper-voice-region-face '((t))
 	"Face for current dictated region.")
@@ -10602,11 +10670,12 @@ These commands get processed regardless of the mode:
 #+begin_src emacs-lisp :tangle lisp/sacha-speech-input.el
 ;;;###autoload
 (defun sacha-whisper-maybe-type (text)
-	"If Emacs is not the focused app, simulate typing TEXT.
+	"If Emacs is not the focused app and we don't have markers, simulate typing TEXT.
 Add this function to `whisper-insert-text-at-point'."
 	(when text
-		(if (and (frame-focus-state)
-						 (eq (selected-frame) sacha-active-frame))
+		(if (or (and (frame-focus-state)
+								 (eq (selected-frame) sacha-active-frame))
+						sacha-whisper-target-markers)
 				text
 			(make-process :name "xdotool" :command
 										(list "xdotool" "type"
@@ -10645,6 +10714,26 @@ Add this function to `whisper-insert-text-at-point'."
 	"Set the voice cursor to the clocked task."
 	(sacha-whisper-use-currently-clocked-task)
 	(sacha-whisper-audio-feedback "Clock."))
+
+(phony-defun voice-continue ("voice continue")
+	"Set the voice cursor to the end of the voice overlay."
+	(with-current-buffer (overlay-buffer sacha-whisper-voice-region-overlay)
+		(save-excursion
+			(goto-char (overlay-end sacha-whisper-voice-region-overlay))
+			(setq sacha-whisper-target-markers (list (point-marker)))))
+	(sacha-whisper-audio-feedback "Continue."))
+
+(phony-defun voice-move ("voice move")
+	"Move the contents of the voice overlay here instead."
+	(let ((text (with-current-buffer (overlay-buffer sacha-whisper-voice-region-overlay)
+								(prog1 (buffer-substring (overlay-start sacha-whisper-voice-region-overlay)
+																				 (overlay-end sacha-whisper-voice-region-overlay))
+									(delete-region (overlay-start sacha-whisper-voice-region-overlay)
+																 (overlay-end sacha-whisper-voice-region-overlay))
+									(delete-overlay sacha-whisper-voice-region-overlay)
+									(setq sacha-whisper-target-markers nil)))))
+		(insert text)))
+
 #+end_src
 
 #+begin_src emacs-lisp :tangle lisp/sacha-speech-input.el
@@ -10652,7 +10741,7 @@ Add this function to `whisper-insert-text-at-point'."
 (defun sacha-whisper-clear-markers ()
 	(interactive)
 	(setq sacha-whisper-target-markers nil)
-	(when (overlayp sacha-whisper-voice-region-overlay)
+(when (overlayp sacha-whisper-voice-region-overlay)
 		(delete-overlay sacha-whisper-voice-region-overlay))
 	(setq sacha-voice-mark-indicator "☝️"))
 
@@ -10913,6 +11002,13 @@ pw-link "DefaultOutput:monitor_FR" "ConfInput:playback_FR"
 pw-link "DefaultOutput:monitor_FL" "$AUDIO_OUT:playback_FL"
 pw-link "DefaultOutput:monitor_FR" "$AUDIO_OUT:playback_FR"
 
+# This sink goes straight out to my headphones
+pactl load-module module-null-sink \
+sink_name="OnlyOutput" \
+sink_properties="device.description=OnlyOutput node.always-process=true node.autoconnect=false"
+pw-link "OnlyOutput:monitor_FL" "$AUDIO_OUT:playback_FL"
+pw-link "OnlyOutput:monitor_FR" "$AUDIO_OUT:playback_FR"
+
 # The microphone is handled by Easy Effects.
 
 pw-link "easyeffects_source:capture_FL" "ConfInput:playback_FL" 2>/dev/null
@@ -10989,7 +11085,7 @@ pactl set-source-volume VirtualMic 100% 2>/dev/null
 
 sleep 1
 
-pavucontrol-qt
+pavucontrol-qt &
 # pactl set-default-source VirtualMic
 #+end_src
 
@@ -11604,7 +11700,17 @@ This server combines voice activity detection and preparing the audio for speech
   (with-current-buffer (get-buffer-create "*Transcript*")
 	  (erase-buffer)
 	  (display-buffer (current-buffer)))
+	(sacha-whisper-set-filter-mode 'commands nil)
   (display-buffer (get-buffer-create "*tutor stats*")))
+
+;;;###autoload
+(defun sacha-vad-asr-restart ()
+  "Restart VAD ASR."
+  (interactive)
+	(when (process-live-p sacha-vad-asr-process)
+		(sacha-vad-asr-stop))
+	(sit-for 0.1)
+	(sacha-vad-asr-start))
 
 (defvar sacha-vad-event-handler-functions
 	'(sacha-vad-speech-process
@@ -11711,6 +11817,11 @@ Add to `sacha-vad-event-handler-functions'."
 														result))
 										(alist-get 'phrases event))))))
 		(nreverse result)))
+#+end_src
+
+#+begin_src emacs-lisp
+(require 'sacha-vad-asr)
+(sacha-vad-asr-start)
 #+end_src
 **** Visualizing the balance - work in progress
 :PROPERTIES:
@@ -12706,6 +12817,7 @@ Add this to `whisper-insert-text-at-point.'"
 #+end_src
 
 #+begin_src emacs-lisp
+(load-file "~/sync/emacs/lisp/sacha-speech-input.el")
 (setq speech-input-commands
   `(("inline \\(.+\\)" . sacha-whisper-inline)
 		("task note,? \\(.+\\)" . sacha-whisper-always-insert-at-current-task)
@@ -12745,7 +12857,6 @@ Add this to `whisper-insert-text-at-point.'"
 		("what can I say" . sacha-whisper-what-can-i-say)
 		("toot" . sacha-whisper-draft-toot)
 		("open \\(.+\\)" . sacha-whisper-open-favorite)
-		("jump \\(.+\\)" . sacha-whisper-avy-jump)
 		("\\(?:delete\\|s?kill\\) \\(?:row\\|line\\|ligne\\)s? \\(.+\\)" . sacha-whisper-delete-line)
 		("\\(?:indent\\) \\(?:row\\|line\\|ligne\\)s? \\(.+\\)" . sacha-whisper-indent-lines)
 		("\\(?:simple\\|symbol\\) \\(.+\\)" . sacha-whisper-avy-insert-symbol)
@@ -12852,7 +12963,8 @@ Related:
 								(list (format "--start=%f" (get-text-property (point) 'start))))
 							(when (get-text-property (point) 'end)
 								(list (format "--end=%f" (get-text-property (point) 'end))))
-							mpv-default-options)))
+							(when (boundp 'mpv-default-options)
+								mpv-default-options))))
 				(mpv-play (get-text-property (point) 'file)))
     (message "No file data.")))
 #+end_src
@@ -15119,7 +15231,7 @@ You can find out a little more about [[https://orgmode.org/manual/Speed-Keys.htm
     (if (org-before-first-heading-p)
 	(buffer-substring (point-min)
 			  (save-excursion
-			    (org-next-visible-heading)
+			    (org-next-visible-heading 0)
 			    (line-beginning-position)))
       (save-excursion
 	(buffer-substring (save-excursion (org-end-of-meta-data t) (point))
@@ -15379,7 +15491,8 @@ entries, notes, and other semi-structured pieces of information.
 	(goto-char (org-capture-get :pos))
 	(when (and (eq (car sacha-org-inbox-target) 'file)
 						 (org-at-heading-p))
-		(open-line 1)))
+		(open-line 1))
+	(current-buffer))
 
 (with-eval-after-load 'org-capture
 	(defvar sacha-org-inbox-target
@@ -15521,12 +15634,12 @@ entries, notes, and other semi-structured pieces of information.
 						 (file+olp+datetree "~/personal/books.org" "Inbox")
 						 "* %^{Title}  %^g
            %i
-           ,*Author(s):* %^{Author} \\\\
-           ,*ISBN:* %^{ISBN}
+           *Author(s):* %^{Author} \\\\
+           *ISBN:* %^{ISBN}
 
            %?
 
-           ,*Review on:* %^t \\
+           *Review on:* %^t \\
            # %a
            %U"
 						 :clock-in :clock-resume)
@@ -15693,15 +15806,19 @@ I'm curious about how fast I type some things.
 #+begin_src emacs-lisp :tangle lisp/sacha-org.el
 ;;;###autoload
 (defun sacha-org-log-note (note)
-"Add NOTE to the current entry's logbook."
-(interactive "MNote: ")
-(setq org-log-note-window-configuration (current-window-configuration))
-(move-marker org-log-note-return-to (point))
-(move-marker org-log-note-marker (point))
-(setq org-log-note-purpose 'note)
-(with-temp-buffer
-  (insert note)
-  (org-store-log-note)))
+	"Add NOTE to the current entry's logbook."
+	(interactive "MNote: ")
+	(save-window-excursion
+		(when (derived-mode-p 'org-agenda-mode)
+			(org-agenda-switch-to))
+		(setq org-log-note-window-configuration (current-window-configuration))
+		(move-marker org-log-note-return-to (point))
+		(move-marker org-log-note-marker (point))
+		(setq org-log-note-purpose 'note)
+		(with-temp-buffer
+			(insert note)
+			(org-store-log-note))))
+
 #+end_src
 ** Tasks
 :PROPERTIES:
@@ -15747,6 +15864,7 @@ and =!= automatically logs the timestamp of the state change.
        "TOBLOG(b)"
        "WAITING(w@/!)"
        "READY(r)"
+			 "RUNNING"
        "SOMEDAY(.)" "BLOCKED(k@/!)" "|" "DONE(x!)" "CANCELLED(c)")
       (sequence "PROJECT" "|" "DONE(x)")
       (sequence "LEARN" "TRY" "TEACH" "|" "COMPLETE(x)")
@@ -15811,7 +15929,7 @@ want that tag inherited, except when we display unscheduled tasks that
 don't belong to any projects.
 
 #+begin_src emacs-lisp
-(setq org-tags-exclude-from-inheritance '("project" "inboxtarget"))
+(setq org-tags-exclude-from-inheritance '("project" "inboxtarget" "topic"))
 #+end_src
 
 This code makes it easy for me to focus on one project and its tasks.
@@ -19111,6 +19229,7 @@ tree)
 
 #+begin_src emacs-lisp
 (setq org-icalendar-timezone "America/Toronto")
+(setq org-icalendar-date-time-format ":%Y%m%dT%H%M%SZ")  ; use UTC when exporting
 (setq org-html-datetime-formats '("%F" . "%FT%T%z"))
 (setq org-html-self-link-headlines t)
 #+end_src
@@ -22624,14 +22743,15 @@ Consistent keybindings mean less thinking.
 
 #+begin_src emacs-lisp
 (dolist (group '((org . org-mode-map)
-							       (markdown-mode . markdown-mode-map)
-							       (web-mode . web-mode-map)
-							       (oddmuse-mode . oddmuse-mode-map)
-	       (notmuch . notmuch-message-mode-map)
-							       (text-mode . text-mode-map)
-							       (html-mode . html-mode-map)))
-      (with-eval-after-load (car group)
-	      (keymap-set (symbol-value (cdr group))  "C-c C-l" #'sacha-org-insert-link-dwim)))
+								 (markdown-mode . markdown-mode-map)
+								 (web-mode . web-mode-map)
+								 (oddmuse-mode . oddmuse-mode-map)
+								 (notmuch . notmuch-message-mode-map)
+								 (text-mode . text-mode-map)
+								 (html-mode . html-mode-map)
+								 (message . message-mode-map)))
+	(with-eval-after-load (car group)
+		(keymap-set (symbol-value (cdr group)) "C-c C-l" #'sacha-org-insert-link-dwim)))
 #+end_src
 
 #+begin_src emacs-lisp
@@ -22929,7 +23049,7 @@ With prefix argument, also display headlines without a TODO keyword."
 ;;;###autoload
 (defun sacha-org-yt-id (path)
       (cond
-       ((string-match "\\(?:v=\\|tu\\.be/\\|live/\\)\\([^&]+\\)" path)
+       ((string-match "\\(?:v=\\|tu\\.be/\\|live/\\|shorts/\\)\\([^&]+\\)" path)
 	      (match-string 1 path))
        ((string-match "\\(live_stream\\?channel.*\\)" path)
 	      (match-string 1 path))
@@ -23303,7 +23423,8 @@ With prefix argument, also display headlines without a TODO keyword."
 	(interactive)
 	(let ((mpv-default-options (append
 															(list "--vid=no" "--no-video" "--window-minimized=yes")
-															mpv-default-options)))
+															(when (boundp 'mpv-default-options)
+																mpv-default-options))))
 		(mpv-play path)))
 
 ;;;###autoload
@@ -23451,7 +23572,9 @@ With prefix argument, also display headlines without a TODO keyword."
 	(require 'mpv)
 	(let ((filename (sacha-org-subed-record-audio-and-insert-link))
 				(mpv-default-options (append (list "--vid=no" "--no-video" "--window-minimized=yes")
-																		 mpv-default-options)))
+
+																		 (when (boundp 'mpv-default-options)
+																			 mpv-default-options))))
 		(mpv-play filename)))
 
 ;;;###autoload
@@ -23520,20 +23643,22 @@ With prefix argument, also display headlines without a TODO keyword."
 												(time (emacstv-format-seconds (floor (/ (elt cue 1) 1000))))
 												break)
 										(cond
-										 ((string-match "^\\[\\(.+?\\)\\]: \\(.+\\)" text)
-											(if (and (string= last-speaker (match-string 1 text))
+										 ((string-match "^\\(\\[\\(.+?\\)\\]:\\|&gt;&gt;\\) \\(.+\\)" text)
+											(if (and (string= last-speaker (match-string 2 text))
 															 (not without-directives))
 													(setq text (replace-match "" nil nil text 0))
-												(setq last-speaker (match-string 1 text))
+												(setq last-speaker (match-string 2 text))
 												(setq formatted-last-speaker
-															(format "<strong class=\"speaker-name\">%s:</strong> "
-																			(save-match-data
-																				(replace-regexp-in-string "^SPEAKER_" "" last-speaker))))
+															(if last-speaker
+																	(format "<strong class=\"speaker-name\">%s:</strong> "
+																					(save-match-data
+																						(replace-regexp-in-string "^SPEAKER_" "" last-speaker)))
+																""))
 												(setq text
 															(concat (if (plist-get info :timed)
 																					(format "[%s] " time)
 																				"")
-																			formatted-last-speaker " "
+																			(or formatted-last-speaker "") " "
 																			(save-match-data
 																				(cond
 																				 ((save-match-data (string-match "[~=*%]" (match-string 2 text)))
@@ -23950,6 +24075,8 @@ Then I can define projects this way:
 
 #+begin_src emacs-lisp
 (with-eval-after-load 'org
+	(eval-when-compile (load-file "~/sync/emacs/lisp/sacha-org-project.el"))
+	(load-file "~/sync/emacs/lisp/sacha-org-project.el")
   (sacha-org-project-link
    "subed"
    "~/proj/subed/subed/"
@@ -27611,7 +27738,7 @@ When called interactively, insert just the text."
 (defun sacha-subed-mpv-ocr-and-select-line ()
   "Take a screenshot, then insert one line of the text."
   (interactive)
-	(let ((screenshot (sacha-mpv-screenshot)))
+	(let ((screenshot (subed-mpv-screenshot)))
 		(sit-for 0.5)
 		(insert
 		 (consult--read
@@ -27747,6 +27874,10 @@ COORDS is a list of x1 y1 x2 y2 coordinates."
 
 #+end_src
 
+#+begin_src emacs-lisp :tangle lisp/sacha-phony.el
+(phony-defun grab-line "grab line"
+	(sacha-subed-mpv-ocr-and-select-line-as-comment))
+#+end_src
 *** Copy coordinates for an image
 :PROPERTIES:
 :CUSTOM_ID: multimedia-images-copy-coordinates-for-an-image
@@ -32015,12 +32146,17 @@ Now I can use =M-x sacha-subed-youtube= to open the VTT file, which is cached lo
 												 (delete-directory directory t)))))))
 
 ;;;###autoload
-(defun sacha-subed-youtube (url)
-  "Download the automatic subtitles or check my cache."
-  (interactive "MURL: ")
+(defun sacha-subed-youtube (url &optional as-tsv)
+  "Download the automatic subtitles or check my cache.
+Call with `\\[universal-argument]' to show a TSV instead."
+  (interactive (list (read-string "URL: ")
+										 current-prefix-arg))
 	(let* ((id (sacha-org-yt-id url))
 				 (existing (car (directory-files sacha-subed-youtube-dir t
-																				 (concat "^" (regexp-quote id) ".*\\.vtt\\'")))))
+																				 (concat "^" (regexp-quote id)
+																								 (if as-tsv
+																										 ".*\\.tsv\\'"
+																									 ".*\\.vtt\\'"))))))
 		(if existing
 				(progn
 					(find-file existing)
@@ -32068,6 +32204,12 @@ Now I can use =M-x sacha-subed-youtube= to open the VTT file, which is cached lo
 				 t)
 				(find-file filename)
 				(sacha-subed-clean-up-youtube-vtt)
+				(when as-tsv
+					(subed-create-file
+					 (concat (concat (file-name-sans-extension (buffer-file-name))) ".txt")
+					 (subed-subtitle-list)
+					 nil
+					 #'subed-tsv-mode))
 				(subed-mpv-play-from-url url)))))
 
 (defun sacha-subed-youtube-id ()
@@ -34171,6 +34313,7 @@ You can get these from https://github.com/sachac
 (use-package waveform :load-path "~/proj/waveform-el" :if sacha-laptop-p :defer t)
 (use-package compile-media :load-path "~/proj/compile-media" :if sacha-laptop-p :defer t
 	:autoload compile-media-timestamp-to-msecs
+	:config (setq compile-media-ffmpeg-executable "/usr/bin/ffmpeg")
 	)
 #+end_src
 *** DONE Working with sections defined by NOTE comments
@@ -35003,7 +35146,89 @@ Lowercase it."
 	(:map prog-mode-map
 				("C-x M-;" . prot-comment-timestamp-keyword)))
 #+end_src
+*** Emacs: Join lines even in comments
+:PROPERTIES:
+:CUSTOM_ID: coding-comments-join-lines-even-in-comments
+:EXPORT_DATE: 2026-11-25T07:44:56-0500
+:EXPORT_ELEVENTY_PERMALINK: /blog/2026/11/emacs-join-lines-even-in-comments/
+:EXPORT_ELEVENTY_FILE_NAME: blog/2026/11/emacs-join-lines-even-in-comments/
+:END:
 
+I like to dictate one sentence per line.
+My voice activity detection sometimes adds extra breaks in between lines if I pause too much in the middle of a sentence.
+dotfun:sacha-whisper-insert takes care of inserting the comment markers using ~comment-indent-new-line~.
+After I edit my dictation, I usually want to make the comments more compact.
+The following function
+overrides ~delete-indentation~ so that ~join-line~ and ~fill-paragraph~ all manage the common prefix properly, which means dotfun:sacha-reformat-paragraph-or-region can cycle through wrapped, one line per sentence, or everything on one line.
+
+From [[https://tony-zorman.com/posts/join-lines-comments.html][Smartly join comments with join-line · Tony Zorman]]
+
+#+begin_src emacs-lisp :tangle lisp/sacha-code.el
+;;;###autoload
+(defun sacha-delete-indentation (&optional arg beg end)
+  "Join this line to previous and fix up whitespace at join.
+If there is a fill prefix, delete it from the beginning of this
+line.
+With prefix ARG, join the current line to the following line.
+When BEG and END are non-nil, join all lines in the region they
+define.  Interactively, BEG and END are, respectively, the start
+and end of the region if it is active, else nil.  (The region is
+ignored if prefix ARG is given.)
+
+When joining lines, smartly delete comment beginnings, such that one
+does not have to do this by oneself.
+
+From https://tony-zorman.com/posts/join-lines-comments.html"
+  (interactive
+   (progn (barf-if-buffer-read-only)
+          (cons current-prefix-arg
+                (and (use-region-p)
+                     (list (region-beginning) (region-end))))))
+  ;; Consistently deactivate mark even when no text is changed.
+  (setq deactivate-mark t)
+  (if (and beg (not arg))
+      ;; Region is active.  Go to END, but only if region spans
+      ;; multiple lines.
+      (and (goto-char beg)
+           (> end (line-end-position))
+           (goto-char end))
+    ;; Region is inactive.  Set a loop sentinel
+    ;; (subtracting 1 in order to compare less than BOB).
+    (setq beg (1- (line-beginning-position (and arg 2))))
+    (when arg (forward-line)))
+  (let* ((comment (string-trim-right comment-start))
+         (prefix-start (and (> (length comment-start) 0)
+                            (regexp-quote comment)))
+         ;; A continuation of a comment. This is important for
+         ;; languages such as Haskell, where -- starts a comment
+         ;; and --- still is one.
+         (prefix-cont (and prefix-start
+                           (regexp-quote (substring comment 0 1))))
+         (prev-comment?                 ; Comment on previous line?
+          (save-excursion
+            (forward-line -1)
+            (back-to-indentation)
+            (search-forward prefix-start (pos-eol) 'no-error))))
+    (while (and (> (line-beginning-position) beg)
+                (forward-line 0)
+                (= (preceding-char) ?\n))
+      (delete-char -1)
+      (unless (save-excursion (forward-line -1) (eolp))
+        (delete-horizontal-space)
+        ;; Delete the start of a comment once.
+        (when (and prev-comment? prefix-start (looking-at prefix-start))
+          (replace-match "" t t)
+          ;; Look for continuations.
+          (while (and prefix-cont (looking-at prefix-cont))
+            (replace-match "" t t)))
+        (fixup-whitespace)))))
+#+end_src
+
+Let's use advice to override it so that it lasts even if I reevaluate the original.
+
+#+begin_src emacs-lisp
+(advice-add 'delete-indentation :override #'sacha-delete-indentation)
+#+end_src
 ** DONE Scan ~/bin and turn the scripts into interactive commands
 CLOSED: [2015-12-14 Mon 21:24]
 :PROPERTIES:
@@ -35449,6 +35674,20 @@ https://emacsredux.com/blog/2026/04/07/stealing-from-the-best-emacs-configs/
 (use-package let-completion :vc (:url "https://github.com/gggion/let-completion.el")
   :hook (emacs-lisp-mode . let-completion-mode))
 #+end_src
+*** Async
+
+#+begin_src emacs-lisp
+(defun sacha-async-wait-for-process (after-fn)
+  "Wait for current async process and then run AFTER-FN."
+	(let ((current-sentinel (process-sentinel async--procvar)))
+		(set-process-sentinel
+		 async--procvar
+		 (lambda (process event)
+			 (funcall current-sentinel process event)
+			 (funcall after-fn process event)))))
+
+;; (sacha-async-wait-for-process (lambda (&rest) (notifications-notify :title "Media file done.")))
+#+end_src
 *** Emacs Lisp: Parse page ranges, insert issue references  :elisp:emacs:
 :PROPERTIES:
 :CUSTOM_ID: coding-emacs-lisp-parse-page-ranges
@@ -35572,7 +35811,10 @@ See also:
 :CUSTOM_ID: lispy
 :END:
   #+begin_src emacs-lisp
-(use-package lispy :hook (emacs-lisp-mode . lispy-mode))
+(use-package lispy
+	:hook (emacs-lisp-mode . lispy-mode)
+	:bind (:map lispy-mode-map
+							("M-o" . join-line)))
   #+end_src
 
 Might need to tweak it because I use the Dvorak layout, so hjkl doesn't make as much sense for me.
@@ -39590,9 +39832,10 @@ First, let's start by making a unified timeline. By digging around in =mastodon-
 #+end_src
 
 #+begin_src emacs-lisp
-(when (functionp 'memoize)
-	(unless (get #'sacha-mastodon-fetch-posts-after :memoize-original-function)
-		(memoize #'sacha-mastodon-fetch-posts-after)))
+(with-eval-after-load 'sacha-mastodon
+	(when (functionp 'memoize)
+		(unless (get #'sacha-mastodon-fetch-posts-after :memoize-original-function)
+			(memoize #'sacha-mastodon-fetch-posts-after))))
 #+end_src
 
 The tricky thing is that boosting and replying in
@@ -40697,7 +40940,48 @@ Making an OPML table:
 [[https://github.com/bitspook/spookfox][Spookfox]] allows me to control the Firefox web browser from Emacs. Most of the time, I evaluate Javascript in the context of the current tab. I think there's also a feature for for managing your tabs as Org subtrees.
 
 [[https://github.com/dmgerman/browser-gt][browser-gt]] is a similar project that does a bit more permission management.
+*** Find and click on a link
+:PROPERTIES:
+:CUSTOM_ID: web-spookfox-find-and-click-on-a-link
+:END:
 
+#+begin_src emacs-lisp :tangle lisp/sacha-spookfox.el
+;;;###autoload
+(defun sacha-spookfox-click (text)
+  "Look for a link or button matching TEXT and click it."
+  (interactive "MText: ")
+	(let* ((sanitized (replace-regexp-in-string "[^A-Za-z0-9]" "" (downcase text)))
+				 (check
+					(format
+					 "?.toLowerCase().replace(/[^A-Za-z0-9]+/g, '').match(%s)"
+					 (json-encode sanitized)))
+				 (search (format "function isVisible(el) { var top = el.offsetTop;
+  var left = el.offsetLeft;
+  var width = el.offsetWidth;
+  var height = el.offsetHeight;
+
+  while(el.offsetParent) {
+    el = el.offsetParent;
+    top += el.offsetTop;
+    left += el.offsetLeft;
+  }
+
+  return (
+    top < (window.pageYOffset + window.innerHeight) &&
+    left < (window.pageXOffset + window.innerWidth) &&
+    (top + height) > window.pageYOffset &&
+    (left + width) > window.pageXOffset
+  );
+} [...document.querySelectorAll('a, button')].find((o) => {
+return (o.textContent%s || o.alt%s) && isVisible(o)
+})?.click();
+" check check)))
+		(kill-new search)
+		(spookfox-js-injection-eval-in-active-tab
+		 search
+		 t)))
+
+#+end_src
 *** Find current page in the buffer
 :PROPERTIES:
 :CUSTOM_ID: web-spookfox-find-current-page-in-the-buffer
@@ -45235,8 +45519,11 @@ Save it to another file in my recordings directory, possibly with a note."
 (defun sacha-clip-play-latest ()
   "Play the latest clip on microphone and headphones."
   (interactive)
-	(let ((mpv-default-options (append (list "--audio-device=pulse/SnippetBridge")
-																		 mpv-default-options)))
+	(let ((mpv-default-options
+				 (append
+					(list "--audio-device=pulse/SnippetBridge")
+					(when 'mpv-default-options
+						mpv-default-options))))
 		(mpv-play (sacha-latest-clip))))
 
 ;; (sacha-clip-seconds 10 "-test")
@@ -46881,6 +47168,7 @@ From https://github.com/nhoffman/.emacs.d/blob/master/init.org
 #+end_src
 
 #+begin_src emacs-lisp
+(load-file "~/sync/emacs/lisp/sacha-net.el")
 (sacha-ssh-refresh)
 #+end_src
 
@@ -49059,27 +49347,10 @@ Generated with an LLM."
 
 (with-eval-after-load 'gptel
 	(gptel-make-preset 'proofread :system "Proofread. Do not return the fixed text, just tell me what edits I need to make.")
-	(gptel-make-preset 'clean-up :system "You are a dictation assistant, you will be given transcript by the user with speech disfluencies, minor mistakes, and edits and you have to return a corrected transcript. The user might give you their stream of consciousness and you have to ensure that you correctly identify a request to edit and don't misfire. You don't have to generate any new information, just ensure fixes in spoken transcripts and edits as asked.
-
-Input:
-I want to write about umm something related to food.
-My name is name is Sacha
-
-Output:
-I want to write about something related to food.
-My name is Sacha.
-
-Input:
-Okay we will start.
-Let's write something about chairs.
-No not chairs, make it tables.
-
-Output:
-Let's write something about tables.
-"
-																				; "Clean up this raw transcript. Remove false starts and filler words, fix misrecognized words, sentences and punctuation. Try to stay as close as possible to original wording. Keep contractions and tone. Return only the cleaned-up text, no preface or explanations. If the original text is one sentence per line, make the result one sentence per line as well."
+	(gptel-make-preset 'clean-up :system "You are a deletion-only dictation editor. You will be given a transcript with speech disfluencies. Delete filler words and false starts. Delete line-breaks and punctuation only when that  connects a sentence fragment. Keep all other wording. Return only the cleaned-up text."
 										 :model 'qwen/qwen3.8-27b)
-	(gptel-make-preset 'questions :system "Make a list of three short follow-up questions based on this text. Assume a fairly knowledgeable reader or listener. Use Org Mode syntax. Do not include a preamble, just return the questions.")
+	(gptel-make-preset 'questions :system "Make a list of three short follow-up questions based on this text. Assume a fairly knowledgeable reader or listener. Use Org Mode syntax. Do not include a preamble, just return the questions."
+										 					 :model 'qwen/qwen3.8-27b)
 	(gptel-make-preset 'french-conversation :system "Chat like French conversation partners. My level is B1. Reply in 1-3 simple sentences using words for my level. Input is unedited transcription, so there may be misrecognized words. Try to introduce new vocabulary words naturally. End every reply with one easy question to keep us talking." :model 'gemini-3.5-flash-lite))
 
 ;;;###autoload

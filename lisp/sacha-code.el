@@ -1,6 +1,6 @@
 ;;; sacha-code.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,44 +27,44 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Format source
-;;   https://sachachua.com/dotemacs#format-source
+;;   <dotemacs:format-source>
 ;;
 ;; - Coding
-;;   https://sachachua.com/dotemacs#coding
+;;   <dotemacs:coding>
+;;
+;; - Emacs: Join lines even in comments
+;;   <dotemacs:coding-comments-join-lines-even-in-comments>
 ;;
 ;; - Python
-;;   https://sachachua.com/dotemacs#python
+;;   <dotemacs:python>
 ;;
 ;; - Web development
-;;   https://sachachua.com/dotemacs#web-development
+;;   <dotemacs:web-development>
 ;;
 ;; - LSP
-;;   https://sachachua.com/dotemacs#lsp
+;;   <dotemacs:lsp>
 ;;
 ;; - Javascript
-;;   https://sachachua.com/dotemacs#javascript
+;;   <dotemacs:javascript>
 ;;
 ;; - HTML
-;;   https://sachachua.com/dotemacs#html
+;;   <dotemacs:html>
 ;;
 ;; - Projects and projectile
-;;   https://sachachua.com/dotemacs#projects-and-projectile
+;;   <dotemacs:projects-and-projectile>
 ;;
 ;; - SQLite
-;;   https://sachachua.com/dotemacs#coding-sqlite
+;;   <dotemacs:coding-sqlite>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#format-source][Format source:1]]
 ;;;###autoload
 (defun sacha-format-all-advice ()
 (ignore-errors               ; in case there's no language support
   (format-all-buffer)))
-;; Format source:1 ends here
 
-;; [[file:../Sacha.org::#coding][Coding:2]]
 ;;;###autoload
 (defun sacha-code-kebab-words (num-words)
   "Join this word and the next one with a dash.
@@ -104,17 +104,72 @@ Lowercase it."
 					(goto-char beg)
 					(insert char))))))
 
-;; Coding:2 ends here
 
-;; [[file:../Sacha.org::#python][Python:2]]
+;;;###autoload
+(defun sacha-delete-indentation (&optional arg beg end)
+  "Join this line to previous and fix up whitespace at join.
+If there is a fill prefix, delete it from the beginning of this
+line.
+With prefix ARG, join the current line to the following line.
+When BEG and END are non-nil, join all lines in the region they
+define.  Interactively, BEG and END are, respectively, the start
+and end of the region if it is active, else nil.  (The region is
+ignored if prefix ARG is given.)
+
+When joining lines, smartly delete comment beginnings, such that one
+does not have to do this by oneself.
+
+From https://tony-zorman.com/posts/join-lines-comments.html"
+  (interactive
+   (progn (barf-if-buffer-read-only)
+          (cons current-prefix-arg
+                (and (use-region-p)
+                     (list (region-beginning) (region-end))))))
+  ;; Consistently deactivate mark even when no text is changed.
+  (setq deactivate-mark t)
+  (if (and beg (not arg))
+      ;; Region is active.  Go to END, but only if region spans
+      ;; multiple lines.
+      (and (goto-char beg)
+           (> end (line-end-position))
+           (goto-char end))
+    ;; Region is inactive.  Set a loop sentinel
+    ;; (subtracting 1 in order to compare less than BOB).
+    (setq beg (1- (line-beginning-position (and arg 2))))
+    (when arg (forward-line)))
+  (let* ((comment (string-trim-right comment-start))
+         (prefix-start (and (> (length comment-start) 0)
+                            (regexp-quote comment)))
+         ;; A continuation of a comment. This is important for
+         ;; languages such as Haskell, where -- starts a comment
+         ;; and --- still is one.
+         (prefix-cont (and prefix-start
+                           (regexp-quote (substring comment 0 1))))
+         (prev-comment?                 ; Comment on previous line?
+          (save-excursion
+            (forward-line -1)
+            (back-to-indentation)
+            (search-forward prefix-start (pos-eol) 'no-error))))
+    (while (and (> (line-beginning-position) beg)
+                (forward-line 0)
+                (= (preceding-char) ?\n))
+      (delete-char -1)
+      (unless (save-excursion (forward-line -1) (eolp))
+        (delete-horizontal-space)
+        ;; Delete the start of a comment once.
+        (when (and prev-comment? prefix-start (looking-at prefix-start))
+          (replace-match "" t t)
+          ;; Look for continuations.
+          (while (and prefix-cont (looking-at prefix-cont))
+            (replace-match "" t t)))
+        (fixup-whitespace)))))
+
 ;;;###autoload
 (defun colorize-compilation-buffer ()
   (when (eq major-mode 'compilation-mode)
 		(let ((inhibit-read-only t))
 			(ansi-color-apply-on-region compilation-filter-start (point-max)))))
-;; Python:2 ends here
 
-;; [[file:../Sacha.org::#web-development][Web development:2]]
 ;;;###autoload
 (defun themkat/activate-tide ()
   (interactive)
@@ -147,9 +202,7 @@ Lowercase it."
   (web-mode)
   (themkat/activate-tide)
   (setq-local eldoc-documentation-function #'themkat/eldoc-web-mode))
-;; Web development:2 ends here
 
-;; [[file:../Sacha.org::#web-development][Web development:5]]
 ;; from FAQ at http://web-mode.org/ for smartparens
 ;;;###autoload
 (defun sacha-sp-web-mode-is-code-context (id action context)
@@ -157,16 +210,12 @@ Lowercase it."
              (not (or (get-text-property (point) 'part-side)
                       (get-text-property (point) 'block-side))))
     t))
-;; Web development:5 ends here
 
-;; [[file:../Sacha.org::#lsp][LSP:1]]
 ;;;###autoload
 (defun sacha-local-lsp ()
   (unless (file-remote-p default-directory)
     (lsp)))
-;; LSP:1 ends here
 
-;; [[file:../Sacha.org::#javascript][Javascript:4]]
 (defvar sacha-javascript-test-regexp (concat (regexp-quote "/** Testing **/") "\\(.*\n\\)*")
   "Regular expression matching testing-related code to remove.
       See `sacha-copy-javascript-region-or-buffer'.")
@@ -190,9 +239,7 @@ Lowercase it."
      (buffer-substring (point-min) (point-max))
      nil)
     "\n</script>")))
-;; Javascript:4 ends here
 
-;; [[file:../Sacha.org::#javascript][Javascript:5]]
 (defvar sacha-debug-counter 1)
 ;;;###autoload
 (defun sacha-insert-or-flush-debug (&optional reset beg end)
@@ -216,9 +263,7 @@ Lowercase it."
     (setq sacha-debug-counter (1+ sacha-debug-counter))
     (backward-char 3)
     (js2-indent-line))))
-;; Javascript:5 ends here
 
-;; [[file:../Sacha.org::#html][HTML:1]]
 ;;;###autoload
 (defun sacha-clean-up-spans-in-region (beg end)
   (interactive "r")
@@ -255,16 +300,12 @@ Lowercase it."
                    "<span><a href=\"http://example.com\">Leave</a> alone</span>")))
 
 ;; (ert "sacha-clean-up-spans-in-string")
-;; HTML:1 ends here
 
-;; [[file:../Sacha.org::#projects-and-projectile][Projects and projectile:1]]
 ;;;###autoload
 (defun sacha-projectile-open-notes ()
 	(interactive)
 	(find-file-other-window (expand-file-name "notes.org" (projectile-project-root))))
-;; Projects and projectile:1 ends here
 
-;; [[file:../Sacha.org::#coding-sqlite][SQLite:1]]
 ;;;###autoload
 (defun ct/sqlite-view-file-magically ()
     "Runs `sqlite-mode-open-file' on the file name visited by the
@@ -273,7 +314,6 @@ current buffer, killing it."
     (let ((file-name buffer-file-name))
       (kill-current-buffer)
       (sqlite-mode-open-file file-name)))
-;; SQLite:1 ends here
 
 (provide 'sacha-code)
 ;;; sacha-code.el ends here

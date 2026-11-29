@@ -1,6 +1,6 @@
 ;;; sacha-spookfox.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -26,32 +26,72 @@
 ;;
 ;; Related EmacsConfig sections:
 ;;
+;; - Find and click on a link
+;;   <dotemacs:web-spookfox-find-and-click-on-a-link>
+;;
 ;; - Find current page in the buffer
-;;   https://sachachua.com/dotemacs#web-spookfox-find-current-page-in-the-buffer
+;;   <dotemacs:web-spookfox-find-current-page-in-the-buffer>
 ;;
 ;; - Link to current webpage from Spookfox
-;;   https://sachachua.com/dotemacs#web-spookfox-link-to-current-webpage-from-spookfox
+;;   <dotemacs:web-spookfox-link-to-current-webpage-from-spookfox>
 ;;
 ;; - Link to currently-selected text using Spookfox
-;;   https://sachachua.com/dotemacs#spookfox-fragment
+;;   <dotemacs:spookfox-fragment>
 ;;
-;; - Running the current Org Mode Babel Javascript block from Emacs using Spookfox
-;;   https://sachachua.com/dotemacs#spookfox-babel
+;; - Running the current Org Mode Babel Javascript block from Emacs using
+;;   Spookfox
+;;   <dotemacs:spookfox-babel>
 ;;
 ;; - Using Spookfox to scroll Firefox up and down from Emacs
-;;   https://sachachua.com/dotemacs#spookfox-scroll
+;;   <dotemacs:spookfox-scroll>
 ;;
-;; - Emacs and Spookfox: org-capture the current tab from Firefox or a link from the page
-;;   https://sachachua.com/dotemacs#spookfox-insert-url
+;; - Emacs and Spookfox: org-capture the current tab from Firefox or a link
+;;   from the page
+;;   <dotemacs:spookfox-insert-url>
 ;;
 ;; - Interact with Google Gemini web interface through Spookfox
-;;   https://sachachua.com/dotemacs#inactive-infrequent-things-chatgpt-ai-and-large-language-models-interact-with-google-gemini-web-interface-through-spookfox
+;;   <dotemacs:inactive-infrequent-things-chatgpt-ai-and-large-language-models-interact-with-google-gemini-web-interface-through-spookfox>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#web-spookfox-find-current-page-in-the-buffer][Find current page in the buffer:1]]
+;;;###autoload
+(defun sacha-spookfox-click (text)
+  "Look for a link or button matching TEXT and click it."
+  (interactive "MText: ")
+	(let* ((sanitized (replace-regexp-in-string "[^A-Za-z0-9]" "" (downcase text)))
+				 (check
+					(format
+					 "?.toLowerCase().replace(/[^A-Za-z0-9]+/g, '').match(%s)"
+					 (json-encode sanitized)))
+				 (search (format "function isVisible(el) { var top = el.offsetTop;
+  var left = el.offsetLeft;
+  var width = el.offsetWidth;
+  var height = el.offsetHeight;
+
+  while(el.offsetParent) {
+    el = el.offsetParent;
+    top += el.offsetTop;
+    left += el.offsetLeft;
+  }
+
+  return (
+    top < (window.pageYOffset + window.innerHeight) &&
+    left < (window.pageXOffset + window.innerWidth) &&
+    (top + height) > window.pageYOffset &&
+    (left + width) > window.pageXOffset
+  );
+} [...document.querySelectorAll('a, button')].find((o) => {
+return (o.textContent%s || o.alt%s) && isVisible(o)
+})?.click();
+" check check)))
+		(kill-new search)
+		(spookfox-js-injection-eval-in-active-tab
+		 search
+		 t)))
+
+
 ;;;###autoload
 (defun sacha-spookfox-find-link ()
   "Look for the current link in the buffer.
@@ -63,15 +103,11 @@ If not found, report the error and stay at the current position."
 		(unless (re-search-forward (regexp-quote url) nil t)
 			(goto-char pos)
 			(error "%s not found" url))))
-;; Find current page in the buffer:1 ends here
 
-;; [[file:../Sacha.org::#web-spookfox-link-to-current-webpage-from-spookfox][Link to current webpage from Spookfox:1]]
 ;;;###autoload
 (defun sacha-org-spookfox-complete ()
 	(spookfox-js-injection-eval-in-active-tab "window.location.href" t))
-;; Link to current webpage from Spookfox:1 ends here
 
-;; [[file:../Sacha.org::#spookfox-fragment][Link to currently-selected text using Spookfox:1]]
 ;;;###autoload
 (defun sacha-spookfox-link-to-fragment ()
 	(interactive)
@@ -80,9 +116,7 @@ If not found, report the error and stay at the current position."
 		(when (called-interactively-p 'any)
 			(insert url))
 		url))
-;; Link to currently-selected text using Spookfox:1 ends here
 
-;; [[file:../Sacha.org::#spookfox-babel][Running the current Org Mode Babel Javascript block from Emacs using Spookfox:4]]
 (eval-when-compile (require 'ob))
 ;;;###autoload
 (defun sacha-org-babel-execute:js-spookfox (old-fn body params)
@@ -94,9 +128,7 @@ If not found, report the error and stay at the current position."
 			;; 	(spookfox-js-injection-eval-in-active-tab
 			;; 	 body t))
 		(funcall old-fn body params)))
-;; Running the current Org Mode Babel Javascript block from Emacs using Spookfox:4 ends here
 
-;; [[file:../Sacha.org::#spookfox-babel][Running the current Org Mode Babel Javascript block from Emacs using Spookfox:6]]
 ;;;###autoload
 (defun sacha-spookfox-eval-org-block ()
 	(interactive)
@@ -106,9 +138,7 @@ If not found, report the error and stay at the current position."
 			(spookfox-js-injection-eval-in-active-tab
 			 (nth 2 (org-src--contents-area block))
 			 t))))
-;; Running the current Org Mode Babel Javascript block from Emacs using Spookfox:6 ends here
 
-;; [[file:../Sacha.org::#spookfox-babel][Running the current Org Mode Babel Javascript block from Emacs using Spookfox:8]]
 ;;;###autoload
 (defun sacha-spookfox-send-region (start end)
 	(interactive "r")
@@ -137,16 +167,12 @@ If not found, report the error and stay at the current position."
 	"C-c C-c" 'sacha-spookfox-send-buffer)
 
 (define-minor-mode sacha-js-spookfox-minor-mode "Send code to Spookfox.")
-;; Running the current Org Mode Babel Javascript block from Emacs using Spookfox:8 ends here
 
-;; [[file:../Sacha.org::#spookfox-babel][Running the current Org Mode Babel Javascript block from Emacs using Spookfox:9]]
 ;;;###autoload
 (defun org-babel-edit-prep:js (info)
 	(when (assq :spookfox (nth 2 info))
 		(sacha-js-spookfox-minor-mode 1)))
-;; Running the current Org Mode Babel Javascript block from Emacs using Spookfox:9 ends here
 
-;; [[file:../Sacha.org::sacha-spookfox-scroll][sacha-spookfox-scroll]]
 ;;;###autoload
 (defun sacha-spookfox-scroll-down ()
 	(interactive)
@@ -163,18 +189,14 @@ If not found, report the error and stay at the current position."
 		(sacha-spookfox-scroll-down))
 	(phony-defun web-up ("web" "up")
 		(sacha-spookfox-scroll-up)))
-;; sacha-spookfox-scroll ends here
 
-;; [[file:../Sacha.org::sacha-spookfox-background-tab][sacha-spookfox-background-tab]]
 ;;;###autoload
 (defun sacha-spookfox-background-tab (url &rest args)
 	"Open URL as a background tab."
 	(if spookfox--connected-clients
 			(spookfox-tabs--request (cl-first spookfox--connected-clients) "OPEN_TAB" `(:url ,url))
 		(browse-url url)))
-;; sacha-spookfox-background-tab ends here
 
-;; [[file:../Sacha.org::#spookfox-scroll][Using Spookfox to scroll Firefox up and down from Emacs:6]]
 ;;;###autoload
 (defun sacha-spookfox-get-links ()
 	(seq-uniq
@@ -204,9 +226,7 @@ If not found, report the error and stay at the current position."
 		(insert (org-link-make-string
 						 (plist-get tab :url)
 						 (plist-get tab :title)))))
-;; Using Spookfox to scroll Firefox up and down from Emacs:6 ends here
 
-;; [[file:../Sacha.org::#spookfox-insert-url][Emacs and Spookfox: org-capture the current tab from Firefox or a link from the page:1]]
 ;;;###autoload
 (defun sacha-spookfox-insert-url ()
 	(interactive)
@@ -216,9 +236,7 @@ If not found, report the error and stay at the current position."
 	(interactive)
 	(insert (apply #'org-link-make-string
 								 (append (spookfox-js-injection-eval-in-active-tab "[window.location.href, document.title]" t) nil))))
-;; Emacs and Spookfox: org-capture the current tab from Firefox or a link from the page:1 ends here
 
-;; [[file:../Sacha.org::#inactive-infrequent-things-chatgpt-ai-and-large-language-models-interact-with-google-gemini-web-interface-through-spookfox][Interact with Google Gemini web interface through Spookfox:1]]
 ;;;###autoload
 (defun sacha-spookfox-ai-replace-with-code ()
   (interactive)
@@ -232,7 +250,6 @@ If not found, report the error and stay at the current position."
     (erase-buffer)
     (insert (learn-lang-spookfox-ai-get-latest-code)))
   (ediff-buffers (current-buffer) (get-buffer-create "*ai*")))
-;; Interact with Google Gemini web interface through Spookfox:1 ends here
 
 (provide 'sacha-spookfox)
 ;;; sacha-spookfox.el ends here

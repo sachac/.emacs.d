@@ -1,6 +1,6 @@
 ;;; sacha-stream-org.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Create YouTube livestream broadcasts from Emacs Lisp
-;;   https://sachachua.com/dotemacs#streaming-create-youtube-livestream-broadcasts-from-emacs-lisp
+;;   <dotemacs:streaming-create-youtube-livestream-broadcasts-from-emacs-lisp>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#streaming-create-youtube-livestream-broadcasts-from-emacs-lisp][Create YouTube livestream broadcasts from Emacs Lisp:2]]
 ;;;###autoload
 (defun sacha-stream-org-schedule-livestream-for-entry-at-point ()
   "Schedule a livestream for the entry at point."
@@ -71,7 +70,6 @@
 		 response
 		 (alist-get 'items sacha-google-youtube-live-broadcasts))
 		response))
-;; Create YouTube livestream broadcasts from Emacs Lisp:2 ends here
 
 (provide 'sacha-stream-org)
 ;;; sacha-stream-org.el ends here

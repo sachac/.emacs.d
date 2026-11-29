@@ -1,6 +1,6 @@
 ;;; sacha-multimedia.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,70 +27,72 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Process audio files
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-process-audio-files
+;;   <dotemacs:writing-and-editing-learning-french-process-audio-files>
 ;;
 ;; - gif-screencast
-;;   https://sachachua.com/dotemacs#gif-screencast
+;;   <dotemacs:gif-screencast>
 ;;
 ;; - Transcripts from my phone
-;;   https://sachachua.com/dotemacs#transcripts-from-sacha-phone
+;;   <dotemacs:transcripts-from-sacha-phone>
 ;;
 ;; - Animating paths in order
-;;   https://sachachua.com/dotemacs#svg-animating-paths-in-order
+;;   <dotemacs:svg-animating-paths-in-order>
 ;;
 ;; - FFmpeg
-;;   https://sachachua.com/dotemacs#multimedia-ffmpeg
+;;   <dotemacs:multimedia-ffmpeg>
 ;;
 ;; - Transcript editing
-;;   https://sachachua.com/dotemacs#transcript-editing
+;;   <dotemacs:transcript-editing>
 ;;
-;; - Using word-level timing information when editing subtitles or captions in Emacs
-;;   https://sachachua.com/dotemacs#word-level
+;; - Using word-level timing information when editing subtitles or captions
+;;   in Emacs
+;;   <dotemacs:word-level>
 ;;
 ;; - Showing captions
-;;   https://sachachua.com/dotemacs#showing-captions
+;;   <dotemacs:showing-captions>
 ;;
 ;; - Org Mode: Insert YouTube video with separate captions
-;;   https://sachachua.com/dotemacs#org-youtube-captions
+;;   <dotemacs:org-youtube-captions>
 ;;
 ;; - Preparing to record YouTube shorts
-;;   https://sachachua.com/dotemacs#youtube-shorts
+;;   <dotemacs:youtube-shorts>
 ;;
 ;; - Simple streaming with FFmpeg
-;;   https://sachachua.com/dotemacs#simple-streaming
+;;   <dotemacs:simple-streaming>
 ;;
-;; - Controlling my stream audio from Emacs: background music, typing sounds, and push to talk
-;;   https://sachachua.com/dotemacs#controlling-sacha-stream-audio-from-emacs-background-music-typing-sounds-and-push-to-talk
+;; - Controlling my stream audio from Emacs: background music, typing
+;;   sounds, and push to talk
+;;   <dotemacs:controlling-sacha-stream-audio-from-emacs-background-music-typing-sounds-and-push-to-talk>
 ;;
 ;; - More background music
-;;   https://sachachua.com/dotemacs#more-background-music
+;;   <dotemacs:more-background-music>
 ;;
 ;; - Stream message
-;;   https://sachachua.com/dotemacs#streaming-stream-message
+;;   <dotemacs:streaming-stream-message>
 ;;
 ;; - Playing recordings
-;;   https://sachachua.com/dotemacs#playing-recordings
+;;   <dotemacs:playing-recordings>
 ;;
 ;; - Clip something from the current recording
-;;   https://sachachua.com/dotemacs#streaming-and-videos-clip-something-from-the-current-recording
+;;   <dotemacs:streaming-and-videos-clip-something-from-the-current-recording>
 ;;
 ;; - Stream notes
-;;   https://sachachua.com/dotemacs#stream-notes
+;;   <dotemacs:stream-notes>
 ;;
 ;; - Chapters
-;;   https://sachachua.com/dotemacs#streaming-chapters
+;;   <dotemacs:streaming-chapters>
 ;;
-;; - Try continuous streaming and the Google Speech Recognition API
-;;   https://sachachua.com/dotemacs#speech-to-text
+;; - CANCELLED Try continuous streaming and the Google Speech Recognition
+;;   API
+;;   <dotemacs:speech-to-text>
 ;;
 ;; - Animation for Emacs chats
-;;   https://sachachua.com/dotemacs#animation-for-emacs-chats
+;;   <dotemacs:animation-for-emacs-chats>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-process-audio-files][Process audio files:1]]
 ;;;###autoload
 (defun sacha-audio-clip (source start-time end-time destination text)
   (interactive
@@ -121,9 +123,7 @@
       (insert (org-link-make-string
 	       (concat "audio:" (replace-regexp-in-string (getenv "HOME") "~" destination))
 	       text)))))
-;; Process audio files:1 ends here
 
-;; [[file:../Sacha.org::#gif-screencast][gif-screencast:1]]
 ;;;###autoload
 (defun sacha-gif-screencast-start-or-stop-and-choose-thumbnail ()
 	"Start a screencast or pause recording."
@@ -136,9 +136,7 @@
 				(dired gif-screencast-screenshot-directory)
 				(image-dired gif-screencast-screenshot-directory))
 		(gif-screencast)))
-;; gif-screencast:1 ends here
 
-;; [[file:../Sacha.org::#gif-screencast][gif-screencast:2]]
 ;;;###autoload
   (defun sacha-gif-screencast-copy-image-to-first-frame (file)
           (interactive (list (dired-get-filename)))
@@ -176,9 +174,7 @@
                                                                           files))
                   (gif-screencast-mode 0)
                   (gif-screencast--finish)))
-;; gif-screencast:2 ends here
 
-;; [[file:../Sacha.org::#transcripts-from-sacha-phone][Transcripts from my phone:1]]
   (defvar sacha-audio-braindump-dir "~/sync/Phone")
 ;;;###autoload
   (defun sacha-open-latest-braindump ()
@@ -195,9 +191,7 @@
           (interactive)
           (dired sacha-audio-braindump-dir "-lt"))
   (defalias 'sacha-phone-dired #'sacha-audio-braindump-dired)
-;; Transcripts from my phone:1 ends here
 
-;; [[file:../Sacha.org::#svg-animating-paths-in-order][Animating paths in order:3]]
 ;;;###autoload
 (defun sacha-ffmpeg-animate-images (files output-file &optional framerate)
 	"Make an animated GIF or WEBM out of FILES.
@@ -237,9 +231,7 @@ If FRAMERATE is specified, use that instead of 30."
 				(delete-file palette))
 			(display-buffer (current-buffer))))
 	output-file)
-;; Animating paths in order:3 ends here
 
-;; [[file:../Sacha.org::#multimedia-ffmpeg][FFmpeg:1]]
 ;;;###autoload
 (defun sacha-ffmpeg-save-last-frame-as-image (input-file output-image)
 	(interactive "FInput: \nFOutput: ")
@@ -257,9 +249,7 @@ If FRAMERATE is specified, use that instead of 30."
 			(insert "\nffmpeg "
 							(mapconcat #'shell-quote-argument args " ") "\n")
 			(apply 'call-process "ffmpeg" nil t nil args))))
-;; FFmpeg:1 ends here
 
-;; [[file:../Sacha.org::#transcript-editing][Transcript editing:2]]
 ;;;###autoload
 (defun sacha-emms-player-mplayer-set-speed (speed)
   "Depends on mplayer's -slave mode"
@@ -283,9 +273,7 @@ If FRAMERATE is specified, use that instead of 30."
                        (format "speed_incr %f\n" (- 0 sacha-emms-player-mplayer-speed-increment))))
 
 
-;; Transcript editing:2 ends here
 
-;; [[file:../Sacha.org::#word-level][Using word-level timing information when editing subtitles or captions in Emacs:1]]
 ;;;###autoload
 (defun sacha-caption-download-srv2 (id)
   (interactive "MID: ")
@@ -295,9 +283,7 @@ If FRAMERATE is specified, use that instead of 30."
     (call-process "yt-dlp" nil nil nil "--write-auto-sub" "--write-sub" "--no-warnings" "--sub-lang" "en" "--skip-download" "--sub-format" "srv2"
                   (concat "https://youtu.be/" id))
     (subed-word-data-load-from-file (sacha-latest-file "/tmp" "\\.srv2\\'"))))
-;; Using word-level timing information when editing subtitles or captions in Emacs:1 ends here
 
-;; [[file:../Sacha.org::#word-level][Using word-level timing information when editing subtitles or captions in Emacs:2]]
 ;;;###autoload
 (defun sacha-caption-fix-common-errors (data)
   (mapc (lambda (o)
@@ -309,9 +295,7 @@ If FRAMERATE is specified, use that instead of 30."
                     (map-put! o 'text (replace-match (car (if (listp e) e (list e))) t t (alist-get 'text o)))))
                 sacha-subed-common-edits))
         data))
-;; Using word-level timing information when editing subtitles or captions in Emacs:2 ends here
 
-;; [[file:../Sacha.org::#word-level][Using word-level timing information when editing subtitles or captions in Emacs:4]]
 (defvar sacha-caption-breaks
   '("the" "this" "we" "we're" "I" "finally" "but" "and" "when")
   "List of words to try to break at.")
@@ -376,9 +360,7 @@ If WORD-TIMING is non-nil, include word-level timestamps."
              (sacha-caption-make-groups
               (or data (sacha-caption-fix-common-errors subed-word-data--cache)))
              ""))))
-;; Using word-level timing information when editing subtitles or captions in Emacs:4 ends here
 
-;; [[file:../Sacha.org::#showing-captions][Showing captions:1]]
 ;;;###autoload
 (defun sacha-caption-show (url)
   (interactive (list
@@ -402,17 +384,13 @@ If WORD-TIMING is non-nil, include word-level timestamps."
 		(unless (file-exists-p (concat (file-name-sans-extension url) ".vtt"))
 			(sacha-deepgram-recognize-audio url))
 		(find-file (concat (file-name-sans-extension url) ".vtt"))))
-;; Showing captions:1 ends here
 
-;; [[file:../Sacha.org::#org-youtube-captions][Org Mode: Insert YouTube video with separate captions:1]]
 ;;;###autoload
 (defun sacha-msecs-to-timestamp (msecs)
 "Convert MSECS to string in the format HH:MM:SS.MS."
 (concat (format-seconds "%02h:%02m:%02s" (/ msecs 1000))
 	"." (format "%03d" (mod msecs 1000))))
-;; Org Mode: Insert YouTube video with separate captions:1 ends here
 
-;; [[file:../Sacha.org::#youtube-shorts][Preparing to record YouTube shorts:1]]
 ;;;###autoload
 (defun sacha-youtube-prepare-for-shorts ()
 	(interactive)
@@ -422,9 +400,7 @@ If WORD-TIMING is non-nil, include word-level timestamps."
 				compile-media-output-video-height 1920
 				compile-media-output-video-fps 30)
 	(shell-command "wmctrl -r :ACTIVE: -e 0,300,0,554,984"))
-;; Preparing to record YouTube shorts:1 ends here
 
-;; [[file:../Sacha.org::#youtube-shorts][Preparing to record YouTube shorts:2]]
 ;;;###autoload
 (defun sacha-prepare-for-landscape ()
 	(let ((width 6) (height 9))
@@ -433,9 +409,7 @@ If WORD-TIMING is non-nil, include word-level timestamps."
 					compile-media-output-video-fps 30)
 	(shell-command "wmctrl -r :ACTIVE: -e 0,300,0,554,984")
 	))
-;; Preparing to record YouTube shorts:2 ends here
 
-;; [[file:../Sacha.org::#simple-streaming][Simple streaming with FFmpeg:4]]
 (defvar sacha-stream-process nil)
 (defvar sacha-stream-type nil)
 (defvar sacha-stream-offset-seconds 2 "Number of seconds to offset timestamps.")
@@ -491,9 +465,7 @@ If WORD-TIMING is non-nil, include word-level timestamps."
 (defun sacha-recordings-dired ()
 	(interactive)
 	(dired sacha-recordings-dir "-lt"))
-;; Simple streaming with FFmpeg:4 ends here
 
-;; [[file:../Sacha.org::#simple-streaming][Simple streaming with FFmpeg:5]]
 ;;;###autoload
 (defun sacha-stream-insert-timestamp ()
 	(interactive)
@@ -513,9 +485,7 @@ If WORD-TIMING is non-nil, include word-level timestamps."
 	(interactive)
 	(org-entry-put (point) "RECORDING"
 								 (sacha-latest-file "~/recordings" "flv")))
-;; Simple streaming with FFmpeg:5 ends here
 
-;; [[file:../Sacha.org::#controlling-sacha-stream-audio-from-emacs-background-music-typing-sounds-and-push-to-talk][Controlling my stream audio from Emacs: background music, typing sounds, and push to talk:2]]
 (defvar sacha-background-music-process nil "Process for playing background music")
 ;;;###autoload
 (defun sacha-stream-toggle-background-music (&optional enable)
@@ -533,9 +503,7 @@ If WORD-TIMING is non-nil, include word-level timestamps."
              "*Music*"
              nil
              (append (list "timidity" "-idlr" "--volume=10") files))))))
-;; Controlling my stream audio from Emacs: background music, typing sounds, and push to talk:2 ends here
 
-;; [[file:../Sacha.org::#controlling-sacha-stream-audio-from-emacs-background-music-typing-sounds-and-push-to-talk][Controlling my stream audio from Emacs: background music, typing sounds, and push to talk:5]]
 ;;;###autoload
 (defun sacha-pacmd-set-device (regexp status)
   (with-current-buffer (get-buffer-create "*pacmd*")
@@ -610,9 +578,7 @@ If WORD-TIMING is non-nil, include word-level timestamps."
 (global-set-key (kbd "<XF86Launch5>") #'sacha-push-to-talk)
 (keymap-global-set "<kp-7>" #'sacha-push-to-talk)
 
-;; Controlling my stream audio from Emacs: background music, typing sounds, and push to talk:5 ends here
 
-;; [[file:../Sacha.org::#more-background-music][More background music:1]]
 ;;;###autoload
 (defun sacha-stream-emms-toggle-background ()
 	(interactive)
@@ -620,9 +586,7 @@ If WORD-TIMING is non-nil, include word-level timestamps."
 		(emms-play-directory "~/sync/Phone/music/freepd/"))
 	(emms-pause)
 	(emms-show))
-;; More background music:1 ends here
 
-;; [[file:../Sacha.org::#streaming-stream-message][Stream message:1]]
 ;;;###autoload
 (defun sacha-stream-message (message)
 	(interactive "MMessage: ")
@@ -630,9 +594,7 @@ If WORD-TIMING is non-nil, include word-level timestamps."
 		(insert "<style>body { font-size: large; color: white; font-family: sans-serif; padding: 10px; background-color: black }</style>"
 						message))
 	(shell-command "scp ~/proj/stream/message.html web:/var/www/yayemacs.com"))
-;; Stream message:1 ends here
 
-;; [[file:../Sacha.org::#playing-recordings][Playing recordings:2]]
 (defvar sacha-recordings-dir "~/recordings/")
 
 ;;;###autoload
@@ -727,9 +689,7 @@ When called with the universal prefix argument, prompt for the file."
 					(unless (org-before-first-heading-p)
 						(org-set-property "YOUTUBE_URL" url)))
 			(insert url))))
-;; Playing recordings:2 ends here
 
-;; [[file:../Sacha.org::#streaming-and-videos-clip-something-from-the-current-recording][Clip something from the current recording:1]]
 ;;;###autoload
 (defun sacha-clip-seconds (seconds &optional note)
   "Clip the specified number of seconds from the current recording.
@@ -789,8 +749,11 @@ Save it to another file in my recordings directory, possibly with a note."
 (defun sacha-clip-play-latest ()
   "Play the latest clip on microphone and headphones."
   (interactive)
-	(let ((mpv-default-options (append (list "--audio-device=pulse/SnippetBridge")
-																		 mpv-default-options)))
+	(let ((mpv-default-options
+				 (append
+					(list "--audio-device=pulse/SnippetBridge")
+					(when 'mpv-default-options
+						mpv-default-options))))
 		(mpv-play (sacha-latest-clip))))
 
 ;; (sacha-clip-seconds 10 "-test")
@@ -806,9 +769,7 @@ Save it to another file in my recordings directory, possibly with a note."
 		(rename-file filename new-filename)
 		(message "%s" (file-name-base new-filename))
 		new-filename))
-;; Clip something from the current recording:1 ends here
 
-;; [[file:../Sacha.org::#stream-notes][Stream notes:1]]
 ;;;###autoload
 (defun sacha-org-save-and-tangle-stream-notes ()
   (when (and (buffer-file-name)
@@ -824,9 +785,7 @@ Save it to another file in my recordings directory, possibly with a note."
 					(org-icalendar-date-time-format ":%Y%m%dT%H%M%SZ"))
 			(org-icalendar-export-to-ics))
 		(shell-command "rsync -aze ssh ./ web:/var/www/yayemacs.com")))
-;; Stream notes:1 ends here
 
-;; [[file:../Sacha.org::#streaming-chapters][Chapters:1]]
 ;;;###autoload
 (defun sacha-youtube-copy-chapters (&optional use-vtime)
 	"Call from a VTT file with NOTE comments."
@@ -853,9 +812,7 @@ Save it to another file in my recordings directory, possibly with a note."
 									subtitles
 									""))
 			""))))
-;; Chapters:1 ends here
 
-;; [[file:../Sacha.org::#speech-to-text][Try continuous streaming and the Google Speech Recognition API:1]]
 (defvar sacha-stream-captions-websocket nil)
 (defvar sacha-stream-captions-history nil)
 (defvar sacha-stream-captions-last-caption nil)
@@ -893,9 +850,7 @@ Save it to another file in my recordings directory, possibly with a note."
   (interactive (list (read-string "Caption: " sacha-stream-captions-last-caption 'sacha-stream-captions-history sacha-stream-captions-last-caption)))
   (when (> (length caption) 0)
     (sacha-obs-websocket-add-caption caption)))
-;; Try continuous streaming and the Google Speech Recognition API:1 ends here
 
-;; [[file:../Sacha.org::#animation-for-emacs-chats][Animation for Emacs chats:1]]
 ;;;###autoload
 (defun sacha-animate-emacs-chat ()
   (interactive)
@@ -918,7 +873,6 @@ Save it to another file in my recordings directory, possibly with a note."
                        (/ (- approx-width (length x)) 2))
        (setq row (1+ row)))
      list)))
-;; Animation for Emacs chats:1 ends here
 
 (provide 'sacha-multimedia)
 ;;; sacha-multimedia.el ends here

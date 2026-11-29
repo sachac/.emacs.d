@@ -1,6 +1,6 @@
 ;;; sacha-org-contacts.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,19 +27,18 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Templates
-;;   https://sachachua.com/dotemacs#templates
+;;   <dotemacs:templates>
 ;;
 ;; - Contacts
-;;   https://sachachua.com/dotemacs#org-contacts
+;;   <dotemacs:org-contacts>
 ;;
 ;; - mastodon.el: Mention people based on regexp
-;;   https://sachachua.com/dotemacs#mastodon-mastodon-el-mention-people-based-on-regexp
+;;   <dotemacs:mastodon-mastodon-el-mention-people-based-on-regexp>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#templates][Templates:1]]
 ;;;###autoload
 (defun sacha-org-contacts-template-email (&optional return-value)
 "Try to return the contact email for a template.
@@ -52,9 +51,7 @@
 		 (or (mail-fetch-field "Reply-To") (mail-fetch-field "From") "")))))
     return-value
     (concat "%^{" org-contacts-email-property "}p")))
-;; Templates:1 ends here
 
-;; [[file:../Sacha.org::#org-contacts][Contacts:2]]
 (defvar sacha-message-greet-contacts t "Non-nil means say hi.")
 
 ;;;###autoload
@@ -82,9 +79,7 @@
 				(unless (re-search-forward "^Hi, " nil t)
 					(insert "Hi, " (string-join people ",") "!\n\n"))))))
 
-;; Contacts:2 ends here
 
-;; [[file:../Sacha.org::#mastodon-mastodon-el-mention-people-based-on-regexp][mastodon.el: Mention people based on regexp:2]]
 ;;;###autoload
 (defun sacha-org-contacts-all-alist ()
   "Return a list of all contacts in `org-contacts-files'.
@@ -112,9 +107,7 @@ Each element has the form (NAME . (FILE . POSITION))."
    (lambda (o) (and (assoc-default "MENTION_REGEXP" o #'string=)
                     (string-match (assoc-default "MENTION_REGEXP" o #'string=) text)))
    (sacha-org-contacts-all-alist)))
-;; mastodon.el: Mention people based on regexp:2 ends here
 
-;; [[file:../Sacha.org::#mastodon-mastodon-el-mention-people-based-on-regexp][mastodon.el: Mention people based on regexp:4]]
 ;;;###autoload
 (defun sacha-org-contacts-best-contact (rec)
   (seq-find
@@ -168,7 +161,6 @@ Each element has the form (NAME . (FILE . POSITION))."
       (goto-char (point-min))
       ;; collect the links
       (pop-to-buffer (current-buffer)))))
-;; mastodon.el: Mention people based on regexp:4 ends here
 
 (provide 'sacha-org-contacts)
 ;;; sacha-org-contacts.el ends here

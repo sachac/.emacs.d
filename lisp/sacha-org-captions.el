@@ -1,6 +1,6 @@
 ;;; sacha-org-captions.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Captions
-;;   https://sachachua.com/dotemacs#org-captions
+;;   <dotemacs:org-captions>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#org-captions][Captions:2]]
 (defun sacha-org-captions-format-maybe-quoted (s)
 	"Try to handle < and > inside S."
 	(save-match-data
@@ -62,20 +61,22 @@
 												(time (emacstv-format-seconds (floor (/ (elt cue 1) 1000))))
 												break)
 										(cond
-										 ((string-match "^\\[\\(.+?\\)\\]: \\(.+\\)" text)
-											(if (and (string= last-speaker (match-string 1 text))
+										 ((string-match "^\\(\\[\\(.+?\\)\\]:\\|&gt;&gt;\\) \\(.+\\)" text)
+											(if (and (string= last-speaker (match-string 2 text))
 															 (not without-directives))
 													(setq text (replace-match "" nil nil text 0))
-												(setq last-speaker (match-string 1 text))
+												(setq last-speaker (match-string 2 text))
 												(setq formatted-last-speaker
-															(format "<strong class=\"speaker-name\">%s:</strong> "
-																			(save-match-data
-																				(replace-regexp-in-string "^SPEAKER_" "" last-speaker))))
+															(if last-speaker
+																	(format "<strong class=\"speaker-name\">%s:</strong> "
+																					(save-match-data
+																						(replace-regexp-in-string "^SPEAKER_" "" last-speaker)))
+																""))
 												(setq text
 															(concat (if (plist-get info :timed)
 																					(format "[%s] " time)
 																				"")
-																			formatted-last-speaker " "
+																			(or formatted-last-speaker "") " "
 																			(save-match-data
 																				(cond
 																				 ((save-match-data (string-match "[~=*%]" (match-string 2 text)))
@@ -385,7 +386,6 @@
 																format)
 		 format info)))
 
-;; Captions:2 ends here
 
 (provide 'sacha-org-captions)
 ;;; sacha-org-captions.el ends here

@@ -1,6 +1,6 @@
 ;;; sacha-consult.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,25 +27,25 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Favorites
-;;   https://sachachua.com/dotemacs#completion-consult-consult-omni-bookmarks
+;;   <dotemacs:completion-consult-consult-omni-bookmarks>
 ;;
 ;; - Finding my blog posts with consult-omni
-;;   https://sachachua.com/dotemacs#completion-consult-consult-omni-blog-posts
+;;   <dotemacs:completion-consult-consult-omni-blog-posts>
 ;;
-;; - Searching my blog, notes, and sketches with consult-ripgrep and consult-omni
-;;   https://sachachua.com/dotemacs#searching-sacha-blog
+;; - Searching my blog, notes, and sketches with consult-ripgrep and
+;;   consult-omni
+;;   <dotemacs:searching-sacha-blog>
 ;;
 ;; - Quickly search my code
-;;   https://sachachua.com/dotemacs#org-mode-links-using-an-emacs-lisp-macro-to-define-quick-custom-org-mode-links-to-project-files-plus-urls-and-search-quickly-search-sacha-code
+;;   <dotemacs:org-mode-links-using-an-emacs-lisp-macro-to-define-quick-custom-org-mode-links-to-project-files-plus-urls-and-search-quickly-search-sacha-code>
 ;;
 ;; - Shellcheck
-;;   https://sachachua.com/dotemacs#shellcheck
+;;   <dotemacs:shellcheck>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#completion-consult-consult-omni-bookmarks][Favorites:1]]
 ;;;###autoload
 (cl-defun sacha-consult-omni-favorites-builder (input &rest args &key callback &allow-other-keys)
 (let* ((quoted (when input (regexp-quote input)))
@@ -72,9 +72,7 @@
 ;;;###autoload
 (defun sacha-consult-org-favorite-visit (o)
 (browse-url (get-text-property 0 :url o)))
-;; Favorites:1 ends here
 
-;; [[file:../Sacha.org::#completion-consult-consult-omni-blog-posts][Finding my blog posts with consult-omni:1]]
 ;;;###autoload
 (defun sacha-consult-omni-blog-data ()
 (let ((base (replace-regexp-in-string "/$" "" sacha-blog-base-url))
@@ -121,9 +119,7 @@
 (format " (%s)"
 	(propertize (substring (or (get-text-property 0 :date s) "") 0 4)
 		    'face 'completions-annotations)))
-;; Finding my blog posts with consult-omni:1 ends here
 
-;; [[file:../Sacha.org::#completion-consult-consult-omni-blog-posts][Finding my blog posts with consult-omni:2]]
 (with-eval-after-load 'consult-omni
   (consult-omni-define-source
    "Blog"
@@ -136,9 +132,7 @@
    :min-input 3
    :sort nil
    :require-match t))
-;; Finding my blog posts with consult-omni:2 ends here
 
-;; [[file:../Sacha.org::#searching-sacha-blog][Searching my blog, notes, and sketches with consult-ripgrep and consult-omni:2]]
 ;;;###autoload
   (cl-defun sacha-consult-omni--google-blog-fetch-results (input &rest args &key callback &allow-other-keys)
     "Fetches search results for INPUT from “Google Custom Search” service.
@@ -225,22 +219,17 @@
      :sort t
      :interactive consult-omni-intereactive-commands-type
      :annotate nil))
-;; Searching my blog, notes, and sketches with consult-ripgrep and consult-omni:2 ends here
 
-;; [[file:../Sacha.org::#org-mode-links-using-an-emacs-lisp-macro-to-define-quick-custom-org-mode-links-to-project-files-plus-urls-and-search-quickly-search-sacha-code][Quickly search my code:1]]
 ;;;###autoload
 (defun sacha-consult-ripgrep-code ()
   (interactive)
 	(consult-ripgrep (mapcar 'car sacha-project-web-base-list)))
-;; Quickly search my code:1 ends here
 
-;; [[file:../Sacha.org::#shellcheck][Shellcheck:1]]
 ;;;###autoload
 (defun sacha-consult-flymake-project ()
   (interactive)
   (consult-flymake t))
 
-;; Shellcheck:1 ends here
 
 (provide 'sacha-consult)
 ;;; sacha-consult.el ends here

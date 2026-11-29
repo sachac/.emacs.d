@@ -1,6 +1,6 @@
 ;;; sacha-speech-input-orukeet.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Orukeet
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-orukeet
+;;   <dotemacs:writing-and-editing-speech-recognition-orukeet>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-orukeet][Orukeet:1]]
 (defvar sacha-speech-input-orukeet-command
  	'("/home/sacha/vendor/orukeet/.venv/bin/python" "/home/sacha/vendor/orukeet/orukeet-local.py" "--installation" "/home/sacha/vendor/orukeet/installation.json"))
 
@@ -63,7 +62,6 @@
 				(kill-buffer buffer)
 				data))))
 ;; (setq speech-input-transcribe-url #'sacha-speech-input-orukeet-json)
-;; Orukeet:1 ends here
 
 (provide 'sacha-speech-input-orukeet)
 ;;; sacha-speech-input-orukeet.el ends here

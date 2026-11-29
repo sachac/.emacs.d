@@ -1,6 +1,6 @@
 ;;; sacha-notmuch.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Notmuch
-;;   https://sachachua.com/dotemacs#notmuch
+;;   <dotemacs:notmuch>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#notmuch][Notmuch:2]]
 ;;;###autoload
 (defun sacha-notmuch-flagged ()
   (interactive)
@@ -51,7 +50,6 @@
   (interactive)
   (notmuch-search (format "from:\"%s\""
                           (plist-get (get-text-property (point) 'notmuch-search-result) :authors))))
-;; Notmuch:2 ends here
 
 (provide 'sacha-notmuch)
 ;;; sacha-notmuch.el ends here

@@ -1,4 +1,3 @@
-;; [[file:Sacha.org::#org-mode-org-babel-tangling-sacha-emacs-config-snippets-to-different-files-and-adding-boilerplate][Org Mode: Tangle EmacsConfig snippets to different files and add boilerplate:5]]
 (setq load-path (cl-remove-if (lambda (p) (string-match-p "lisp/org$" p)) load-path))
 (add-to-list 'load-path "~/vendor/org-mode/lisp")
 (add-to-list 'load-path "~/vendor/org-mode/contrib/lisp")
@@ -153,4 +152,3 @@
 	 :insert-description #'sacha-org-dotemacs-insert-description
 	 :export #'sacha-org-dotemacs-export
 	 :follow #'sacha-org-dotemacs-open))
-;; Org Mode: Tangle EmacsConfig snippets to different files and add boilerplate:5 ends here

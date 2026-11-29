@@ -1,6 +1,6 @@
 ;;; sacha-org-protocol.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,16 +27,15 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Links from org-protocol
-;;   https://sachachua.com/dotemacs#links-from-org-protocol
+;;   <dotemacs:links-from-org-protocol>
 ;;
 ;; - Org protocol: following Org links from outside Emacs
-;;   https://sachachua.com/dotemacs#org-protocol-open
+;;   <dotemacs:org-protocol-open>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#links-from-org-protocol][Links from org-protocol:1]]
 ;;;###autoload
 (defun sacha-org-protocol-insert-link (info)
   "Store and insert the link at point based on INFO."
@@ -104,16 +103,12 @@
                (plist-get info :url)
                date))))
   nil)
-;; Links from org-protocol:1 ends here
 
-;; [[file:../Sacha.org::#links-from-org-protocol][Links from org-protocol:2]]
 (eval-after-load 'org-protocol
   '(add-to-list 'org-protocol-protocol-alist
                 '("copy-thumbnail" :protocol "copy-thumbnail" :function sacha-org-protocol-copy-thumbnail)))
 
-;; Links from org-protocol:2 ends here
 
-;; [[file:../Sacha.org::org-protocol-link][org-protocol-link]]
 ;;;###autoload
 (defun org-protocol-open-link (info)
 	"Process an org-protocol://open style url with INFO."
@@ -123,9 +118,7 @@
 	(interactive "P")
 	(kill-new (concat "org-protocol://open?link=" (url-hexify-string (org-store-link arg)))))
 
-;; org-protocol-link ends here
 
-;; [[file:../Sacha.org::#org-protocol-open][Org protocol: following Org links from outside Emacs:3]]
 (defun org-protocol-follow (path &rest _)
 	"Follow the org-protocol link for PATH."
 	(org-protocol-check-filename-for-protocol (concat "org-protocol:" path) nil nil))
@@ -141,14 +134,11 @@
     (`ascii (org-ascii-link path desc info))
 		(`md (org-md-link path desc info))
     (_ path)))
-;; Org protocol: following Org links from outside Emacs:3 ends here
 
-;; [[file:../Sacha.org::#org-protocol-open][Org protocol: following Org links from outside Emacs:4]]
 (with-eval-after-load 'org
 	(org-link-set-parameters "org-protocol"
 													 :follow #'org-protocol-follow
 													 :export #'org-protocol-export))
-;; Org protocol: following Org links from outside Emacs:4 ends here
 
 (provide 'sacha-org-protocol)
 ;;; sacha-org-protocol.el ends here

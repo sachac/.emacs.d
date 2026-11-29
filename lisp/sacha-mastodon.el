@@ -1,6 +1,6 @@
 ;;; sacha-mastodon.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,70 +27,70 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Mastodon
-;;   https://sachachua.com/dotemacs#mastodon
+;;   <dotemacs:mastodon>
 ;;
 ;; - Adding Mastodon toots as comments in my 11ty static blog
-;;   https://sachachua.com/dotemacs#mastodon-adding-mastodon-toots-as-comments-in-sacha-11ty-static-blog
+;;   <dotemacs:mastodon-adding-mastodon-toots-as-comments-in-sacha-11ty-static-blog>
 ;;
 ;; - mastodon.el: Copy toot content as Org Mode
-;;   https://sachachua.com/dotemacs#mastodon-mastodon-el-copy-toot-content-as-org-mode
+;;   <dotemacs:mastodon-mastodon-el-copy-toot-content-as-org-mode>
 ;;
 ;; - mastodon.el: Mention people based on regexp
-;;   https://sachachua.com/dotemacs#mastodon-mastodon-el-mention-people-based-on-regexp
+;;   <dotemacs:mastodon-mastodon-el-mention-people-based-on-regexp>
 ;;
 ;; - mastodon.el: Collect handles in clipboard (Emacs kill ring)
-;;   https://sachachua.com/dotemacs#mastodon-mastodon-el-collect-handles-in-kill-ring
+;;   <dotemacs:mastodon-mastodon-el-collect-handles-in-kill-ring>
 ;;
-;; - mastodon.el: Copy toot URL after posting; also, copying just this post with 11ty
-;;   https://sachachua.com/dotemacs#mastodon-mastodon-el-copy-toot-url-after-posting-also-copying-just-this-post-with-11ty
+;; - mastodon.el: Copy toot URL after posting; also, copying just this post
+;;   with 11ty
+;;   <dotemacs:mastodon-mastodon-el-copy-toot-url-after-posting-also-copying-just-this-post-with-11ty>
 ;;
 ;; - Storing Mastodon links in Org mode
-;;   https://sachachua.com/dotemacs#storing-mastodon-links-in-org-mode
+;;   <dotemacs:storing-mastodon-links-in-org-mode>
 ;;
 ;; - Collecting Emacs News from Mastodon
-;;   https://sachachua.com/dotemacs#mastodon-news
+;;   <dotemacs:mastodon-news>
 ;;
 ;; - Copy Mastodon link for Emacs News
-;;   https://sachachua.com/dotemacs#copy-mastodon-link-for-emacs-news
+;;   <dotemacs:copy-mastodon-link-for-emacs-news>
 ;;
 ;; - Combining Mastodon timelines using mastodon.el
-;;   https://sachachua.com/dotemacs#mastodon-combined-timeline
+;;   <dotemacs:mastodon-combined-timeline>
 ;;
 ;; - Following people
-;;   https://sachachua.com/dotemacs#following-people
+;;   <dotemacs:following-people>
 ;;
 ;; - Tooting a link to the current post
-;;   https://sachachua.com/dotemacs#mastodon-tooting-a-link-to-the-current-post
+;;   <dotemacs:mastodon-tooting-a-link-to-the-current-post>
 ;;
 ;; - Compose a Mastodon toot with the current Org subtree
-;;   https://sachachua.com/dotemacs#mastodon-toot-subtree
+;;   <dotemacs:mastodon-toot-subtree>
 ;;
 ;; - Posting the latest screenshot with mastodon.el
-;;   https://sachachua.com/dotemacs#posting-the-latest-screenshot-with-mastodon-el
+;;   <dotemacs:posting-the-latest-screenshot-with-mastodon-el>
 ;;
 ;; - Making it easier to toot my config
-;;   https://sachachua.com/dotemacs#mastodon-toot-config
+;;   <dotemacs:mastodon-toot-config>
 ;;
 ;; - Capture
-;;   https://sachachua.com/dotemacs#mastodon-org-contacts-capture
+;;   <dotemacs:mastodon-org-contacts-capture>
 ;;
 ;; - Completion
-;;   https://sachachua.com/dotemacs#mastodon-org-contacts-complete
+;;   <dotemacs:mastodon-org-contacts-complete>
 ;;
 ;; - Copy Mastodon toot URL as author link
-;;   https://sachachua.com/dotemacs#mastodon-copy-mastodon-toot-url-as-author-link
+;;   <dotemacs:mastodon-copy-mastodon-toot-url-as-author-link>
 ;;
 ;; - Collect my recent toots in an Org file so that I can refile them
-;;   https://sachachua.com/dotemacs#mastodon-org-feed
+;;   <dotemacs:mastodon-org-feed>
 ;;
 ;; - Archive toots on my blog
-;;   https://sachachua.com/dotemacs#mastodon-insert-statuses
+;;   <dotemacs:mastodon-insert-statuses>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#mastodon][Mastodon:2]]
 ;;;###autoload
 (defun sacha-mastodon-clear-auth ()
 	"Fix alist-get: Wrong type argument: listp, (error . \"The access token is invalid\") error. Then you can use `mastodon-auth--access-token'."
@@ -143,18 +143,14 @@ SCHEDULED-TIME can be an ISO8601 string or Emacs time object."
      (t (insert url)))))
 
 (declare-function mastodon-notifications-get-mentions "mastodon-notifications")
-;; Mastodon:2 ends here
 
-;; [[file:../Sacha.org::#mastodon][Mastodon:4]]
 ;;;###autoload
 (defun sacha-mastodon-browse-url (url &rest _)
   "Open URL."
 	(if (string-match "medium\\.com" url)
 			(funcall browse-url-browser-function url)
 		(mastodon-url-lookup url)))
-;; Mastodon:4 ends here
 
-;; [[file:../Sacha.org::#mastodon-adding-mastodon-toots-as-comments-in-sacha-11ty-static-blog][Adding Mastodon toots as comments in my 11ty static blog:3]]
 ;;;###autoload
 (defun sacha-mastodon-toot-comment-json ()
 	(let* ((toot (mastodon-toot--base-toot-or-item-json)))
@@ -169,16 +165,12 @@ SCHEDULED-TIME can be an ISO8601 string or Emacs time object."
 			(message . ,(format "<div class=\"mastodon-body\">%s</div><div class=\"mastodon-source\">From <a href=\"%s\">Mastodon</a></div>"
 													(alist-get 'content toot)
 													(alist-get 'url toot))))))
-;; Adding Mastodon toots as comments in my 11ty static blog:3 ends here
 
-;; [[file:../Sacha.org::#mastodon-adding-mastodon-toots-as-comments-in-sacha-11ty-static-blog][Adding Mastodon toots as comments in my 11ty static blog:4]]
 ;;;###autoload
 (defun sacha-mastodon-toot-add-or-update-blog-comment (url)
 	(interactive (list (sacha-complete-blog-post-url)))
 	(find-file (sacha-11ty-add-blog-comment (sacha-mastodon-toot-comment-json))))
-;; Adding Mastodon toots as comments in my 11ty static blog:4 ends here
 
-;; [[file:../Sacha.org::#mastodon-mastodon-el-copy-toot-content-as-org-mode][mastodon.el: Copy toot content as Org Mode:1]]
 ;;;###autoload
 (defun sacha-mastodon-toot-at-url (&optional url)
 	"Return JSON toot object at URL.
@@ -213,9 +205,7 @@ When called with \\[universal-argument], prompt for a URL."
 				":\n\n#+begin_quote\n"
 				(string-trim (buffer-string)) "\n#+end_quote\n"))
 			(message "Copied."))))
-;; mastodon.el: Copy toot content as Org Mode:1 ends here
 
-;; [[file:../Sacha.org::#mastodon-mastodon-el-mention-people-based-on-regexp][mastodon.el: Mention people based on regexp:1]]
 (defvar sacha-org-contacts-file "~/sync/orgzly/people.org")
 ;;;###autoload
 (defun sacha-mastodon-insert-handle-from-contacts ()
@@ -234,9 +224,7 @@ When called with \\[universal-argument], prompt for a URL."
 						"MASTODON={.}"))))
 		(insert (assoc-default (completing-read "Name: " collection)
 													 collection #'string= ""))))
-;; mastodon.el: Mention people based on regexp:1 ends here
 
-;; [[file:../Sacha.org::#mastodon-mastodon-el-mention-people-based-on-regexp][mastodon.el: Mention people based on regexp:3]]
 ;;;###autoload
 (defun sacha-mastodon-interested-handles (text)
   (seq-uniq
@@ -258,9 +246,7 @@ When called with \\[universal-argument], prompt for a URL."
 		(save-excursion
 			(unless (looking-at " ") (insert " "))
 			(insert (string-join handles " ")))))
-;; mastodon.el: Mention people based on regexp:3 ends here
 
-;; [[file:../Sacha.org::#mastodon-mastodon-el-collect-handles-in-kill-ring][mastodon.el: Collect handles in clipboard (Emacs kill ring):1]]
 (defvar sacha-mastodon-handle "@sacha@social.sachachua.com")
 ;;;###autoload
 (defun sacha-mastodon-copy-handle (&optional start-new beg end)
@@ -333,9 +319,7 @@ Omit my own handle, as specified in `sacha-mastodon-handle'."
 				(unless (member h (split-string " " (car kill-ring)))
 					(setf (car kill-ring) (concat (car kill-ring) " " h)))))
 		(message "%s" (car kill-ring))))
-;; mastodon.el: Collect handles in clipboard (Emacs kill ring):1 ends here
 
-;; [[file:../Sacha.org::#mastodon-mastodon-el-copy-toot-url-after-posting-also-copying-just-this-post-with-11ty][mastodon.el: Copy toot URL after posting; also, copying just this post with 11ty:1]]
 (defvar sacha-mastodon-toot-posted-hook nil "Called with the item.")
 
 ;;;###autoload
@@ -357,9 +341,7 @@ Omit my own handle, as specified in `sacha-mastodon-handle'."
 							 (mastodon-auth--get-account-id)))
 			nil :silent))))
 
-;; mastodon.el: Copy toot URL after posting; also, copying just this post with 11ty:1 ends here
 
-;; [[file:../Sacha.org::#mastodon-mastodon-el-copy-toot-url-after-posting-also-copying-just-this-post-with-11ty][mastodon.el: Copy toot URL after posting; also, copying just this post with 11ty:3]]
 ;;;###autoload
 (defun sacha-mastodon-org-maybe-set-toot-url (toot)
 	(cond
@@ -400,9 +382,7 @@ Omit my own handle, as specified in `sacha-mastodon-handle'."
 						(erase-buffer)
 						(insert (json-encode data)))))))))
 (add-hook 'sacha-mastodon-toot-posted-hook #'sacha-mastodon-org-maybe-set-toot-url)
-;; mastodon.el: Copy toot URL after posting; also, copying just this post with 11ty:3 ends here
 
-;; [[file:../Sacha.org::sacha-mastodon-store-link][sacha-mastodon-store-link]]
 ;;;###autoload
 (defun sacha-mastodon-store-link ()
   "Store links in Mastodon buffers."
@@ -427,9 +407,7 @@ Omit my own handle, as specified in `sacha-mastodon-handle'."
 						"")
 				))))
 
-;; sacha-mastodon-store-link ends here
 
-;; [[file:../Sacha.org::#mastodon-news][Collecting Emacs News from Mastodon:1]]
 (defvar sacha-emacs-news-inbox-file "~/sync/orgzly/news.org")
 
 (defun sacha-mastodon-links-in-toot (&optional toot)
@@ -482,9 +460,7 @@ Omit my own handle, as specified in `sacha-mastodon-handle'."
 						 'boosted-p)
 			(mastodon-toot--toggle-boost-or-favourite 'boost))))
 
-;; Collecting Emacs News from Mastodon:1 ends here
 
-;; [[file:../Sacha.org::#mastodon-news][Collecting Emacs News from Mastodon:5]]
 ;;;###autoload
 (defun sacha-mastodon-get-note-info ()
 	"Return (:handle ... :url ... :links ... :text) for the current subtree."
@@ -546,9 +522,7 @@ If you can find there something you can use, then I'm happy to be useful to the 
 						 ("https://codeberg.org/jcastp/emacs.d")
 						 :text
 						 "jcastp@mastodon.online - I've shared my EmacsConfig: https://codeberg.org/jcastp/emacs.d\n\nAfter years of reading other's configs, copying really useful snippets, and tinkering a little bit myself, I wanted to give something back, although I'm still an amateur (and it shows, but I want to improve!)\n\nIf you can find there something you can use, then I'm happy to be useful to the community.\n\n#emacs"))))
-;; Collecting Emacs News from Mastodon:5 ends here
 
-;; [[file:../Sacha.org::#copy-mastodon-link-for-emacs-news][Copy Mastodon link for Emacs News:1]]
 ;;;###autoload
 (defun sacha-mastodon-copy-link-dwim (prefix)
 	(interactive "P")
@@ -605,9 +579,7 @@ If you can find there something you can use, then I'm happy to be useful to the 
 					(insert s)
 				(kill-new s)))
 		s))
-;; Copy Mastodon link for Emacs News:1 ends here
 
-;; [[file:../Sacha.org::#mastodon-combined-timeline][Combining Mastodon timelines using mastodon.el:1]]
 ;;;###autoload
 (defun sacha-mastodon-fetch-posts-after (base-url after-date)
 	"Page backwards through BASE-URL using max_id for all the posts after AFTER-DATE."
@@ -677,16 +649,12 @@ If you can find there something you can use, then I'm happy to be useful to the 
 				(mastodon-mode))
 			(setq mastodon-tl--buffer-spec `(account ,(cons mastodon-active-user mastodon-instance-url) buffer-name ,(buffer-name)))
 			(display-buffer (current-buffer)))))
-;; Combining Mastodon timelines using mastodon.el:1 ends here
 
-;; [[file:../Sacha.org::#mastodon-combined-timeline][Combining Mastodon timelines using mastodon.el:3]]
 ;;;###autoload
 (defun sacha-mastodon-lookup-toot ()
   (interactive)
   (mastodon-url-lookup (mastodon-toot--toot-url)))
-;; Combining Mastodon timelines using mastodon.el:3 ends here
 
-;; [[file:../Sacha.org::#mastodon-combined-timeline][Combining Mastodon timelines using mastodon.el:5]]
 ;;;###autoload
 (defun sacha-mastodon-update-external-item-id (&rest _)
 	(when (mastodon-tl--field 'external (mastodon-tl--property 'item-json))
@@ -704,9 +672,7 @@ If you can find there something you can use, then I'm happy to be useful to the 
 																						(setf (alist-get 'id json) id)
 																						(setf (alist-get 'external json) nil)
 																						json))))))
-;; Combining Mastodon timelines using mastodon.el:5 ends here
 
-;; [[file:../Sacha.org::#following-people][Following people:1]]
 ;;;###autoload
 (defun sacha-mastodon-follow-user (user-handle)
 	"Follow HANDLE."
@@ -724,9 +690,7 @@ If you can find there something you can use, then I'm happy to be useful to the 
 		(if account
 				(mastodon-tl--do-user-action-function url name user-handle "follow")
 			(message "Cannot find a user with handle %S" user-handle))))
-;; Following people:1 ends here
 
-;; [[file:../Sacha.org::#mastodon-tooting-a-link-to-the-current-post][Tooting a link to the current post:2]]
 ;;;###autoload
 (defun sacha-mastodon-11ty-toot-post ()
 	"Compose a toot sharing this blog post on Mastodon."
@@ -747,9 +711,7 @@ If you can find there something you can use, then I'm happy to be useful to the 
 												" ")))
 		(unless (string-match "^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9] Emacs News" title)
 			(sacha-mastodon-insert-interested-handles (concat title "\n" blog-text)))))
-;; Tooting a link to the current post:2 ends here
 
-;; [[file:../Sacha.org::#mastodon-toot-subtree][Compose a Mastodon toot with the current Org subtree:1]]
 ;;;###autoload
 (defun sacha-mastodon-toot-subtree ()
 	(interactive)
@@ -759,9 +721,7 @@ If you can find there something you can use, then I'm happy to be useful to the 
 		(save-excursion
 			(insert body)
 			(when link (insert "\n\nBlog post: <" sacha-blog-base-url link ">\n")))))
-;; Compose a Mastodon toot with the current Org subtree:1 ends here
 
-;; [[file:../Sacha.org::#posting-the-latest-screenshot-with-mastodon-el][Posting the latest screenshot with mastodon.el:1]]
 ;;;###autoload
 (defun sacha-mastodon-toot-screenshot (&optional filename description)
 	"Compose a buffer and attach the latest screenshot.
@@ -802,9 +762,7 @@ Use consult to provide a preview."
 		 (or description
 				 (when (string-match "^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_[0-9][0-9]-[0-9][0-9]-[0-9][0-9] \\(.+\\)" (save-match-data (file-name-base filename)))
 					 (match-string 1 (save-match-data (file-name-base filename))))))))
-;; Posting the latest screenshot with mastodon.el:1 ends here
 
-;; [[file:../Sacha.org::#mastodon-toot-config][Making it easier to toot my config:1]]
 ;;;###autoload
 (defun sacha-mastodon-toot-config (&optional include-screenshot)
 	"Toot this part of my config."
@@ -819,9 +777,7 @@ Use consult to provide a preview."
 			(setq text (buffer-substring (point) (org-end-of-subtree))))
 		(mastodon-toot)
 		(insert text "\n\nLink: " link)))
-;; Making it easier to toot my config:1 ends here
 
-;; [[file:../Sacha.org::#mastodon-org-contacts-capture][Capture:1]]
 ;;;###autoload
 (defun sacha-mastodon-org-contact-add ()
 	"Add current toot author as a contact."
@@ -837,9 +793,7 @@ Use consult to provide a preview."
 												.account.acct
 												.account.username))
 				(message "Added %s" .account.acct)))))
-;; Capture:1 ends here
 
-;; [[file:../Sacha.org::#mastodon-org-contacts-complete][Completion:1]]
 ;;;###autoload
 (defun sacha-org-contacts-complete-mastodon (string)
 	(let* ((completion-ignore-case org-contacts-completion-ignore-case)
@@ -881,9 +835,7 @@ Use consult to provide a preview."
           (completion-table-dynamic
            (lambda (string)
              (sacha-org-contacts-complete-mastodon string))))))
-;; Completion:1 ends here
 
-;; [[file:../Sacha.org::#mastodon-copy-mastodon-toot-url-as-author-link][Copy Mastodon toot URL as author link:1]]
 ;;;###autoload
 (defun sacha-mastodon-copy-toot-as-author-link ()
 	(interactive)
@@ -895,9 +847,7 @@ Use consult to provide a preview."
 		;; figure out how to properly add to org-stored-links someday
 		(kill-new (org-link-make-string url handle))
 		(message "Link stored (%s, %s)." handle url)))
-;; Copy Mastodon toot URL as author link:1 ends here
 
-;; [[file:../Sacha.org::#mastodon-org-feed][Collect my recent toots in an Org file so that I can refile them:2]]
 ;;;###autoload
 (defun sacha-mastodon-org-feed-formatter (entry)
 	(concat "* " (pandoc-convert-stdio
@@ -920,9 +870,7 @@ Use consult to provide a preview."
     (when (looking-at org-complex-heading-regexp)
 			(org-sort-entries nil ?T))))
 
-;; Collect my recent toots in an Org file so that I can refile them:2 ends here
 
-;; [[file:../Sacha.org::#mastodon-insert-statuses][Archive toots on my blog:1]]
 ;;;###autoload
 (defun sacha-mastodon-format-sacha-toots-since (date)
 	(require 'mastodon-auth)
@@ -961,7 +909,6 @@ Use consult to provide a preview."
 	(let ((start (org-read-date nil nil "--wed" nil (date-to-time date))))
 		(insert "Wednesday weblog: Toots ending " start " :review:weblog:\n\n")
 		(sacha-mastodon-insert-sacha-toots-since start)))
-;; Archive toots on my blog:1 ends here
 
 (provide 'sacha-mastodon)
 ;;; sacha-mastodon.el ends here

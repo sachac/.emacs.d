@@ -1,6 +1,6 @@
 ;;; sacha-writing.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -26,14 +26,14 @@
 ;;
 ;; Related EmacsConfig sections:
 ;;
-;; - Emacs: Cycle through different paragraph formats: all on one line, wrapped, max one sentence per line, one sentence per line
-;;   https://sachachua.com/dotemacs#unfill-paragraph
+;; - Emacs: Cycle through different paragraph formats: all on one line,
+;;   wrapped, max one sentence per line, one sentence per line
+;;   <dotemacs:unfill-paragraph>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#unfill-paragraph][Emacs: Cycle through different paragraph formats: all on one line, wrapped, max one sentence per line, one sentence per line:1]]
 (defvar sacha-repeat-counter '()
   "How often `sacha-repeat-next' was called in a row using the same command.
 This is an alist of (cat count list) so we can use it for different functions.")
@@ -119,7 +119,6 @@ If a region is selected, handle all paragraphs within that region."
 
 (keymap-global-set "M-q" #'sacha-reformat-paragraph-or-region)
 
-;; Emacs: Cycle through different paragraph formats: all on one line, wrapped, max one sentence per line, one sentence per line:1 ends here
 
 (provide 'sacha-writing)
 ;;; sacha-writing.el ends here

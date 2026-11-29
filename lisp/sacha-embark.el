@@ -1,6 +1,6 @@
 ;;; sacha-embark.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,55 +27,54 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Using Embark to act on video
-;;   https://sachachua.com/dotemacs#embark-video
+;;   <dotemacs:embark-video>
 ;;
 ;; - Using Embark to act on audio
-;;   https://sachachua.com/dotemacs#embark-audio
+;;   <dotemacs:embark-audio>
 ;;
 ;; - Using Embark to offer context-sensitive actions for Org elements
-;;   https://sachachua.com/dotemacs#using-embark-to-offer-context-sensitive-actions-for-org-elements
+;;   <dotemacs:using-embark-to-offer-context-sensitive-actions-for-org-elements>
 ;;
 ;; - Whichkey and Embark
-;;   https://sachachua.com/dotemacs#whichkey-embark
+;;   <dotemacs:whichkey-embark>
 ;;
 ;; - Embark and images
-;;   https://sachachua.com/dotemacs#embark-image
+;;   <dotemacs:embark-image>
 ;;
 ;; - Embark and subed
-;;   https://sachachua.com/dotemacs#embark-subed
+;;   <dotemacs:embark-subed>
 ;;
 ;; - Use Embark to copy the name of a defun or defvar
-;;   https://sachachua.com/dotemacs#keybindings-embark-use-embark-to-copy-the-name-of-a-defun-or-defvar
+;;   <dotemacs:keybindings-embark-use-embark-to-copy-the-name-of-a-defun-or-defvar>
 ;;
 ;; - Embark and erefactor-rename-symbol-in-buffer
-;;   https://sachachua.com/dotemacs#keybindings-embark-embark-and-erefactor-rename-symbol-in-buffer
+;;   <dotemacs:keybindings-embark-embark-and-erefactor-rename-symbol-in-buffer>
 ;;
 ;; - Quickly jump to positions
-;;   https://sachachua.com/dotemacs#quickly-jump-to-positions
+;;   <dotemacs:quickly-jump-to-positions>
 ;;
 ;; - Time zones
-;;   https://sachachua.com/dotemacs#org-mode-time-zones
+;;   <dotemacs:org-mode-time-zones>
 ;;
 ;; - Insert a link to an Org Mode heading from an org-refile prompt
-;;   https://sachachua.com/dotemacs#org-refile-insert-link
+;;   <dotemacs:org-refile-insert-link>
 ;;
 ;; - Other speed commands
-;;   https://sachachua.com/dotemacs#org-mode-keyboard-shortcuts-other-speed-commands
+;;   <dotemacs:org-mode-keyboard-shortcuts-other-speed-commands>
 ;;
 ;; - Making it easier to add a category to a blog post
-;;   https://sachachua.com/dotemacs#org-mode-publishing-11ty-static-site-generation-linking-to-blog-posts-making-it-easier-to-add-a-category-to-a-blog-post
+;;   <dotemacs:org-mode-publishing-11ty-static-site-generation-linking-to-blog-posts-making-it-easier-to-add-a-category-to-a-blog-post>
 ;;
 ;; - Tip from Omar: embark-around-action-hooks
-;;   https://sachachua.com/dotemacs#org-mode-links-using-an-emacs-lisp-macro-to-define-quick-custom-org-mode-links-to-project-files-plus-urls-and-search-quickly-search-sacha-code-tip-from-omar-embark-around-action-hooks
+;;   <dotemacs:org-mode-links-using-an-emacs-lisp-macro-to-define-quick-custom-org-mode-links-to-project-files-plus-urls-and-search-quickly-search-sacha-code-tip-from-omar-embark-around-action-hooks>
 ;;
 ;; - Act on current message with Embark
-;;   https://sachachua.com/dotemacs#act-on-current-message-with-embark
+;;   <dotemacs:act-on-current-message-with-embark>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#embark-video][Using Embark to act on video:1]]
 ;;;###autoload
 (defun sacha-embark-video ()
 	"Match video."
@@ -108,9 +107,7 @@
   "Open URL."
   (interactive "MURL: ")
 	(browse-url (replace-regexp-in-string "^yt:" "" url)))
-;; Using Embark to act on video:1 ends here
 
-;; [[file:../Sacha.org::#embark-audio][Using Embark to act on audio:1]]
 ;;;###autoload
 (defun sacha-embark-audio ()
   "Match audio."
@@ -172,9 +169,7 @@
 			(beginning-of-line)
 			(when (looking-at "^\\s*-* *$")
 				(delete-region (line-beginning-position) (1+ (line-end-position)))))))
-;; Using Embark to act on audio:1 ends here
 
-;; [[file:../Sacha.org::embark][embark]]
 ;;;###autoload
 (defun sacha-embark-org-element ()
 "Target an Org Mode element at point."
@@ -203,9 +198,7 @@
 	      (format "<<%s(%s)>>" (org-element-property element :name)
 		      (org-element-property element :parameters))
 	    (format "<<%s>>" (org-element-property element :parameters)))))
-;; embark ends here
 
-;; [[file:../Sacha.org::#whichkey-embark][Whichkey and Embark:1]]
 ;;;###autoload
 (defun embark-which-key-indicator ()
 "An embark indicator that displays keymaps using which-key.
@@ -243,9 +236,7 @@ targets."
 (let ((embark-indicators
        (remq #'embark-which-key-indicator embark-indicators)))
   (apply fn args)))
-;; Whichkey and Embark:1 ends here
 
-;; [[file:../Sacha.org::#embark-image][Embark and images:2]]
 ;;;###autoload
 (defun sacha-embark-image ()
 "Match images."
@@ -274,9 +265,7 @@ targets."
     (cons 'image (buffer-file-name))))))
 (with-eval-after-load 'embark
 	(add-to-list 'embark-target-finders 'sacha-embark-image))
-;; Embark and images:2 ends here
 
-;; [[file:../Sacha.org::#embark-subed][Embark and subed:2]]
 ;;;###autoload
 (defun sacha-embark-subed-timestamp ()
   (save-excursion
@@ -287,17 +276,13 @@ targets."
              (match-string 0)
              'ms (compile-media-timestamp-to-msecs (match-string 0))
              'position (if (bolp) 'start 'stop))))))
-;; Embark and subed:2 ends here
 
-;; [[file:../Sacha.org::#keybindings-embark-use-embark-to-copy-the-name-of-a-defun-or-defvar][Use Embark to copy the name of a defun or defvar:1]]
 (defun sacha-embark-copy-def-name (target)
 "Extract and copy the name from a TARGET."
 (let* ((name (symbol-name (cadr (read target)))))
   (kill-new name)
   (message "%s" name)))
-;; Use Embark to copy the name of a defun or defvar:1 ends here
 
-;; [[file:../Sacha.org::#keybindings-embark-embark-and-erefactor-rename-symbol-in-buffer][Embark and erefactor-rename-symbol-in-buffer:1]]
 ;;;###autoload
 (defun sacha-embark-erefactor-rename-symbol-in-buffer (old-name new-name)
 (interactive (let* ((old-name (read-string "Symbol: "))
@@ -306,9 +291,7 @@ targets."
 					   'erefactor--read-symbol-history)))
 	       (list old-name new-name)))
 (erefactor-rename-symbol-in-buffer old-name new-name))
-;; Embark and erefactor-rename-symbol-in-buffer:1 ends here
 
-;; [[file:../Sacha.org::#quickly-jump-to-positions][Quickly jump to positions:1]]
 ;;;###autoload
   (defun avy-action-exchange (pt)
     "Exchange sexp at PT with the one at point."
@@ -322,9 +305,7 @@ targets."
     (select-window
      (cdr (ring-ref avy-ring 0)))
     t)
-;; Quickly jump to positions:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-time-zones][Time zones:1]]
 (defvar sacha-time-zones nil "List of time-zones (ex: America/Toronto) to translate time to.")
 ;;;###autoload
 (defun sacha-summarize-times (time &optional time-zones)
@@ -355,9 +336,7 @@ targets."
 		      (message "%s" result)
 		      (kill-new result))
 	      result))
-;; Time zones:1 ends here
 
-;; [[file:../Sacha.org::#org-refile-insert-link][Insert a link to an Org Mode heading from an org-refile prompt:1]]
 ;;;###autoload
 (defun sacha-embark-org-insert-link-from-path (path)
 	(interactive (list (car (org-refile-get-location))))
@@ -384,9 +363,7 @@ targets."
 	:doc "Shortcuts for working with Org paths from `org-refile'."
 	"i" #'sacha-embark-org-insert-link-from-path
 	"L" #'sacha-embark-org-insert-link-from-path)
-;; Insert a link to an Org Mode heading from an org-refile prompt:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-keyboard-shortcuts-other-speed-commands][Other speed commands:3]]
 ;;;###autoload
 (defun sacha-embark-org-copy-subtree-text (target)
   "Copy the subtree text for TARGET."
@@ -398,9 +375,7 @@ targets."
 		 (lambda (marker)
 			 (org-with-point-at marker
 				 (sacha-org-copy-subtree-text))))))
-;; Other speed commands:3 ends here
 
-;; [[file:../Sacha.org::#org-mode-publishing-11ty-static-site-generation-linking-to-blog-posts-making-it-easier-to-add-a-category-to-a-blog-post][Making it easier to add a category to a blog post:2]]
 ;;;###autoload
 (defun sacha-embark-org-blog-target ()
   "Identify when we're looking at a blog link."
@@ -674,9 +649,7 @@ targets."
 		 (concat sacha-blog-base-url
 						 (replace-regexp-in-string "^/" ""
 																			 permalink)))))
-;; Making it easier to add a category to a blog post:2 ends here
 
-;; [[file:../Sacha.org::#org-mode-links-using-an-emacs-lisp-macro-to-define-quick-custom-org-mode-links-to-project-files-plus-urls-and-search-quickly-search-sacha-code-tip-from-omar-embark-around-action-hooks][Tip from Omar: embark-around-action-hooks:1]]
 ;;;###autoload
 (cl-defun embark-consult--at-location (&rest args &key target type run &allow-other-keys)
 	"RUN action at the target location."
@@ -689,15 +662,12 @@ targets."
 					('consult-grep (consult--jump (consult--grep-position target)))
 					('file (find-file target)))
 				(apply run args)))))
-;; Tip from Omar: embark-around-action-hooks:1 ends here
 
-;; [[file:../Sacha.org::#act-on-current-message-with-embark][Act on current message with Embark:1]]
 ;;;###autoload
 (defun sacha-embark-mail-finder ()
 	"Identify when we're in a notmuch message."
 	(cond ((derived-mode-p 'notmuch-show-mode)
 				 `(mail . ,(plist-get (plist-get (notmuch-show-get-message-properties) :headers) :From)))))
-;; Act on current message with Embark:1 ends here
 
 (provide 'sacha-embark)
 ;;; sacha-embark.el ends here

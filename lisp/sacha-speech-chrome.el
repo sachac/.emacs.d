@@ -1,6 +1,6 @@
 ;;; sacha-speech-chrome.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -26,14 +26,14 @@
 ;;
 ;; Related EmacsConfig sections:
 ;;
-;; - Streaming speech recognition into Emacs using Google Chrome Web Speech API
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api
+;; - Streaming speech recognition into Emacs using Google Chrome Web Speech
+;;   API
+;;   <dotemacs:writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api][Streaming speech recognition into Emacs using Google Chrome Web Speech API:1]]
 (defvar sacha-speech-chrome-ws nil "Websocket for connecting.")
 (defvar sacha-speech-chrome-url "ws://127.0.0.1:8000/ws" "Websocket URL to connect to for captions.")
 ;;;###autoload
@@ -97,9 +97,7 @@ previous functions.")
       (delete-region (line-beginning-position) (line-end-position))
       (insert (propertize .content 'face 'sacha-chrome-caption-current)))))
 info)
-;; Streaming speech recognition into Emacs using Google Chrome Web Speech API:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api][Streaming speech recognition into Emacs using Google Chrome Web Speech API:2]]
 ;;;###autoload
 (defun sacha-speech-chrome-handle (_ frame)
   (let* ((info (json-parse-string (websocket-frame-text frame)
@@ -198,7 +196,6 @@ info)
     (switch-to-buffer (format "*Captions - %s*" base-id))
     (setq-local sacha-speech-chrome-session base-id)
     (sacha-speech-chrome-connect)))
-;; Streaming speech recognition into Emacs using Google Chrome Web Speech API:2 ends here
 
 (provide 'sacha-speech-chrome)
 ;;; sacha-speech-chrome.el ends here

@@ -1,6 +1,6 @@
 ;;; sacha-eshell.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,16 +27,15 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Consult directory navigation
-;;   https://sachachua.com/dotemacs#consult-directory-navigation
+;;   <dotemacs:consult-directory-navigation>
 ;;
 ;; - Correctly complete commands in subdirectories
-;;   https://sachachua.com/dotemacs#correctly-complete-commands-in-subdirectories
+;;   <dotemacs:correctly-complete-commands-in-subdirectories>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#consult-directory-navigation][Consult directory navigation:2]]
 ;; https://karthinks.com/software/jumping-directories-in-eshell/
 ;;;###autoload
 (defun eshell/z (&optional regexp)
@@ -58,9 +57,7 @@
 		  (consult-dir--pick "Switch directory: ")))))
    (t (eshell/cd (if regexp (eshell-find-previous-directory regexp)
 		   (completing-read "cd: " eshell-dirs)))))))
-;; Consult directory navigation:2 ends here
 
-;; [[file:../Sacha.org::#correctly-complete-commands-in-subdirectories][Correctly complete commands in subdirectories:1]]
 ;;;###autoload
 (defun eshell--complete-commands-list ()
 		"Generate list of applicable, visible commands."
@@ -120,7 +117,6 @@
 																	 (null completions)))
 													(all-completions filename obarray #'functionp))
 										 completions)))))))
-;; Correctly complete commands in subdirectories:1 ends here
 
 (provide 'sacha-eshell)
 ;;; sacha-eshell.el ends here

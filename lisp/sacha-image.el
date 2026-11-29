@@ -1,6 +1,6 @@
 ;;; sacha-image.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,70 +27,70 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Embark and images
-;;   https://sachachua.com/dotemacs#embark-image
+;;   <dotemacs:embark-image>
 ;;
 ;; - Converting handwriting to text
-;;   https://sachachua.com/dotemacs#keybindings-embark-converting-handwriting-to-text
+;;   <dotemacs:keybindings-embark-converting-handwriting-to-text>
 ;;
 ;; - Renaming and storing
-;;   https://sachachua.com/dotemacs#keybindings-embark-renaming-and-storing
+;;   <dotemacs:keybindings-embark-renaming-and-storing>
 ;;
-;; - Using image-dired to browse the latest screenshots from multiple directories
-;;   https://sachachua.com/dotemacs#image-dired-screenshots
+;; - Using image-dired to browse the latest screenshots from multiple
+;;   directories
+;;   <dotemacs:image-dired-screenshots>
 ;;
 ;; - Saving photos
-;;   https://sachachua.com/dotemacs#saving-photos
+;;   <dotemacs:saving-photos>
 ;;
 ;; - Take screenshots in different ways
-;;   https://sachachua.com/dotemacs#screenshot
+;;   <dotemacs:screenshot>
 ;;
 ;; - Org Mode: Create a quick timestamped note and capture a screenshot
-;;   https://sachachua.com/dotemacs#org-mode-create-a-quick-timestamped-note-and-capture-a-screenshot
+;;   <dotemacs:org-mode-create-a-quick-timestamped-note-and-capture-a-screenshot>
 ;;
 ;; - Photos
-;;   https://sachachua.com/dotemacs#photos
+;;   <dotemacs:photos>
 ;;
 ;; - Use Tesseract to OCR an image and get line/word coordinates
-;;   https://sachachua.com/dotemacs#multimedia-images-use-tesseract-to-ocr-an-image-and-get-line-word-coordinates
+;;   <dotemacs:multimedia-images-use-tesseract-to-ocr-an-image-and-get-line-word-coordinates>
 ;;
 ;; - Copy coordinates for an image
-;;   https://sachachua.com/dotemacs#multimedia-images-copy-coordinates-for-an-image
+;;   <dotemacs:multimedia-images-copy-coordinates-for-an-image>
 ;;
 ;; - Rotate clockwise or counterclockwise
-;;   https://sachachua.com/dotemacs#multimedia-images-imagemagick-rotate-clockwise-or-counterclockwise
+;;   <dotemacs:multimedia-images-imagemagick-rotate-clockwise-or-counterclockwise>
 ;;
-;; - Emacs: Extract part of an image to another file
-;;   https://sachachua.com/dotemacs#sacha-image-write-region
+;; - TOBLOG Emacs: Extract part of an image to another file
+;;   <dotemacs:sacha-image-write-region>
 ;;
 ;; - Make an image square
-;;   https://sachachua.com/dotemacs#multimedia-images-imagemagick-make-an-image-square
+;;   <dotemacs:multimedia-images-imagemagick-make-an-image-square>
 ;;
 ;; - Animate highlighting part of an image
-;;   https://sachachua.com/dotemacs#multimedia-images-imagemagick-animate-highlighting-part-of-an-image
+;;   <dotemacs:multimedia-images-imagemagick-animate-highlighting-part-of-an-image>
 ;;
 ;; - Artrage
-;;   https://sachachua.com/dotemacs#artrage
+;;   <dotemacs:artrage>
 ;;
 ;; - Interactively recolor a sketch
-;;   https://sachachua.com/dotemacs#interactively-recolor
+;;   <dotemacs:interactively-recolor>
 ;;
 ;; - Rename scanned index cards
-;;   https://sachachua.com/dotemacs#rename-scanned-index-cards
+;;   <dotemacs:rename-scanned-index-cards>
 ;;
 ;; - Supernote
-;;   https://sachachua.com/dotemacs#supernote
+;;   <dotemacs:supernote>
 ;;
-;; - Manage photos with geeqie
-;;   https://sachachua.com/dotemacs#manage-photos-with-geeqie
+;; - TOBLOG Manage photos with geeqie
+;;   <dotemacs:manage-photos-with-geeqie>
 ;;
 ;; - Tools for organizing
-;;   https://sachachua.com/dotemacs#tools-for-organizing
+;;   <dotemacs:tools-for-organizing>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#embark-image][Embark and images:3]]
 ;;;###autoload
 (defun sacha-image-open-in-annotator (file)
 (interactive "FImage: ")
@@ -127,9 +127,7 @@
 		    (list "+repage" (expand-file-name filename)))))
   (apply #'call-process "mogrify" nil sacha-debug-buffer nil args)
   filename))
-;; Embark and images:3 ends here
 
-;; [[file:../Sacha.org::#keybindings-embark-converting-handwriting-to-text][Converting handwriting to text:1]]
 ;;;###autoload
 (defun sacha-image-recognize (file)
 "Returns the text."
@@ -180,9 +178,7 @@
     (with-temp-file (concat (file-name-sans-extension file) ".txt")
       (insert text))
     text)))
-;; Converting handwriting to text:1 ends here
 
-;; [[file:../Sacha.org::#keybindings-embark-renaming-and-storing][Renaming and storing:1]]
 ;;;###autoload
 (defun sacha-image-rename-current-image-based-on-id (id &optional filename)
 	(interactive
@@ -311,9 +307,7 @@
 		(call-process "convert" nil nil nil path "-thumbnail" "500x" filename)
 		(kill-new filename)
 		filename))
-;; Renaming and storing:1 ends here
 
-;; [[file:../Sacha.org::screenshots][screenshots]]
 (defvar sacha-screenshot-dirs
 	'("~/recordings"
 		"~/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/instances/"
@@ -345,9 +339,7 @@
 			(image-dired-show-all-from-dir
 			 (cons (car sacha-screenshot-dirs) (sacha-combined-screenshots limit)))
 		(error nil)))
-;; screenshots ends here
 
-;; [[file:../Sacha.org::#saving-photos][Saving photos:1]]
 ;;;###autoload
 (defun sacha-save-photo (name)
 (interactive "MName: ")
@@ -392,9 +384,7 @@
 	     ((string-match "mp3\\|wav" file) "~/archives/2016/audio/")
 	     (t "~/archives/2016/photos/backup/")))))
 	(dired-get-marked-files)))
-;; Saving photos:1 ends here
 
-;; [[file:../Sacha.org::#screenshot][Take screenshots in different ways:1]]
 (defvar sacha-screenshot-hook nil "Functions to run after a screenshot. Called with the filename as the arg.")
 
 ;;;###autoload
@@ -454,9 +444,7 @@ filename)
        (format "import -frame -window %s %s"
 				       (frame-parameter frame 'window-id)
 				       (shell-quote-argument (expand-file-name filename)))))
-;; Take screenshots in different ways:1 ends here
 
-;; [[file:../Sacha.org::sacha-org-insert-screenshot][sacha-org-insert-screenshot]]
 (defvar mastodon-toot-mode)
 ;;;###autoload
 (defun sacha-org-insert-screenshot (file &optional note)
@@ -534,9 +522,7 @@ filename)
        (call-process "convert" nil nil nil latest new-file)
        (kill-new new-file)
        (message "Converted %s to %s" latest new-file))))))
-;; sacha-org-insert-screenshot ends here
 
-;; [[file:../Sacha.org::#photos][Photos:1]]
 ;;;###autoload
 (defun sacha-get-image-caption (file)
   (let ((caption (shell-command-to-string (format "exiftool -s -s -s -ImageDescription %s" (shell-quote-argument file)))))
@@ -560,9 +546,7 @@ filename)
   (interactive (list (if (derived-mode-p 'dired-mode) (dired-get-filename) (buffer-file-name))
                      (read-string "Caption: ")))
   (shell-command (format "exiftool -ImageDescription=\"%s\" %s" (shell-quote-argument caption) (shell-quote-argument file))))
-;; Photos:1 ends here
 
-;; [[file:../Sacha.org::#photos][Photos:2]]
 (defvar sacha-photo-directory "/mnt/nfs/photos/inbox")
 ;;;###autoload
 (defun sacha-get-photo-rating (file)
@@ -604,9 +588,7 @@ filename)
                     (sacha-make-photo-list start end 3)
                     "\n")))
     (if (called-interactively-p 'any) (insert result) result)))
-;; Photos:2 ends here
 
-;; [[file:../Sacha.org::#multimedia-images-use-tesseract-to-ocr-an-image-and-get-line-word-coordinates][Use Tesseract to OCR an image and get line/word coordinates:1]]
 (eval-when-compile
 	(require 'dom))
 (defun sacha-image-ocr-tesseract-parse-hocr (dom)
@@ -727,7 +709,7 @@ When called interactively, insert just the text."
 (defun sacha-subed-mpv-ocr-and-select-line ()
   "Take a screenshot, then insert one line of the text."
   (interactive)
-	(let ((screenshot (sacha-mpv-screenshot)))
+	(let ((screenshot (subed-mpv-screenshot)))
 		(sit-for 0.5)
 		(insert
 		 (consult--read
@@ -861,9 +843,7 @@ COORDS is a list of x1 y1 x2 y2 coordinates."
 	 coords
 	 ", "))
 
-;; Use Tesseract to OCR an image and get line/word coordinates:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-images-copy-coordinates-for-an-image][Copy coordinates for an image:1]]
 (defun sacha-image-get-scaled-coordinates (&optional event)
 	"Return x1 y1 scaled to image size for EVENT."
 	(let* ((image-scaling-factor 1)
@@ -921,9 +901,7 @@ Does not require clicking."
 		scaled-coordinates))
 
 
-;; Copy coordinates for an image:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-images-imagemagick-rotate-clockwise-or-counterclockwise][Rotate clockwise or counterclockwise:1]]
 ;;;###autoload
 (defun sacha-image-rotate-counterclockwise (image)
 	(interactive "FImage: ")
@@ -932,9 +910,7 @@ Does not require clicking."
 (defun sacha-image-rotate-clockwise (image)
 	(interactive "FImage: ")
 	(call-process "mogrify" nil nil nil "-rotate" "90" image))
-;; Rotate clockwise or counterclockwise:1 ends here
 
-;; [[file:../Sacha.org::#sacha-image-write-region][Emacs: Extract part of an image to another file:1]]
 ;; Based on image-crop.
 ;;;###autoload
 (defun sacha-image-select-rect (op)
@@ -1032,9 +1008,7 @@ OP should be a string describing the operation (ex: \"cut\").
 										:width width :height height
 										:right (+ left width)
 										:bottom (+ top height)))))))))
-;; Emacs: Extract part of an image to another file:1 ends here
 
-;; [[file:../Sacha.org::#sacha-image-write-region][Emacs: Extract part of an image to another file:2]]
 ;;;###autoload
 (defun sacha-image-write-region ()
   "Copy a section of the image under point to a different file.
@@ -1069,9 +1043,7 @@ are available:
                              (?w . ,width)
                              (?h . ,height)
                              (?f . ,(cadr (split-string type "/"))))))))
-;; Emacs: Extract part of an image to another file:2 ends here
 
-;; [[file:../Sacha.org::#multimedia-images-imagemagick-make-an-image-square][Make an image square:1]]
 ;;;###autoload
 (defun sacha-image-square (filename &optional output-filename)
 	(interactive)
@@ -1098,9 +1070,7 @@ are available:
 								(list output-filename))
 						 (append args (list filename)))
 					 args)))
-;; Make an image square:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-images-imagemagick-animate-highlighting-part-of-an-image][Animate highlighting part of an image:1]]
 ;;;###autoload
 (defun sacha-image-get-coordinates ()
 	(interactive)
@@ -1117,9 +1087,7 @@ are available:
 		(when (called-interactively-p 'any)
 			(kill-new x1y1x2y2))
 		x1y1x2y2))
-;; Animate highlighting part of an image:1 ends here
 
-;; [[file:../Sacha.org::#artrage][Artrage:1]]
 ;;;###autoload
 (defun sacha-artrage-export-png (directory &optional prefix)
   "Change an Artrage script file (arscript) to export images to DIRECTORY.
@@ -1138,9 +1106,7 @@ are available:
                     ".png\"
       <StrokeEvent>") t t)))
 
-;; Artrage:1 ends here
 
-;; [[file:../Sacha.org::#interactively-recolor][Interactively recolor a sketch:1]]
 (defvar sacha-recolor-command "/home/sacha/bin/recolor.py")
 
 ;;;###autoload
@@ -1204,9 +1170,7 @@ are available:
 						 (kill-buffer)
 						 (delete-file temp-file)
 						 (setq done t))))))))
-;; Interactively recolor a sketch:1 ends here
 
-;; [[file:../Sacha.org::#rename-scanned-index-cards][Rename scanned index cards:2]]
 ;;;###autoload
 (defun sacha-process-tiff (files)
   "Convert, display, rename, and upload FILES."
@@ -1322,9 +1286,7 @@ are available:
     (switch-to-buffer (current-buffer))
     (delete-other-windows))
   (shell-command "~/bin/copy-sketches"))
-;; Rename scanned index cards:2 ends here
 
-;; [[file:../Sacha.org::#supernote][Supernote:3]]
 ;;;###autoload
 (defun sacha-image-autorotate (file)
 	(let ((tags (sacha-image-tags file)))
@@ -1336,9 +1298,7 @@ are available:
 			(call-process "mogrify" nil nil nil "-rotate" "90" file)
 			(sacha-image-rename-set file file (delete "cw" tags)))
 		 (t file))))
-;; Supernote:3 ends here
 
-;; [[file:../Sacha.org::#manage-photos-with-geeqie][Manage photos with geeqie:1]]
 (defvar sacha-scan-directory "~/sync/scans/")
 (defvar sacha-ipad-directory "~/sync/ipad")
 (defvar sacha-portfolio-directory "~/sync/portfolio")
@@ -1362,9 +1322,7 @@ are available:
 (defun sacha-geeqie-insert-file-link ()
   (interactive)
   (insert (org-link-make-string (concat "file:" (string-trim (shell-command-to-string "geeqie --remote --tell"))))))
-;; Manage photos with geeqie:1 ends here
 
-;; [[file:../Sacha.org::sacha-geeqie-view][sacha-geeqie-view]]
 ;;;###autoload
 (defun sacha-geeqie-view (filenames)
   (interactive "f")
@@ -1381,9 +1339,7 @@ are available:
        (list (car (seq-filter #'file-regular-p (directory-files filenames t)))))
       (t (list filenames)))
      " "))))
-;; sacha-geeqie-view ends here
 
-;; [[file:../Sacha.org::#manage-photos-with-geeqie][Manage photos with geeqie:3]]
 
 (defvar sacha-rotate-jpeg-using-exiftran nil)
 
@@ -1474,17 +1430,13 @@ are available:
 		(sacha-geeqie-next)
 		(delete-file file t)))
 
-;; Manage photos with geeqie:3 ends here
 
-;; [[file:../Sacha.org::#manage-photos-with-geeqie][Manage photos with geeqie:5]]
 ;;;###autoload
 (defun sacha-geeqie-setup ()
   (interactive)
   (shell-command "wmctrl -r :ACTIVE: -b remove,maximized_vert,maximized_horz; xdotool getactivewindow windowsize 50% 100%")
   (shell-command "geeqie &"))
-;; Manage photos with geeqie:5 ends here
 
-;; [[file:../Sacha.org::#manage-photos-with-geeqie][Manage photos with geeqie:7]]
 ;;;###autoload
 (defun sacha-move-portfolio-files ()
   (interactive)
@@ -1499,9 +1451,7 @@ are available:
 				 'file-regular-p
 				 (directory-files sacha-scan-directory t "^[0-9]+.*#")))
   (shell-command-to-string "make-sketch-thumbnails"))
-;; Manage photos with geeqie:7 ends here
 
-;; [[file:../Sacha.org::#tools-for-organizing][Tools for organizing:1]]
 ;;;###autoload
 (defun sacha-rename-bank-statements ()
   (interactive)
@@ -1528,7 +1478,6 @@ are available:
         (or (if (derived-mode-p 'dired-mode)
                 (dired-get-marked-files))
             (directory-files default-directory t "^[-_0-9]+\\.jpg"))))
-;; Tools for organizing:1 ends here
 
 (provide 'sacha-image)
 ;;; sacha-image.el ends here

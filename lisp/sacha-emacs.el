@@ -1,6 +1,6 @@
 ;;; sacha-emacs.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,35 +27,33 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Reload
-;;   https://sachachua.com/dotemacs#reload
+;;   <dotemacs:reload>
 ;;
 ;; - Repeatable commands
-;;   https://sachachua.com/dotemacs#repeatable-commands
+;;   <dotemacs:repeatable-commands>
 ;;
 ;; - which-key and which-key-posframe
-;;   https://sachachua.com/dotemacs#which-key-and-which-key-posframe
+;;   <dotemacs:which-key-and-which-key-posframe>
 ;;
 ;; - Make it easier to split my literate config into files
-;;   https://sachachua.com/dotemacs#org-mode-org-babel-make-it-easier-to-split-sacha-literate-config-into-files
+;;   <dotemacs:org-mode-org-babel-make-it-easier-to-split-sacha-literate-config-into-files>
 ;;
-;; - Org Mode: Tangle EmacsConfig snippets to different files and add boilerplate
-;;   https://sachachua.com/dotemacs#org-mode-org-babel-tangling-sacha-emacs-config-snippets-to-different-files-and-adding-boilerplate
+;; - Org Mode: Tangle EmacsConfig snippets to different files and add
+;;   boilerplate
+;;   <dotemacs:org-mode-org-babel-tangling-sacha-emacs-config-snippets-to-different-files-and-adding-boilerplate>
 ;;
 ;; - Key chords
-;;   https://sachachua.com/dotemacs#key-chord
+;;   <dotemacs:key-chord>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#reload][Reload:1]]
 ;;;###autoload
 (defun sacha-reload-emacs-configuration ()
 (interactive)
 (load-file "~/proj/.emacs.d/Sacha.el"))
-;; Reload:1 ends here
 
-;; [[file:../Sacha.org::#repeatable-commands][Repeatable commands:1]]
 ;;;###autoload
 (defun sacha-def-rep-command (alist)
 "Return a lambda that calls the first function of ALIST.
@@ -72,17 +70,13 @@
     (when func
       (funcall func arg))
     (set-transient-map keymap t))))
-;; Repeatable commands:1 ends here
 
-;; [[file:../Sacha.org::#which-key-and-which-key-posframe][which-key and which-key-posframe:2]]
 ;;;###autoload
 (defun sacha-reset-transients ()
 (interactive)
 (setq overriding-terminal-local-map nil))
 (keymap-global-set "s-x" #'sacha-reset-transients)
-;; which-key and which-key-posframe:2 ends here
 
-;; [[file:../Sacha.org::#org-mode-org-babel-make-it-easier-to-split-sacha-literate-config-into-files][Make it easier to split my literate config into files:1]]
 ;;;###autoload
 (defun sacha-emacs-suggest-file ()
 (let ((elem (org-element-context)))
@@ -138,9 +132,7 @@
     (unless (save-excursion (re-search-forward ":tangle" nil (line-end-position)))
       (goto-char (line-end-position))
       (insert " :tangle " (file-relative-name filename (file-name-directory (buffer-file-name))))))))
-;; Make it easier to split my literate config into files:1 ends here
 
-;; [[file:../Sacha.org::sacha-emacs-config-prepare-to-tangle][sacha-emacs-config-prepare-to-tangle]]
 ;;;###autoload
 (defun sacha-dotemacs-link-for-section-at-point (&optional combined)
 "Return the link for the current section."
@@ -216,9 +208,7 @@
 "Update module info if tangling my config."
 (when (string-match "Sacha.org" (buffer-file-name))
   (sacha-emacs-config-update-module-info)))
-;; sacha-emacs-config-prepare-to-tangle ends here
 
-;; [[file:../Sacha.org::#key-chord][Key chords:1]]
 ;;;###autoload
   (defun sacha-key-chord-define (keymap keys command)
     "Define in KEYMAP, a key-chord of two keys in KEYS starting a COMMAND.
@@ -235,7 +225,6 @@
     (let ((key1 (logand 255 (aref keys 0)))
           (key2 (logand 255 (aref keys 1))))
       (define-key keymap (vector 'key-chord key1 key2) command)))
-;; Key chords:1 ends here
 
 (provide 'sacha-emacs)
 ;;; sacha-emacs.el ends here

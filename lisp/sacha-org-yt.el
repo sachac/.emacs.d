@@ -1,6 +1,6 @@
 ;;; sacha-org-yt.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,19 +27,18 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Emacs chats, Emacs hangouts
-;;   https://sachachua.com/dotemacs#emacs-chats-emacs-hangouts
+;;   <dotemacs:emacs-chats-emacs-hangouts>
 ;;
 ;; - YouTube
-;;   https://sachachua.com/dotemacs#youtube
+;;   <dotemacs:youtube>
 ;;
 ;; - Org Mode: Insert YouTube video with separate captions
-;;   https://sachachua.com/dotemacs#org-youtube-captions
+;;   <dotemacs:org-youtube-captions>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#emacs-chats-emacs-hangouts][Emacs chats, Emacs hangouts:1]]
 ;;;###autoload
 (defun sacha-org-link-youtube-time (url beg end)
   "Link times of the form h:mm to YouTube video at URL.
@@ -91,9 +90,7 @@
     (while (re-search-forward "<wbr>" nil t)
       (replace-match "")))
   )
-;; Emacs chats, Emacs hangouts:1 ends here
 
-;; [[file:../Sacha.org::org-yt-link][org-yt-link]]
 (defvar sacha-org-yt-iframe-format
 (concat "<div class=\"yt-video\"><iframe width=\"456\""
 	" height=\"315\""
@@ -106,7 +103,7 @@
 ;;;###autoload
 (defun sacha-org-yt-id (path)
       (cond
-       ((string-match "\\(?:v=\\|tu\\.be/\\|live/\\)\\([^&]+\\)" path)
+       ((string-match "\\(?:v=\\|tu\\.be/\\|live/\\|shorts/\\)\\([^&]+\\)" path)
 	      (match-string 1 path))
        ((string-match "\\(live_stream\\?channel.*\\)" path)
 	      (match-string 1 path))
@@ -207,9 +204,7 @@
 (defun sacha-org-yt-open (path)
 	"Play the YouTube video."
 	(mpv-play-url path))
-;; org-yt-link ends here
 
-;; [[file:../Sacha.org::#org-youtube-captions][Org Mode: Insert YouTube video with separate captions:2]]
 (require 'dash)
 
 ;;;###autoload
@@ -240,7 +235,6 @@
                   (dom-by-tag (xml-parse-file temp-file-name) 'text)
                   ""))
       (delete-file temp-file-name))))
-;; Org Mode: Insert YouTube video with separate captions:2 ends here
 
 (provide 'sacha-org-yt)
 ;;; sacha-org-yt.el ends here

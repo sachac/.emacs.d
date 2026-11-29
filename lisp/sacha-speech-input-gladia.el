@@ -1,6 +1,6 @@
 ;;; sacha-speech-input-gladia.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Gladia
-;;   https://sachachua.com/dotemacs#gladia
+;;   <dotemacs:gladia>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#gladia][Gladia:1]]
 ;;;###autoload
 (defun sacha-gladia-parse (json-file)
 	"Convert JSON-FILE into a list of subtitles."
@@ -131,7 +130,6 @@ If DIARIZE is non-nil, identify speakers."
 		 (concat (file-name-sans-extension audio-file) ".vtt")
 		 (sacha-gladia-parse (concat (file-name-sans-extension audio-file) ".json"))))
 	(find-file (concat (file-name-sans-extension audio-file) ".vtt")))
-;; Gladia:1 ends here
 
 (provide 'sacha-speech-input-gladia)
 ;;; sacha-speech-input-gladia.el ends here

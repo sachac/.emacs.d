@@ -1,6 +1,6 @@
 ;;; sacha-emacsconf.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,16 +27,15 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Prepare for EmacsConf screenshots or recordings
-;;   https://sachachua.com/dotemacs#prepare-for-emacsconf-screenshots-or-recordings
+;;   <dotemacs:prepare-for-emacsconf-screenshots-or-recordings>
 ;;
 ;; - EmacsConf
-;;   https://sachachua.com/dotemacs#emacsconf
+;;   <dotemacs:emacsconf>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#prepare-for-emacsconf-screenshots-or-recordings][Prepare for EmacsConf screenshots or recordings:1]]
 ;;;###autoload
 (defun sacha-emacsconf-prepare-for-screenshots ()
 	(interactive)
@@ -54,16 +53,13 @@
 	(sacha-hl-sexp-update-overlay)
 	(set-face-attribute 'default nil :height 115)
 	(keycast-header-line-mode -1))
-;; Prepare for EmacsConf screenshots or recordings:1 ends here
 
-;; [[file:../Sacha.org::#emacsconf][EmacsConf:1]]
 ;;;###autoload
 (defun sacha-emacsconf-search-mail (talk)
 	(interactive (list (emacsconf-complete-talk)))
 	(emacsconf-with-talk-heading talk
 		(notmuch-search (format "from:%s or to:%s" (org-entry-get (point) "EMAIL")
 														(org-entry-get (point) "EMAIL")))))
-;; EmacsConf:1 ends here
 
 (provide 'sacha-emacsconf)
 ;;; sacha-emacsconf.el ends here

@@ -1,6 +1,6 @@
 ;;; sacha-org.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,298 +27,301 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Using Embark to insert files as Org INCLUDEs
-;;   https://sachachua.com/dotemacs#using-embark-to-insert-files-as-org-includes
+;;   <dotemacs:using-embark-to-insert-files-as-org-includes>
 ;;
 ;; - Renaming and storing
-;;   https://sachachua.com/dotemacs#keybindings-embark-renaming-and-storing
+;;   <dotemacs:keybindings-embark-renaming-and-storing>
 ;;
 ;; - Hydra keyboard shortcuts
-;;   https://sachachua.com/dotemacs#hydras
+;;   <dotemacs:hydras>
 ;;
 ;; - consult-omni
-;;   https://sachachua.com/dotemacs#consult-omni
+;;   <dotemacs:consult-omni>
 ;;
-;; - Using web searches and favorites to quickly link placeholders in Org Mode
-;;   https://sachachua.com/dotemacs#completion-consult-consult-omni-using-web-searches-and-bookmarks-to-quickly-link-placeholders-in-org-mode
+;; - SOMEDAY Using web searches and favorites to quickly link placeholders
+;;   in Org Mode
+;;   <dotemacs:completion-consult-consult-omni-using-web-searches-and-bookmarks-to-quickly-link-placeholders-in-org-mode>
 ;;
 ;; - Downloaded files
-;;   https://sachachua.com/dotemacs#navigation-downloaded-files
+;;   <dotemacs:navigation-downloaded-files>
 ;;
 ;; - Searching
-;;   https://sachachua.com/dotemacs#searching
+;;   <dotemacs:searching>
 ;;
-;; - Using image-dired to browse the latest screenshots from multiple directories
-;;   https://sachachua.com/dotemacs#image-dired-screenshots
+;; - Using image-dired to browse the latest screenshots from multiple
+;;   directories
+;;   <dotemacs:image-dired-screenshots>
 ;;
-;; - Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document
+;; - Emacs Lisp and NodeJS: Getting the bolded words from a section of a
+;;   Google Document
+;;   <dotemacs:writing-and-editing-learning-french-emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document>
 ;;
 ;; - AI feedback
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-ai-feedback
+;;   <dotemacs:writing-and-editing-learning-french-ai-feedback>
 ;;
 ;; - Write about keybindings
-;;   https://sachachua.com/dotemacs#write-about-keybindings
+;;   <dotemacs:write-about-keybindings>
 ;;
 ;; - Join lines
-;;   https://sachachua.com/dotemacs#org-mode-join-lines
+;;   <dotemacs:org-mode-join-lines>
 ;;
 ;; - Link to the part of my config that defines a function
-;;   https://sachachua.com/dotemacs#org-mode-link-to-the-part-of-my-config-that-defines-a-function
+;;   <dotemacs:org-mode-link-to-the-part-of-my-config-that-defines-a-function>
 ;;
 ;; - Automatically continue lists
-;;   https://sachachua.com/dotemacs#org-mode-automatically-continue-lists
+;;   <dotemacs:org-mode-automatically-continue-lists>
 ;;
 ;; - Find first common Org Mode heading
-;;   https://sachachua.com/dotemacs#org-mode-find-first-common-org-mode-heading
+;;   <dotemacs:org-mode-find-first-common-org-mode-heading>
 ;;
 ;; - Remove open Org Mode clock entries
-;;   https://sachachua.com/dotemacs#org-mode-remove-open-org-mode-clock-entries
+;;   <dotemacs:org-mode-remove-open-org-mode-clock-entries>
 ;;
 ;; - Move Org Mode properties from subtree to parent
-;;   https://sachachua.com/dotemacs#sacha-org-move-properties-to-parent
+;;   <dotemacs:sacha-org-move-properties-to-parent>
 ;;
-;; - Org Mode: Cutting the current list item (including nested lists) with a speed command
-;;   https://sachachua.com/dotemacs#org-mode-keyboard-shortcuts-speed-commands-org-mode-cutting-the-current-list-item-including-nested-lists-with-a-speed-command
+;; - Org Mode: Cutting the current list item (including nested lists) with
+;;   a speed command
+;;   <dotemacs:org-mode-keyboard-shortcuts-speed-commands-org-mode-cutting-the-current-list-item-including-nested-lists-with-a-speed-command>
 ;;
 ;; - Other speed commands
-;;   https://sachachua.com/dotemacs#org-mode-keyboard-shortcuts-other-speed-commands
+;;   <dotemacs:org-mode-keyboard-shortcuts-other-speed-commands>
 ;;
 ;; - Link Org subtrees and navigate between them
-;;   https://sachachua.com/dotemacs#link-org-subtrees-and-navigate-between-them
+;;   <dotemacs:link-org-subtrees-and-navigate-between-them>
 ;;
 ;; - Dealing with big tables
-;;   https://sachachua.com/dotemacs#dealing-with-big-tables
+;;   <dotemacs:dealing-with-big-tables>
 ;;
 ;; - Date trees
-;;   https://sachachua.com/dotemacs#date-trees
+;;   <dotemacs:date-trees>
 ;;
 ;; - Allow refiling in the middle(ish) of a capture
-;;   https://sachachua.com/dotemacs#allow-refiling-in-the-middle-ish-of-a-capture
+;;   <dotemacs:allow-refiling-in-the-middle-ish-of-a-capture>
 ;;
 ;; - Try out this capture command
-;;   https://sachachua.com/dotemacs#try-out-this-capture-command
+;;   <dotemacs:try-out-this-capture-command>
 ;;
 ;; - Estimating WPM
-;;   https://sachachua.com/dotemacs#estimating-wpm
+;;   <dotemacs:estimating-wpm>
 ;;
 ;; - Logbook
-;;   https://sachachua.com/dotemacs#logbook
+;;   <dotemacs:logbook>
 ;;
 ;; - Projects
-;;   https://sachachua.com/dotemacs#projects
+;;   <dotemacs:projects>
 ;;
 ;; - Estimating tasks
-;;   https://sachachua.com/dotemacs#subset
+;;   <dotemacs:subset>
 ;;
 ;; - Quick way to archive all DONE from inbox
-;;   https://sachachua.com/dotemacs#quick-way-to-archive-all-done-from-inbox
+;;   <dotemacs:quick-way-to-archive-all-done-from-inbox>
 ;;
 ;; - Structure templates
-;;   https://sachachua.com/dotemacs#structure-templates
+;;   <dotemacs:structure-templates>
 ;;
 ;; - Demarcate, but for all blocks
-;;   https://sachachua.com/dotemacs#demarcate-but-for-begin-notes
+;;   <dotemacs:demarcate-but-for-begin-notes>
 ;;
 ;; - Display projects with associated subtasks
-;;   https://sachachua.com/dotemacs#agenda_commands
+;;   <dotemacs:agenda_commands>
 ;;
 ;; - Org agenda custom commands
-;;   https://sachachua.com/dotemacs#org-agenda-custom-commands
+;;   <dotemacs:org-agenda-custom-commands>
 ;;
 ;; - Shuffling my Org Mode unscheduled tasks
-;;   https://sachachua.com/dotemacs#org-mode-org-agenda-shuffling-sacha-org-mode-unscheduled-tasks
+;;   <dotemacs:org-mode-org-agenda-shuffling-sacha-org-mode-unscheduled-tasks>
 ;;
 ;; - Make it easy to mark a task as done
-;;   https://sachachua.com/dotemacs#make-it-easy-to-mark-a-task-as-done
+;;   <dotemacs:make-it-easy-to-mark-a-task-as-done>
 ;;
 ;; - Make it easy to mark a task as done and create a follow-up task
-;;   https://sachachua.com/dotemacs#make-it-easy-to-mark-a-task-as-done-and-create-a-follow-up-task
+;;   <dotemacs:make-it-easy-to-mark-a-task-as-done-and-create-a-follow-up-task>
 ;;
 ;; - Capture something based on the agenda
-;;   https://sachachua.com/dotemacs#capture-something-based-on-the-agenda
+;;   <dotemacs:capture-something-based-on-the-agenda>
 ;;
 ;; - Sorting by date and priority
-;;   https://sachachua.com/dotemacs#sorting-by-date-and-priority
+;;   <dotemacs:sorting-by-date-and-priority>
 ;;
 ;; - Preventing things from falling through the cracks
-;;   https://sachachua.com/dotemacs#preventing-things-from-falling-through-the-cracks
+;;   <dotemacs:preventing-things-from-falling-through-the-cracks>
 ;;
 ;; - Weekly review
-;;   https://sachachua.com/dotemacs#weekly-review
+;;   <dotemacs:weekly-review>
 ;;
 ;; - Monthly reviews
-;;   https://sachachua.com/dotemacs#monthly-reviews
+;;   <dotemacs:monthly-reviews>
 ;;
 ;; - Emoji summaries
-;;   https://sachachua.com/dotemacs#org-mode-reviews-emoji-summaries
+;;   <dotemacs:org-mode-reviews-emoji-summaries>
 ;;
 ;; - Inserting code
-;;   https://sachachua.com/dotemacs#inserting-code
+;;   <dotemacs:inserting-code>
 ;;
 ;; - Write about Emacs Lisp variables
-;;   https://sachachua.com/dotemacs#org-mode-org-babel-write-about-emacs-lisp-variables
+;;   <dotemacs:org-mode-org-babel-write-about-emacs-lisp-variables>
 ;;
 ;; - Warn if I'm exporting placeholders or private information
-;;   https://sachachua.com/dotemacs#org-mode-publishing-warn-if-i-m-exporting-placeholders-or-private-information
+;;   <dotemacs:org-mode-publishing-warn-if-i-m-exporting-placeholders-or-private-information>
 ;;
 ;; - Exclude heading by tag based on backend
-;;   https://sachachua.com/dotemacs#org-mode-publishing-exclude-heading-by-tag-based-on-backend
+;;   <dotemacs:org-mode-publishing-exclude-heading-by-tag-based-on-backend>
 ;;
 ;; - 11ty static site generation
-;;   https://sachachua.com/dotemacs#11ty
+;;   <dotemacs:11ty>
 ;;
 ;; - Linking to blog topics
-;;   https://sachachua.com/dotemacs#org-mode-publishing-11ty-static-site-generation-linking-to-blog-topics
+;;   <dotemacs:org-mode-publishing-11ty-static-site-generation-linking-to-blog-topics>
 ;;
 ;; - Linking to blog posts
-;;   https://sachachua.com/dotemacs#linking-to-blog-posts
+;;   <dotemacs:linking-to-blog-posts>
 ;;
 ;; - Include Mastodon, HN, Reddit fields in front matter
-;;   https://sachachua.com/dotemacs#org-mode-publishing-11ty-static-site-generation-include-mastodon-field-in-front-matter
+;;   <dotemacs:org-mode-publishing-11ty-static-site-generation-include-mastodon-field-in-front-matter>
 ;;
 ;; - Copy Tasker task
-;;   https://sachachua.com/dotemacs#org-mode-publishing-copy-tasker-task
+;;   <dotemacs:org-mode-publishing-copy-tasker-task>
 ;;
 ;; - Counting words without blocks
-;;   https://sachachua.com/dotemacs#org-mode-publishing-counting-words-without-blocks
+;;   <dotemacs:org-mode-publishing-counting-words-without-blocks>
 ;;
 ;; - Org Mode: Including portions of files between two regular expressions
-;;   https://sachachua.com/dotemacs#org-mode-including-portions-of-files-between-two-regular-expressions
+;;   <dotemacs:org-mode-including-portions-of-files-between-two-regular-expressions>
 ;;
 ;; - Copy linked file and change link
-;;   https://sachachua.com/dotemacs#copy-linked-file-and-change-link
+;;   <dotemacs:copy-linked-file-and-change-link>
 ;;
 ;; - Org Mode: Create a quick timestamped note and capture a screenshot
-;;   https://sachachua.com/dotemacs#org-mode-create-a-quick-timestamped-note-and-capture-a-screenshot
+;;   <dotemacs:org-mode-create-a-quick-timestamped-note-and-capture-a-screenshot>
 ;;
 ;; - Special blocks
-;;   https://sachachua.com/dotemacs#special-blocks
+;;   <dotemacs:special-blocks>
 ;;
 ;; - Copy region
-;;   https://sachachua.com/dotemacs#copy-region
+;;   <dotemacs:copy-region>
 ;;
 ;; - Convert an inline link into a side note/footnote
-;;   https://sachachua.com/dotemacs#org-mode-links-convert-an-inline-link-into-a-side-note-footnote
+;;   <dotemacs:org-mode-links-convert-an-inline-link-into-a-side-note-footnote>
 ;;
 ;; - Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim
-;;   https://sachachua.com/dotemacs#sacha-org-insert-link-dwim
+;;   <dotemacs:sacha-org-insert-link-dwim>
 ;;
 ;; - Links to my config
-;;   https://sachachua.com/dotemacs#links-to-sacha-config
+;;   <dotemacs:links-to-sacha-config>
 ;;
 ;; - YouTube
-;;   https://sachachua.com/dotemacs#youtube
+;;   <dotemacs:youtube>
 ;;
 ;; - Record and replay
-;;   https://sachachua.com/dotemacs#org-mode-links-audio-record-and-replay
+;;   <dotemacs:org-mode-links-audio-record-and-replay>
 ;;
 ;; - Format nicks in chats
-;;   https://sachachua.com/dotemacs#org-mode-links-format-nicks-in-chats
+;;   <dotemacs:org-mode-links-format-nicks-in-chats>
 ;;
 ;; - Copy web link
-;;   https://sachachua.com/dotemacs#web-link
+;;   <dotemacs:web-link>
 ;;
 ;; - Linking to headings that match a tag
-;;   https://sachachua.com/dotemacs#org-mode-links-linking-to-headings-that-match-a-tag
+;;   <dotemacs:org-mode-links-linking-to-headings-that-match-a-tag>
 ;;
 ;; - Dired
-;;   https://sachachua.com/dotemacs#org-dired
+;;   <dotemacs:org-dired>
 ;;
 ;; - Speed command for adding a custom ID to Org Mode posts
-;;   https://sachachua.com/dotemacs#add-custom-id
+;;   <dotemacs:add-custom-id>
 ;;
 ;; - Counting
-;;   https://sachachua.com/dotemacs#counting
+;;   <dotemacs:counting>
 ;;
 ;; - Spreadsheets
-;;   https://sachachua.com/dotemacs#spreadsheets
+;;   <dotemacs:spreadsheets>
 ;;
 ;; - Copying and sharing code
-;;   https://sachachua.com/dotemacs#copying-and-sharing-code
+;;   <dotemacs:copying-and-sharing-code>
 ;;
 ;; - Tables
-;;   https://sachachua.com/dotemacs#tables
+;;   <dotemacs:tables>
 ;;
 ;; - Invoices
-;;   https://sachachua.com/dotemacs#invoices
+;;   <dotemacs:invoices>
 ;;
 ;; - Counting words
-;;   https://sachachua.com/dotemacs#counting-words
+;;   <dotemacs:counting-words>
 ;;
 ;; - Allow dashes in tags
-;;   https://sachachua.com/dotemacs#allow-dashes-in-tags
+;;   <dotemacs:allow-dashes-in-tags>
 ;;
 ;; - Convert from Markdown
-;;   https://sachachua.com/dotemacs#org-mode-convert-from-markdown
+;;   <dotemacs:org-mode-convert-from-markdown>
 ;;
 ;; - Copying information from my phone
-;;   https://sachachua.com/dotemacs#copying-information-from-sacha-phone
+;;   <dotemacs:copying-information-from-sacha-phone>
 ;;
 ;; - Reddit
-;;   https://sachachua.com/dotemacs#reddit
+;;   <dotemacs:reddit>
 ;;
 ;; - Sorting Org Mode lists using a sequence of regular expressions
-;;   https://sachachua.com/dotemacs#sorting-org-mode-lists-using-a-sequence-of-regular-expressions
+;;   <dotemacs:sorting-org-mode-lists-using-a-sequence-of-regular-expressions>
 ;;
 ;; - Clipboard
-;;   https://sachachua.com/dotemacs#clipboard
+;;   <dotemacs:clipboard>
 ;;
 ;; - Setting properties
-;;   https://sachachua.com/dotemacs#setting-properties
+;;   <dotemacs:setting-properties>
 ;;
 ;; - Org - send things to the bottom of the list
-;;   https://sachachua.com/dotemacs#org-send-things-to-the-bottom-of-the-list
+;;   <dotemacs:org-send-things-to-the-bottom-of-the-list>
 ;;
 ;; - Org Mode: Format Libby book highlights exported as JSON
-;;   https://sachachua.com/dotemacs#org-mode-org-mode-format-libby-book-highlights-exported-as-json
+;;   <dotemacs:org-mode-org-mode-format-libby-book-highlights-exported-as-json>
 ;;
 ;; - Org Mode custom link: copy to clipboard
-;;   https://sachachua.com/dotemacs#org-mode-copy
+;;   <dotemacs:org-mode-copy>
 ;;
 ;; - Digital index piles with Emacs
-;;   https://sachachua.com/dotemacs#digital-index-piles-with-emacs
+;;   <dotemacs:digital-index-piles-with-emacs>
 ;;
 ;; - Doodles
-;;   https://sachachua.com/dotemacs#multimedia-images-doodles
+;;   <dotemacs:multimedia-images-doodles>
 ;;
 ;; - Simplify inserting audio links
-;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-simplify-inserting-audio-links
+;;   <dotemacs:multimedia-subtitles-with-subed-simplify-inserting-audio-links>
 ;;
 ;; - Collecting Emacs News from Mastodon
-;;   https://sachachua.com/dotemacs#mastodon-news
+;;   <dotemacs:mastodon-news>
 ;;
 ;; - Quantified Awesome
-;;   https://sachachua.com/dotemacs#clock-in
+;;   <dotemacs:clock-in>
 ;;
 ;; - Compare times and effort estimates
-;;   https://sachachua.com/dotemacs#compare-time
+;;   <dotemacs:compare-time>
 ;;
 ;; - List upcoming tasks so that I can see if I'm overloaded
-;;   https://sachachua.com/dotemacs#list-upcoming-tasks-so-that-i-can-see-if-i-m-overloaded
+;;   <dotemacs:list-upcoming-tasks-so-that-i-can-see-if-i-m-overloaded>
 ;;
 ;; - Show Emacs-related tasks
-;;   https://sachachua.com/dotemacs#show-emacs-related-tasks
+;;   <dotemacs:show-emacs-related-tasks>
 ;;
 ;; - Capture timestamps
-;;   https://sachachua.com/dotemacs#streaming-make-chapter-markers-and-video-time-hyperlinks-easier-to-note-while-i-livestream-capture-timestamps
+;;   <dotemacs:streaming-make-chapter-markers-and-video-time-hyperlinks-easier-to-note-while-i-livestream-capture-timestamps>
 ;;
 ;; - Oddmuse
-;;   https://sachachua.com/dotemacs#oddmuse
+;;   <dotemacs:oddmuse>
 ;;
 ;; - Making it easier to execute commands
-;;   https://sachachua.com/dotemacs#making-it-easier-to-execute-commands
+;;   <dotemacs:making-it-easier-to-execute-commands>
 ;;
 ;; - Coding with Plover
-;;   https://sachachua.com/dotemacs#coding-with-plover
+;;   <dotemacs:coding-with-plover>
 ;;
 ;; - Comparison-shopping with Org Mode
-;;   https://sachachua.com/dotemacs#shopping
+;;   <dotemacs:shopping>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#using-embark-to-insert-files-as-org-includes][Using Embark to insert files as Org INCLUDEs:1]]
 ;;;###autoload
 (defun sacha-insert-file-as-org-include (file)
 (interactive "fFile: ")
@@ -343,9 +346,7 @@
     (delete-region (org-element-property :begin link)
 		   (org-element-property :end link))
     (sacha-insert-file-as-org-include (org-element-property :path link)))))
-;; Using Embark to insert files as Org INCLUDEs:1 ends here
 
-;; [[file:../Sacha.org::#keybindings-embark-renaming-and-storing][Renaming and storing:2]]
 ;;;###autoload
 (defun sacha-org-svg-copy-links (filename)
   (interactive (list (read-file-name "SVG: " nil
@@ -363,9 +364,7 @@
                           (dom-text (dom-by-tag elem 'title))))))
       (dom-by-tag dom 'a)
       "\n"))))
-;; Renaming and storing:2 ends here
 
-;; [[file:../Sacha.org::#hydras][Hydra keyboard shortcuts:4]]
 ;;;###autoload
 (defun sacha-org-update-link-description (description)
   "Update the current link's DESCRIPTION."
@@ -384,9 +383,7 @@
         (delete-region (match-beginning 0) (match-end 0))
         (insert (org-link-make-string link description))
         (sit-for 0))))))
-;; Hydra keyboard shortcuts:4 ends here
 
-;; [[file:../Sacha.org::#hydras][Hydra keyboard shortcuts:7]]
 ;;;###autoload
 (defun sacha-org-check-agenda ()
   "Peek at agenda."
@@ -397,9 +394,7 @@
    ((get-buffer "*Org Agenda*")
     (switch-to-buffer-other-window "*Org Agenda*"))
    (t (org-agenda nil "a"))))
-;; Hydra keyboard shortcuts:7 ends here
 
-;; [[file:../Sacha.org::#consult-omni][consult-omni:1]]
 ;;;###autoload
 (defun sacha-insert-or-replace-link (url &optional title)
 "Insert a link, wrap the current region in a link, or replace the current link."
@@ -466,9 +461,7 @@
 (let ((url (and (stringp cand) (get-text-property 0 :url cand)))
       (title (and (stringp cand) (get-text-property 0 :title cand))))
   (sacha-insert-or-replace-link url title)))
-;; consult-omni:1 ends here
 
-;; [[file:../Sacha.org::#consult-omni][consult-omni:2]]
 (use-package consult-omni
   :defer t
   :commands consult-omni
@@ -500,9 +493,7 @@
    ("i t" .  #'sacha-consult-omni-embark-insert-title)
    ("w u" . #'sacha-consult-omni-embark-copy-url-as-kill)
    ("w t" . #'sacha-consult-omni-embark-copy-title-as-kill)))
-;; consult-omni:2 ends here
 
-;; [[file:../Sacha.org::#completion-consult-consult-omni-using-web-searches-and-bookmarks-to-quickly-link-placeholders-in-org-mode][Using web searches and favorites to quickly link placeholders in Org Mode:1]]
 ;; we're in a bracketed link with no description and the target doesn't look like a link;
 ;; likely I've actually added the text for the description and now we need to include the link
 (defun sacha-org-in-bracketed-text-link-p ()
@@ -539,9 +530,7 @@ description."
 	(delete-region (car bracket-pos) (cdr bracket-pos))
 	(insert result)
 	result)))))
-;; Using web searches and favorites to quickly link placeholders in Org Mode:1 ends here
 
-;; [[file:../Sacha.org::#completion-consult-consult-omni-using-web-searches-and-bookmarks-to-quickly-link-placeholders-in-org-mode][Using web searches and favorites to quickly link placeholders in Org Mode:2]]
 ;;;###autoload
 (defun sacha-org-set-link-target-with-org-completion ()
 	"Replace the current link's target with `org-insert-link' completion.
@@ -567,17 +556,13 @@ description."
 				(goto-char (cdr bracket-pos))
 				(org-insert-link nil nil bracket-target))
 			(delete-region (car bracket-pos) (cdr bracket-pos)))))
-;; Using web searches and favorites to quickly link placeholders in Org Mode:2 ends here
 
-;; [[file:../Sacha.org::#completion-consult-consult-omni-using-web-searches-and-bookmarks-to-quickly-link-placeholders-in-org-mode][Using web searches and favorites to quickly link placeholders in Org Mode:3]]
 ;;;###autoload
   (defun sacha-org-set-link-target-dwim ()
           (interactive)
           (or (sacha-org-set-link-target-with-search)
                           (sacha-org-set-link-target-with-org-completion)))
-;; Using web searches and favorites to quickly link placeholders in Org Mode:3 ends here
 
-;; [[file:../Sacha.org::#completion-consult-consult-omni-using-web-searches-and-bookmarks-to-quickly-link-placeholders-in-org-mode][Using web searches and favorites to quickly link placeholders in Org Mode:4]]
 ;;;###autoload
 (defun sacha-org-scan-for-untargeted-links ()
 	"Look for [[some text]] and prompt for the actual targets."
@@ -589,9 +574,7 @@ description."
 					 (org-element-lineage (org-element-context) '(link) t)) ; ignore text in code blocks, etc.
 			(undo-boundary)
 			(sacha-org-set-link-target-dwim))))
-;; Using web searches and favorites to quickly link placeholders in Org Mode:4 ends here
 
-;; [[file:../Sacha.org::#navigation-downloaded-files][Downloaded files:1]]
 (defvar sacha-download-dir "~/Downloads")
 ;;;###autoload
 (defun sacha-open-latest-download ()
@@ -623,9 +606,7 @@ description."
 (defun sacha-download-dired ()
 	(interactive)
 	(dired sacha-download-dir "-lt"))
-;; Downloaded files:1 ends here
 
-;; [[file:../Sacha.org::#searching][Searching:5]]
 ;;;###autoload
 (defun sacha-helm-org-rifle-org-directory ()
   (interactive)
@@ -634,33 +615,25 @@ description."
 (defun sacha-consult-recoll-without-emacs-news ()
   (interactive)
   (consult-recoll--open (consult-recoll--search "-\"Emacs News\" ")))
-;; Searching:5 ends here
 
-;; [[file:../Sacha.org::sacha-org-image-dired-store-link][sacha-org-image-dired-store-link]]
 ;;;###autoload
 (defun sacha-org-image-dired-store-link ()
 (when (and (derived-mode-p 'image-dired-thumbnail-mode)
 	   (get-text-property (point) 'original-file-name))
   (org-link-store-props
    :link (concat "file:" (get-text-property (point) 'original-file-name)))))
-;; sacha-org-image-dired-store-link ends here
 
-;; [[file:../Sacha.org::#image-dired-screenshots][Using image-dired to browse the latest screenshots from multiple directories:3]]
 (with-eval-after-load 'org
   (org-link-set-parameters
    "image-dired"
    :store #'sacha-org-image-dired-store-link))
-;; Using image-dired to browse the latest screenshots from multiple directories:3 ends here
 
-;; [[file:../Sacha.org::#image-dired-screenshots][Using image-dired to browse the latest screenshots from multiple directories:4]]
 ;;;###autoload
 (defun sacha-org-yank-file-links-from-kill-ring ()
 (interactive)
 (dolist (file (read (concat "(" (current-kill 0) ")")))
   (insert (org-link-make-string (concat "file:" file)) "\n")))
-;; Using image-dired to browse the latest screenshots from multiple directories:4 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document][Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document:2]]
 ;;;###autoload
   (defun sacha-org-get-subtree-by-name (org-text heading-name)
     "Return ORG-TEXT subtree for HEADING-NAME."
@@ -677,9 +650,7 @@ description."
                     (lambda ()
                       (when (string= (org-entry-get (point) "ITEM") heading-name)
                         (buffer-substring (point) (org-end-of-subtree))))))))))
-;; Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document:2 ends here
 
-;; [[file:../Sacha.org::sacha-org-copy-clean-version][sacha-org-copy-clean-version]]
 ;;;###autoload
   (defun sacha-org-copy-clean-version (text)
     "Copy BEG to END without strike-throughs."
@@ -705,9 +676,7 @@ description."
         (message "%s" result)
         (kill-new result))
       result))
-;; sacha-org-copy-clean-version ends here
 
-;; [[file:../Sacha.org::#write-about-keybindings][Write about keybindings:1]]
 ;; hmm, doesn't quite work for looking things up yet. I basically want a programmatic where-is for a specific keymap
 (defvar sacha-keybinding-maps '(subed-mode-map subed-waveform-minor-mode-map subed-waveform-svg-map))
 ;;;###autoload
@@ -732,9 +701,7 @@ description."
 		(when keys
 			(kill-new (key-description keys))
 			(message "%s" (key-description keys)))))
-;; Write about keybindings:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-join-lines][Join lines:1]]
 ;;;###autoload
 (defun sacha-org-join-line ()
 "Join items as well."
@@ -742,9 +709,7 @@ description."
       (when (org-element-lineage (org-element-context) '(item plain-list))
 		      (org-toggle-item nil))
       (join-line))
-;; Join lines:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-link-to-the-part-of-my-config-that-defines-a-function][Link to the part of my config that defines a function:1]]
 (defvar sacha-function-prefix "sacha-")
 
 ;;;###autoload
@@ -803,18 +768,14 @@ description."
 "Return description to use for LINK."
 (interactive)
       (or desc (replace-regexp-in-string "^dotfun:" "" link)))
-;; Link to the part of my config that defines a function:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-automatically-continue-lists][Automatically continue lists:1]]
 ;;;###autoload
 (defun sacha-org-autolist-allow-newlines ()
 "Insert newline conditionally."
 (when (and current-prefix-arg (org-in-item-p) org-autolist-mode)
   (insert "\n")
   t))
-;; Automatically continue lists:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-find-first-common-org-mode-heading][Find first common Org Mode heading:1]]
 ;;;###autoload
 (defun sacha-org-find-first-common-heading (other-buffer)
 	"Go to the first top-level heading in common with OTHER-BUFFER.
@@ -830,9 +791,7 @@ This is helpful when resolving sync conflicts."
 						(throw 'done (point))))
 				"LEVEL=1")))
 		))
-;; Find first common Org Mode heading:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-remove-open-org-mode-clock-entries][Remove open Org Mode clock entries:1]]
 ;;;###autoload
 (defun sacha-org-delete-open-clocks ()
 	(interactive)
@@ -845,9 +804,7 @@ This is helpful when resolving sync conflicts."
 		(regexp org-ts-regexp-inactive)
 		(zero-or-more space)
 		line-end)))
-;; Remove open Org Mode clock entries:1 ends here
 
-;; [[file:../Sacha.org::#sacha-org-move-properties-to-parent][Move Org Mode properties from subtree to parent:1]]
 ;;;###autoload
 (defun sacha-org-move-properties-to-parent ()
 "Move entry properties to parent."
@@ -862,17 +819,13 @@ This is helpful when resolving sync conflicts."
 	      (mapc (lambda (prop)
 					      (org-entry-put (point) (car prop) (cdr prop)))
 				      properties)))
-;; Move Org Mode properties from subtree to parent:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-keyboard-shortcuts-speed-commands-org-mode-cutting-the-current-list-item-including-nested-lists-with-a-speed-command][Org Mode: Cutting the current list item (including nested lists) with a speed command:1]]
 ;;;###autoload
 (defun sacha-org-use-speed-commands-for-headings-and-lists ()
 "Activate speed commands on list items too."
 (or (and (looking-at org-outline-regexp) (looking-back "^\**" nil))
     (save-excursion (and (looking-at (org-item-re)) (looking-back "^[ \t]*" nil)))))
-;; Org Mode: Cutting the current list item (including nested lists) with a speed command:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-keyboard-shortcuts-speed-commands-org-mode-cutting-the-current-list-item-including-nested-lists-with-a-speed-command][Org Mode: Cutting the current list item (including nested lists) with a speed command:3]]
 (defvar sacha-org-cut-subtree-file-regexp
 (regexp-opt '("Inbox.org" "posts.org" "news.org" "ipad.org" "live.org"))
 "Only cut subtrees in files that match this regular expression.
@@ -892,9 +845,7 @@ See `sacha-org-cut-subtree-or-list-item'.")
 	      (org-cut-subtree n))
        ((looking-at (org-item-re))
 	      (kill-region (org-beginning-of-item) (org-end-of-item)))))
-;; Org Mode: Cutting the current list item (including nested lists) with a speed command:3 ends here
 
-;; [[file:../Sacha.org::#org-mode-keyboard-shortcuts-other-speed-commands][Other speed commands:2]]
 ;;;###autoload
 (defun sacha-org-goto-text-start ()
 "Go to the start of the text after properties and drawers."
@@ -909,7 +860,7 @@ See `sacha-org-cut-subtree-or-list-item'.")
     (if (org-before-first-heading-p)
 	(buffer-substring (point-min)
 			  (save-excursion
-			    (org-next-visible-heading)
+			    (org-next-visible-heading 0)
 			    (line-beginning-position)))
       (save-excursion
 	(buffer-substring (save-excursion (org-end-of-meta-data t) (point))
@@ -928,9 +879,7 @@ See `sacha-org-cut-subtree-or-list-item'.")
 (defun sacha-org-mark-done ()
 (interactive)
 (sacha-org-with-current-task (org-todo "DONE")))
-;; Other speed commands:2 ends here
 
-;; [[file:../Sacha.org::#link-org-subtrees-and-navigate-between-them][Link Org subtrees and navigate between them:1]]
 ;;;###autoload
 (defun sacha-org-follow-entry-link ()
 "Follow the defined link for this entry."
@@ -951,9 +900,7 @@ See `sacha-org-cut-subtree-or-list-item'.")
     (setq link2 (org-store-link nil))
     (org-set-property "LINK" link1))
   (org-set-property "LINK" link2)))
-;; Link Org subtrees and navigate between them:1 ends here
 
-;; [[file:../Sacha.org::#dealing-with-big-tables][Dealing with big tables:1]]
 ;;;###autoload
 (defun sacha-org-show-row-and-column (point)
 (interactive "d")
@@ -963,9 +910,7 @@ See `sacha-org-cut-subtree-or-list-item'.")
 	(col (s-trim (org-table-get 1 nil)))
 	(message-log-max nil))
     (message "%s - %s" row col))))
-;; Dealing with big tables:1 ends here
 
-;; [[file:../Sacha.org::#date-trees][Date trees:1]]
 ;;;###autoload
 (defun sacha-org-insert-heading-for-next-day ()
 "Insert a same-level heading for the following day."
@@ -977,9 +922,7 @@ See `sacha-org-cut-subtree-or-list-item'.")
 	    (org-read-date nil 'to-time (elt (org-heading-components) 4)))))))
   (org-insert-heading-after-current)
   (insert (format-time-string "%Y-%m-%d\n\n" new-date))))
-;; Date trees:1 ends here
 
-;; [[file:../Sacha.org::#allow-refiling-in-the-middle-ish-of-a-capture][Allow refiling in the middle(ish) of a capture:1]]
 ;;;###autoload
 (defun sacha-org-refile-and-jump ()
 (interactive)
@@ -987,9 +930,7 @@ See `sacha-org-cut-subtree-or-list-item'.")
     (org-capture-refile)
   (call-interactively 'org-refile))
 (org-refile-goto-last-stored))
-;; Allow refiling in the middle(ish) of a capture:1 ends here
 
-;; [[file:../Sacha.org::#try-out-this-capture-command][Try out this capture command:2]]
 ;;;###autoload
 (defun sacha-org-capture-region-contents-with-metadata (start end parg)
 "Write selected text between START and END to currently clocked `org-mode' entry.
@@ -1047,9 +988,7 @@ From https://takeonrules.com/2022/10/16/adding-another-function-to-sacha-workflo
 		      org-src-mode
 		      code-snippet
 		      type)))
-;; Try out this capture command:2 ends here
 
-;; [[file:../Sacha.org::#estimating-wpm][Estimating WPM:1]]
 (require 'org-clock)
 ;;;###autoload
 (defun sacha-org-entry-wpm ()
@@ -1063,23 +1002,23 @@ From https://takeonrules.com/2022/10/16/adding-another-function-to-sacha-workflo
              (wpm (/ words minutes)))
         (message "WPM: %d (words: %d, minutes: %d)" wpm words minutes)
         (kill-new (number-to-string wpm))))))
-;; Estimating WPM:1 ends here
 
-;; [[file:../Sacha.org::#logbook][Logbook:1]]
 ;;;###autoload
 (defun sacha-org-log-note (note)
-"Add NOTE to the current entry's logbook."
-(interactive "MNote: ")
-(setq org-log-note-window-configuration (current-window-configuration))
-(move-marker org-log-note-return-to (point))
-(move-marker org-log-note-marker (point))
-(setq org-log-note-purpose 'note)
-(with-temp-buffer
-  (insert note)
-  (org-store-log-note)))
-;; Logbook:1 ends here
+	"Add NOTE to the current entry's logbook."
+	(interactive "MNote: ")
+	(save-window-excursion
+		(when (derived-mode-p 'org-agenda-mode)
+			(org-agenda-switch-to))
+		(setq org-log-note-window-configuration (current-window-configuration))
+		(move-marker org-log-note-return-to (point))
+		(move-marker org-log-note-marker (point))
+		(setq org-log-note-purpose 'note)
+		(with-temp-buffer
+			(insert note)
+			(org-store-log-note))))
 
-;; [[file:../Sacha.org::#projects][Projects:3]]
+
 ;;;###autoload
 (defun sacha-org-agenda-for-subtree ()
   (interactive)
@@ -1088,9 +1027,7 @@ From https://takeonrules.com/2022/10/16/adding-another-function-to-sacha-workflo
    (let ((org-agenda-view-columns-initially t))
      (org-agenda nil "t" 'subtree))))
 
-;; Projects:3 ends here
 
-;; [[file:../Sacha.org::#subset][Estimating tasks:2]]
 (defvar sacha-org-quick-task nil "Non-nil means quick task, don't ask me for stuff.")
 ;;;###autoload
 (defun sacha-org-mode-ask-effort ()
@@ -1102,9 +1039,7 @@ From https://takeonrules.com/2022/10/16/adding-another-function-to-sacha-workflo
             (org-entry-get-multivalued-property (point) "Effort"))))
       (unless (equal effort "")
         (org-set-property "Effort" effort)))))
-;; Estimating tasks:2 ends here
 
-;; [[file:../Sacha.org::#quick-way-to-archive-all-done-from-inbox][Quick way to archive all DONE from inbox:1]]
 ;;;###autoload
 (defun sacha-org-clean-up-inbox ()
 "Archive all DONE tasks and sort the remainder by TODO order."
@@ -1151,9 +1086,7 @@ From https://takeonrules.com/2022/10/16/adding-another-function-to-sacha-workflo
 		 (org-archive-subtree)
 		 (setq org-map-continue-from (outline-previous-heading)))
 	 "TODO=\"DONE\"|TODO=\"CANCELLED\"" (or scope (if (org-before-first-heading-p) 'file 'tree))))
-;; Quick way to archive all DONE from inbox:1 ends here
 
-;; [[file:../Sacha.org::#structure-templates][Structure templates:2]]
 ;;;###autoload
 (defun sacha-org-html-quote2 (block backend info)
 (when (org-export-derived-backend-p backend 'html)
@@ -1162,9 +1095,7 @@ From https://takeonrules.com/2022/10/16/adding-another-function-to-sacha-workflo
     (string-match "</div>\n\\'" block)
     (setq block (replace-match "</blockquote>\n" t nil block))
     block)))
-;; Structure templates:2 ends here
 
-;; [[file:../Sacha.org::#demarcate-but-for-begin-notes][Demarcate, but for all blocks:1]]
 ;;;###autoload
 (defun modi/org-split-block ()
 "Sensibly split the current Org block at point."
@@ -1231,9 +1162,7 @@ This function is heavily adapted from `org-between-regexps-p'."
 	   (not (re-search-backward block-begin-re (1+ beg) :noerror))
 	   ;; Return value.
 	   (cons beg end))))))
-;; Demarcate, but for all blocks:1 ends here
 
-;; [[file:../Sacha.org::#agenda_commands][Display projects with associated subtasks:1]]
 ;;;###autoload
 (defun sacha-org-agenda-project-agenda ()
 "Return the project headline and up to `org-agenda-max-entries' tasks."
@@ -1349,9 +1278,7 @@ This function is heavily adapted from `org-between-regexps-p'."
 					     org-series-cmd ,org-cmd))
       (org-agenda-finalize)
       (setq buffer-read-only t)))))
-;; Display projects with associated subtasks:1 ends here
 
-;; [[file:../Sacha.org::#org-agenda-custom-commands][Org agenda custom commands:2]]
 (defvar sacha-org-agenda-contexts
   nil
   "Usual list of contexts.")
@@ -1365,9 +1292,7 @@ This function is heavily adapted from `org-between-regexps-p'."
   (org-ql-search (org-agenda-files)
     '(and (todo "TODO" "WAITING") (ancestors (tags "project")))
     :super-groups '((:auto-parent t))))
-;; Org agenda custom commands:2 ends here
 
-;; [[file:../Sacha.org::#org-mode-org-agenda-shuffling-sacha-org-mode-unscheduled-tasks][Shuffling my Org Mode unscheduled tasks:1]]
 ;;;###autoload
 (defun sacha-org-ql-shuffle-todo ()
 	(interactive)
@@ -1393,9 +1318,7 @@ This function is heavily adapted from `org-between-regexps-p'."
 			(not (ts-active))
 			(not (tags "cooking")))
 		:sort 'random))
-;; Shuffling my Org Mode unscheduled tasks:1 ends here
 
-;; [[file:../Sacha.org::#make-it-easy-to-mark-a-task-as-done][Make it easy to mark a task as done:1]]
 ;;;###autoload
 (defun sacha-org-agenda-done (&optional arg)
 "Mark current TODO as done.
@@ -1403,9 +1326,7 @@ This function is heavily adapted from `org-between-regexps-p'."
      the same tree node, and the headline of the tree node in the Org-mode file."
 (interactive "P")
 (org-agenda-todo "DONE"))
-;; Make it easy to mark a task as done:1 ends here
 
-;; [[file:../Sacha.org::#make-it-easy-to-mark-a-task-as-done-and-create-a-follow-up-task][Make it easy to mark a task as done and create a follow-up task:1]]
 ;;;###autoload
 (defun sacha-org-agenda-mark-done-and-add-followup ()
 "Mark the current TODO as done and add another task after it.
@@ -1415,9 +1336,7 @@ This function is heavily adapted from `org-between-regexps-p'."
 (org-agenda-todo "DONE")
 (org-agenda-switch-to)
 (org-capture 0 "t"))
-;; Make it easy to mark a task as done and create a follow-up task:1 ends here
 
-;; [[file:../Sacha.org::#capture-something-based-on-the-agenda][Capture something based on the agenda:1]]
 ;;;###autoload
 (defun sacha-org-agenda-new ()
 "Create a new note or task at the current agenda item.
@@ -1426,9 +1345,7 @@ This function is heavily adapted from `org-between-regexps-p'."
 (interactive)
 (org-agenda-switch-to)
 (org-capture 0))
-;; Capture something based on the agenda:1 ends here
 
-;; [[file:../Sacha.org::#sorting-by-date-and-priority][Sorting by date and priority:2]]
 (require 'cl)
 ;;;###autoload
 (defun sacha-org-get-context (txt)
@@ -1501,26 +1418,20 @@ This function is heavily adapted from `org-between-regexps-p'."
    (org-cmp-todo-state a b)
    (org-cmp-priority a b)
    (org-cmp-effort a b)))
-;; Sorting by date and priority:2 ends here
 
-;; [[file:../Sacha.org::#preventing-things-from-falling-through-the-cracks][Preventing things from falling through the cracks:1]]
 ;;;###autoload
 (defun sacha-org-agenda-list-unscheduled (&rest ignore)
 "Create agenda view for tasks that are unscheduled and not done."
 (let* ((org-agenda-todo-ignore-with-date t)
        (org-agenda-overriding-header "List of unscheduled tasks: "))
   (org-agenda-get-todos)))
-;; Preventing things from falling through the cracks:1 ends here
 
-;; [[file:../Sacha.org::#projects][Projects:1]]
 ;;;###autoload
 (defun sacha-org-show-active-projects ()
 "Show my current projects."
 (interactive)
 (org-tags-view nil "project-inactive-someday"))
-;; Projects:1 ends here
 
-;; [[file:../Sacha.org::#weekly-review][Weekly review:3]]
 ;;;###autoload
 (defun sacha-extract-tasks-from-agenda (string matchers prefix line-re)
 (with-temp-buffer
@@ -1654,9 +1565,7 @@ This function is heavily adapted from `org-between-regexps-p'."
   (if (called-interactively-p 'any)
       (insert string)
     string)))
-;; Weekly review:3 ends here
 
-;; [[file:../Sacha.org::#weekly-review][Weekly review:4]]
 ;;;###autoload
 (defun sacha-org-add-line-item-task (task)
   (interactive "MTask: ")
@@ -1711,9 +1620,7 @@ This function is heavily adapted from `org-between-regexps-p'."
                                     (xml-get-children (car (xml-get-children (car feed) 'channel)) 'item))))
                  ""))))
 
-;; Weekly review:4 ends here
 
-;; [[file:../Sacha.org::#weekly-review][Weekly review:5]]
 ;;;###autoload
 (defun sacha-org-prepare-weekly-review (&optional date skip-urls)
   "Prepare weekly review template."
@@ -1770,9 +1677,7 @@ This function is heavily adapted from `org-between-regexps-p'."
 	(save-excursion
 	  (sacha-org-prepare-weekly-review date))
 	(org-entry-put (point) "LAST_REVIEW" date)))))
-;; Weekly review:5 ends here
 
-;; [[file:../Sacha.org::#monthly-reviews][Monthly reviews:1]]
 ;;;###autoload
 (defun sacha-org-review-month (start-date)
 "Review the month's clocked tasks and time."
@@ -1784,9 +1689,7 @@ This function is heavily adapted from `org-between-regexps-p'."
       (org-agenda-start-with-clockreport-mode t)
       (org-agenda-clockreport-parameter-plist '(:link t :maxlevel 3)))
   (org-agenda-list nil start-date 'month)))
-;; Monthly reviews:1 ends here
 
-;; [[file:../Sacha.org::#monthly-reviews][Monthly reviews:2]]
 ;;;###autoload
 (defun sacha-list-blog-posts (start-date end-date)
 (seq-filter (lambda (o)
@@ -1814,9 +1717,7 @@ This function is heavily adapted from `org-between-regexps-p'."
   (cons
    (format "%4d-%02d-01" (elt date 5) (elt date 4))
    (format "%4d-%02d-01" year month))))
-;; Monthly reviews:2 ends here
 
-;; [[file:../Sacha.org::#monthly-reviews][Monthly reviews:4]]
 ;;;###autoload
 (defun sacha-org-prepare-monthly-review (time)
 (interactive (list (org-read-date nil t)))
@@ -1901,9 +1802,7 @@ This function is heavily adapted from `org-between-regexps-p'."
 :results:\n"  previous-date start-date start-date end-date)
 	       (orgtbl-to-orgtbl time nil)
 	       (format "\n#+begin_src emacs-lisp :exports results :results file :file time-graph.svg :output-dir /tmp\n(quantified-svg-to-text (quantified-svg-days \"%s\" \"%s\" 'horizontal))\n#+end_src\n\n" start-date end-date))))
-;; Monthly reviews:4 ends here
 
-;; [[file:../Sacha.org::#org-mode-reviews-emoji-summaries][Emoji summaries:1]]
 ;;;###autoload
 (defun sacha-org-emoji-summary (&optional label)
 	(let (results)
@@ -1930,9 +1829,7 @@ This function is heavily adapted from `org-between-regexps-p'."
 		(format "<div class=\"emoji-summary\">%s%s</div>"
 						(if label (concat label ": ") "")
 						(string-join (nreverse results) ""))))
-;; Emoji summaries:1 ends here
 
-;; [[file:../Sacha.org::#inserting-code][Inserting code:1]]
 ;;;###autoload
 (defun sacha-org-insert-defun (function)
 "Inserts an Org source block with the definition for FUNCTION."
@@ -1957,9 +1854,7 @@ This function is heavily adapted from `org-between-regexps-p'."
 (interactive (caar (help--read-key-sequence)))
 (insert (format "=%s= (=%s=)" (symbol-name (key-binding keys t))
 		(key-description keys))))
-;; Inserting code:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-org-babel-write-about-emacs-lisp-variables][Write about Emacs Lisp variables:1]]
 ;;;###autoload
 (defun sacha-org-insert-variable-description (variable)
 "Insert a description of VARIABLE."
@@ -1997,9 +1892,7 @@ This function is heavily adapted from `org-between-regexps-p'."
 	  (symbol-name variable)
 	  (symbol-value variable)))))
 
-;; Write about Emacs Lisp variables:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-publishing-warn-if-i-m-exporting-placeholders-or-private-information][Warn if I'm exporting placeholders or private information:1]]
 (defvar sacha-org-export-warning-regexp "ZZZ" "Warn if this regexp matches text to be exported.")
 ;;;###autoload
 (defun sacha-org-export-warn (_)
@@ -2009,9 +1902,7 @@ This function is heavily adapted from `org-between-regexps-p'."
 				 (string-match sacha-org-export-warning-regexp (buffer-string))
 				 (not (y-or-n-p (format "Warning: %s found. Continue? " (match-string 0 (buffer-string))))))
 		(error "Stopping as requested")))
-;; Warn if I'm exporting placeholders or private information:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-publishing-exclude-heading-by-tag-based-on-backend][Exclude heading by tag based on backend:1]]
 ;;;###autoload
 (defun sacha-org-export-exclude-by-backend (backend)
 "Excludes subtrees dynamically based on the current export backend."
@@ -2036,9 +1927,7 @@ This function is heavily adapted from `org-between-regexps-p'."
 			   current-tags)))
       (org-element-put-property headline :tags filtered-tags))))
 tree)
-;; Exclude heading by tag based on backend:1 ends here
 
-;; [[file:../Sacha.org::#11ty][11ty static site generation:3]]
 ;;;###autoload
 (defun sacha-org-replace-with-permalink ()
 	(interactive)
@@ -2054,9 +1943,7 @@ tree)
 																		 (if (string= type "file") "" (concat type ":"))
 																		 base-url permalink (file-name-nondirectory path))
 																		description)))))
-;; 11ty static site generation:3 ends here
 
-;; [[file:../Sacha.org::#org-mode-publishing-11ty-static-site-generation-linking-to-blog-topics][Linking to blog topics:1]]
 ;;;###autoload
 (defun sacha-org-topic-open (link &rest _)
       "Find the post."
@@ -2115,9 +2002,7 @@ tree)
 								      (goto-char (org-find-property "CUSTOM_ID" id))
 								      (org-entry-get (point) "ITEM"))
 				       (car (assoc-default "TITLE" props #'string=))))))))
-;; Linking to blog topics:1 ends here
 
-;; [[file:../Sacha.org::org-blog-link][org-blog-link]]
 (defvar sacha-blog-base-url "https://sachachua.com/")
 
 ;;;###autoload
@@ -2204,17 +2089,13 @@ tree)
 												      (point-min)))
 				       (or (org-entry-get (point) "ITEM")
 						       (car (assoc-default "TITLE" props #'string=)))))))))
-;; org-blog-link ends here
 
-;; [[file:../Sacha.org::#org-mode-publishing-11ty-static-site-generation-include-mastodon-field-in-front-matter][Include Mastodon, HN, Reddit fields in front matter:1]]
 ;;;###autoload
 (defun sacha-org-11ty-add-mastodon-to-front-matter (front-matter info)
 	(plist-put front-matter :mastodon (plist-get info :mastodon))
 	(plist-put front-matter :hn (plist-get info :hn))
 	(plist-put front-matter :reddit (plist-get info :reddit)))
-;; Include Mastodon, HN, Reddit fields in front matter:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-publishing-copy-tasker-task][Copy Tasker task:1]]
 ;;;###autoload
 (defun sacha-tasker-org-insert (url)
 	(interactive "MTaskernet URL: ")
@@ -2241,9 +2122,7 @@ tree)
 			(insert (alist-get 'shareData data)))
 		(sacha-insert-file-as-org-include filename)
 		(insert (org-link-make-string url "Import via Taskernet"))))
-;; Copy Tasker task:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-publishing-counting-words-without-blocks][Counting words without blocks:1]]
 ;;;###autoload
 (defun sacha-org-simplify-text (text)
 "Don't include source blocks or links."
@@ -2313,9 +2192,7 @@ tree)
 (defun sacha-org-subtree-copy-words-without-blocks ()
       (interactive)
       (kill-new (sacha-org-subtree-text-without-blocks)))
-;; Counting words without blocks:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-including-portions-of-files-between-two-regular-expressions][Org Mode: Including portions of files between two regular expressions:2]]
 ;;;###autoload
 (defun sacha-include-open (path &optional _)
       "Narrow to the region specified in PATH."
@@ -2444,9 +2321,7 @@ tree)
 							      (url-hexify-string
 							       (regexp-quote (buffer-substring (line-beginning-position) (line-end-position)))))
 						      "&wrap=src " (replace-regexp-in-string "-mode$" "" (symbol-name major-mode))))))
-;; Org Mode: Including portions of files between two regular expressions:2 ends here
 
-;; [[file:../Sacha.org::#org-mode-including-portions-of-files-between-two-regular-expressions][Org Mode: Including portions of files between two regular expressions:3]]
 (eval-and-compile
 (require 'org-macs nil t))
 
@@ -2522,9 +2397,7 @@ tree)
 													      (overlay-put ov 'keymap image-map))
 												      (push ov org-inline-image-overlays))))))))))))))
 
-;; Org Mode: Including portions of files between two regular expressions:3 ends here
 
-;; [[file:../Sacha.org::#copy-linked-file-and-change-link][Copy linked file and change link:1]]
 ;;;###autoload
 (defun sacha-org-copy-linked-file-and-change-link (destination)
 	(interactive (list
@@ -2577,9 +2450,7 @@ tree)
 			(when path
 				(unless (string-match (concat "^" (regexp-quote (expand-file-name destination))) (expand-file-name path))
 					(sacha-org-copy-linked-file-and-change-link destination))))))
-;; Copy linked file and change link:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-create-a-quick-timestamped-note-and-capture-a-screenshot][Org Mode: Create a quick timestamped note and capture a screenshot:2]]
 ;;;###autoload
 (defun sacha-org-capture-prefill-template (template &rest values)
   "Pre-fill TEMPLATE with VALUES."
@@ -2625,9 +2496,7 @@ tree)
   (interactive (list (current-time) (read-string "Note: ")))
   (kill-new (sacha-latest-screenshot))
   (sacha-capture-timestamped-note time note))
-;; Org Mode: Create a quick timestamped note and capture a screenshot:2 ends here
 
-;; [[file:../Sacha.org::#special-blocks][Special blocks:3]]
 ;;;###autoload
 (defun sacha-org-convert-list-to-collapsible-details ()
       (interactive)
@@ -2643,9 +2512,7 @@ tree)
 								       (concat "- " (string-trim (org-ascii--indent-string (car s) 2)) "\n"))
 							       (cdr (cadr o)))))))
 				      (cdr list))))
-;; Special blocks:3 ends here
 
-;; [[file:../Sacha.org::#copy-region][Copy region:1]]
 ;;;###autoload
 (defun sacha-org-copy-region-as-html (beg end &optional level)
 "Make it easier to copy code for Wordpress posts and other things."
@@ -2654,18 +2521,14 @@ tree)
       (org-html-toplevel-hlevel (or level 3)))
   (kill-new
    (org-export-string-as (buffer-substring beg end) 'html t))))
-;; Copy region:1 ends here
 
-;; [[file:../Sacha.org::#copy-region][Copy region:2]]
 ;;;###autoload
 (defun sacha-org-copy-subtree-as-html ()
 (interactive)
 (sacha-org-copy-region-as-html
  (org-back-to-heading)
  (org-end-of-subtree)))
-;; Copy region:2 ends here
 
-;; [[file:../Sacha.org::#org-mode-links-convert-an-inline-link-into-a-side-note-footnote][Convert an inline link into a side note/footnote:1]]
 ;;;###autoload
 (defun sacha-org-convert-link-to-footnote (label)
 "Convert the link at point into a footnote."
@@ -2686,9 +2549,7 @@ tree)
 (goto-char (line-end-position))
 (when text
   (insert text)))
-;; Convert an inline link into a side note/footnote:1 ends here
 
-;; [[file:../Sacha.org::#sacha-org-insert-link-dwim][Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim:1]]
 ;;;###autoload
 (defun sacha-clean-link (s)
 "Remove Google tracking information."
@@ -2790,15 +2651,11 @@ Call with \\[universal-argument] to manually specify the title."
 	       ((sacha-org-set-link-target-with-search))
 	       ;; In Org Mode, edit the link
 	       ((call-interactively 'org-insert-link)))))
-;; Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim:1 ends here
 
-;; [[file:../Sacha.org::#sacha-org-insert-link-dwim][Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim:5]]
 (defun sacha-org-link-https-insert-description (link desc)
 	"Default to the page title."
 	(unless desc (sacha-page-title link)))
-;; Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim:5 ends here
 
-;; [[file:../Sacha.org::#sacha-org-insert-link-dwim][Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim:7]]
 ;;;###autoload
 (defun sacha-org-link-default-description (link desc)
       "Return the default description for an Org Mode LINK.
@@ -2823,9 +2680,7 @@ This uses :insert-description if defined."
 						      (funcall def link desc)))
 				      (error
 				       nil))))))
-;; Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim:7 ends here
 
-;; [[file:../Sacha.org::#sacha-org-insert-link-dwim][Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim:8]]
 ;;;###autoload
 (defun sacha-org-read-link (&optional default)
       "Act like `org-insert-link'. Return link."
@@ -2873,9 +2728,7 @@ This uses :insert-description if defined."
   (replace-regexp-in-string
    "^Link: " ""
 	       (string-trim link))))
-;; Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim:8 ends here
 
-;; [[file:../Sacha.org::org-dotemacs-link][org-dotemacs-link]]
 ;;;###autoload
 (defvar sacha-emacs-config-url)
 (defun sacha-org-dotemacs-export (path desc format _)
@@ -2930,9 +2783,7 @@ This uses :insert-description if defined."
 	      (org-link-store-props
 	       :link (concat "dotemacs:" (org-entry-get (point) "CUSTOM_ID"))
 	       :description (org-entry-get (point) "ITEM"))))
-;; org-dotemacs-link ends here
 
-;; [[file:../Sacha.org::#youtube][YouTube:2]]
 ;;;###autoload
 (defun sacha-org-copy-region-as-plain-text (beg end)
 	"Copy as plain text."
@@ -2950,9 +2801,7 @@ This uses :insert-description if defined."
 		(narrow-to-region beg end)
 		(kill-new (org-export-as 'oddmuse nil nil t))))
 
-;; YouTube:2 ends here
 
-;; [[file:../Sacha.org::#org-mode-links-audio-record-and-replay][Record and replay:1]]
 ;;;###autoload
 (defun sacha-org-subed-record-audio-and-insert-link ()
   "Record audio until key is pressed, then insert link."
@@ -2987,7 +2836,9 @@ This uses :insert-description if defined."
 	(require 'mpv)
 	(let ((filename (sacha-org-subed-record-audio-and-insert-link))
 				(mpv-default-options (append (list "--vid=no" "--no-video" "--window-minimized=yes")
-																		 mpv-default-options)))
+
+																		 (when (boundp 'mpv-default-options)
+																			 mpv-default-options))))
 		(mpv-play filename)))
 
 ;;;###autoload
@@ -3001,9 +2852,7 @@ This uses :insert-description if defined."
 								"video:")
 							filename)
 						 "▶️"))))
-;; Record and replay:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-links-format-nicks-in-chats][Format nicks in chats:1]]
 ;;;###autoload
 (defun sacha-org-nick-export (path desc format _)
 	"Export nick."
@@ -3012,9 +2861,7 @@ This uses :insert-description if defined."
 	   (format "<span class=\"nick\">%s:</span>" (or desc path)))
 		(_
 		 (concat (or desc path) ":"))))
-;; Format nicks in chats:1 ends here
 
-;; [[file:../Sacha.org::#web-link][Copy web link:1]]
 ;;;###autoload
 (defun sacha-copy-link (&optional filename skip-links)
 	"Return the URL of this file.
@@ -3059,9 +2906,7 @@ If we're in a Dired buffer, use the file at point."
 					(message "%s" url))
 				url)
 		(error "Couldn't figure out URL.")))
-;; Copy web link:1 ends here
 
-;; [[file:../Sacha.org::#web-link][Copy web link:2]]
 ;;;###autoload
 (defun sacha-org-link-as-url (link)
 	"Return the final URL for LINK."
@@ -3138,18 +2983,14 @@ If LINK is specified, use that instead."
 (defun sacha-embark-replace-link-with-exported-url (link &rest _)
 	(interactive (list (org-element-property :raw-link (org-element-context))))
 	(sacha-insert-or-replace-link (sacha-org-link-as-url link)))
-;; Copy web link:2 ends here
 
-;; [[file:../Sacha.org::#web-link][Copy web link:3]]
 (with-eval-after-load 'embark-org
 	(mapc (lambda (map)
 					(keymap-set map "u" #'sacha-embark-org-copy-exported-url)
 					(keymap-set map "U" #'sacha-embark-org-copy-exported-url-as-wayback)
 					(keymap-set map "r e" #'sacha-embark-replace-link-with-exported-url))
 				(list embark-url-map embark-org-link-map embark-org-link-copy-map)))
-;; Copy web link:3 ends here
 
-;; [[file:../Sacha.org::#org-mode-links-linking-to-headings-that-match-a-tag][Linking to headings that match a tag:1]]
 ;;;###autoload
 (defun sacha-org-insert-matching-heading-links (match)
 	(interactive "MMatch: ")
@@ -3168,9 +3009,7 @@ If LINK is specified, use that instead."
 								 "\n"))
 			 match)))
 		""))
-;; Linking to headings that match a tag:1 ends here
 
-;; [[file:../Sacha.org::#org-dired][Dired:2]]
 ;;;###autoload
 (defun sacha-org-get-links-in-region (beg end)
   (save-excursion
@@ -3198,9 +3037,7 @@ If LINK is specified, use that instead."
         (apply 'call-process "ls" nil t nil "-lR" files))
       (dired-virtual "/")
       (switch-to-buffer (current-buffer)))))
-;; Dired:2 ends here
 
-;; [[file:../Sacha.org::#add-custom-id][Speed command for adding a custom ID to Org Mode posts:1]]
 ;;;###autoload
 (defun sacha-make-slug (s)
   (thread-last
@@ -3233,9 +3070,7 @@ If LINK is specified, use that instead."
 					 (setq slug (read-string "Manually set custom ID: ")))
 				 (org-entry-put (point) "CUSTOM_ID" slug)))
 		 "-CUSTOM_ID={.}")))
-;; Speed command for adding a custom ID to Org Mode posts:1 ends here
 
-;; [[file:../Sacha.org::#counting][Counting:1]]
 ;;;###autoload
 (defun sacha-org-summarize-task-status ()
   "Count number of tasks by status.
@@ -3252,18 +3087,14 @@ If LINK is specified, use that instead."
                (setq result (cons (cons todo 1) result)))))))
     (message "%s" (mapconcat (lambda (x) (format "%s: %d" (car x) (cdr x)))
                              result "\n"))))
-;; Counting:1 ends here
 
-;; [[file:../Sacha.org::#spreadsheets][Spreadsheets:1]]
 ;;;###autoload
 (defun sacha-org-days-between (start end)
   "Number of days between START and END (exclusive).
       This includes START but not END."
   (- (calendar-absolute-from-gregorian (org-date-to-gregorian end))
      (calendar-absolute-from-gregorian (org-date-to-gregorian start))))
-;; Spreadsheets:1 ends here
 
-;; [[file:../Sacha.org::#copying-and-sharing-code][Copying and sharing code:1]]
 ;;;###autoload
 (defun sacha-copy-code-as-org-block-and-gist (beg end)
   (interactive "r")
@@ -3277,17 +3108,13 @@ If LINK is specified, use that instead."
              (org-link-make-string (oref (oref gist :data) :html-url) filename)
              (replace-regexp-in-string "-mode$" "" mode)
              contents))))
-;; Copying and sharing code:1 ends here
 
-;; [[file:../Sacha.org::#tables][Tables:1]]
 ;;;###autoload
 (defun sacha-org-table-as-alist (table)
   "Convert TABLE to an alist. Remember to set :colnames no."
   (let ((headers (seq-map 'intern (car table))))
     (cl-loop for x in (cdr table) collect (-zip headers x))))
-;; Tables:1 ends here
 
-;; [[file:../Sacha.org::#invoices][Invoices:2]]
 ;;;###autoload
 (defun sacha-org-get-invoice-range-based-on-date (date)
   (let* ((invoice-date (org-date-to-gregorian date))
@@ -3401,9 +3228,7 @@ If LINK is specified, use that instead."
   "Check if invoice range is sane."
   (should (equal (sacha-org-get-invoice-range-based-on-date "2015-12-05")
                  '("2015-11-01 00:00" "2015-12-01 00:00"))))
-;; Invoices:2 ends here
 
-;; [[file:../Sacha.org::counting-words-in-notes][counting-words-in-notes]]
 (defvar sacha-org-note-words-target (* 140 20))
 ;;;###autoload
 (defun sacha-org-collect-notes (&optional block-name)
@@ -3446,9 +3271,7 @@ If BLOCK-NAME is specified, use that block type instead."
 		(with-current-buffer (get-buffer-create "*Notes*")
 			(insert (string-join notes "\n\n"))
 			(switch-to-buffer (current-buffer)))))
-;; counting-words-in-notes ends here
 
-;; [[file:../Sacha.org::#allow-dashes-in-tags][Allow dashes in tags:1]]
 ;;;###autoload
 (defun sacha-org-add-dashes-to-tag-regexps ()
   (setq org-complex-heading-regexp
@@ -3476,16 +3299,12 @@ If BLOCK-NAME is specified, use that block type instead."
                 "\\(?: +\\(.*?\\)\\)??"
                 "\\(?:[ \t]+\\(:[-[:alnum:]:_@#%]+:\\)\\)?"
                 "[ \t]*$")))
-;; Allow dashes in tags:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-convert-from-markdown][Convert from Markdown:1]]
 ;;;###autoload
 (defun sacha-org-convert-region-from-markdown (beg end)
 	(interactive "r")
 	(shell-command-on-region beg end "pandoc -t org" nil t))
-;; Convert from Markdown:1 ends here
 
-;; [[file:../Sacha.org::#copying-information-from-sacha-phone][Copying information from my phone:1]]
 ;;;###autoload
 (defun sacha-read-phone-entries ()
   "Copy phone data to a summary Org file."
@@ -3520,9 +3339,7 @@ If BLOCK-NAME is specified, use that block type instead."
                  (org-set-property "ENERGY" (match-string 1 contents)))))
          (delete-file filename))))
    (directory-files "~/dropbox/tasker/data" t "\\.txt$")))
-;; Copying information from my phone:1 ends here
 
-;; [[file:../Sacha.org::#reddit][Reddit:1]]
 ;;;###autoload
 (defun sacha-reddit-list-upvoted (date)
   (interactive (list (org-read-date)))
@@ -3560,9 +3377,7 @@ If BLOCK-NAME is specified, use that block type instead."
                   nil)))))
     results))
 ;;  (sacha-reddit-list-upvoted "-mon")
-;; Reddit:1 ends here
 
-;; [[file:../Sacha.org::#sorting-org-mode-lists-using-a-sequence-of-regular-expressions][Sorting Org Mode lists using a sequence of regular expressions:1]]
 ;;;###autoload
 (defun sacha-org-sort-list-in-custom-order (order)
   "Sort the current Org list so that items are in the specified order.
@@ -3576,9 +3391,7 @@ If BLOCK-NAME is specified, use that block type instead."
               (org-sort-remove-invisible (buffer-substring (match-end 0) (point-at-eol))))))
        (or (cl-position item order :test (lambda (a b) (string-match b a))) (1+ (length order)))))
    '<))
-;; Sorting Org Mode lists using a sequence of regular expressions:1 ends here
 
-;; [[file:../Sacha.org::#clipboard][Clipboard:1]]
 ;;;###autoload
 (defun sacha-org-insert-clipboard ()
   "Convert clipboard contents from HTML to Org and then paste (yank)."
@@ -3611,9 +3424,7 @@ If BLOCK-NAME is specified, use that block type instead."
 		 (while (re-search-forward "<\\(tr\\)>" nil t)
 			 (replace-match "{{{ image }}}"))
 		 (buffer-string))))
-;; Clipboard:1 ends here
 
-;; [[file:../Sacha.org::#setting-properties][Setting properties:1]]
 ;;;###autoload
 (defun sacha-org-set-property (property value)
   "In the current entry, set PROPERTY to VALUE.
@@ -3626,9 +3437,7 @@ Use the region if active."
 			 "[ \n\t]+" " "
 			 (buffer-substring (point) (mark))))))
   (org-set-property property value))
-;; Setting properties:1 ends here
 
-;; [[file:../Sacha.org::#org-send-things-to-the-bottom-of-the-list][Org - send things to the bottom of the list:1]]
 ;;;###autoload
 (defun sacha-org-send-to-bottom-of-list ()
   "Send the current line to the bottom of the list."
@@ -3639,9 +3448,7 @@ Use the region if active."
       (kill-line 1)
       (org-end-of-item-list)
       (yank))))
-;; Org - send things to the bottom of the list:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-org-mode-format-libby-book-highlights-exported-as-json][Org Mode: Format Libby book highlights exported as JSON:2]]
 ;;;###autoload
 (defun sacha-org-insert-book-highlights-from-libby (url)
 	(interactive "MURL: ")
@@ -3674,17 +3481,13 @@ Use the region if active."
 			 (lambda (o) (alist-get 'chapter o))
 			 (sort .highlights
 						 :key (lambda (o) (alist-get 'percent o))))))))
-;; Org Mode: Format Libby book highlights exported as JSON:2 ends here
 
-;; [[file:../Sacha.org::org-copy-link][org-copy-link]]
 ;;;###autoload
 (defun sacha-org-copy-export (link desc format)
 	(pcase format
 		('org (org-link-make-string (concat "copy:" link) desc))
 		(_ desc)))
-;; org-copy-link ends here
 
-;; [[file:../Sacha.org::#digital-index-piles-with-emacs][Digital index piles with Emacs:1]]
 ;;;###autoload
     (defun sacha-org-get-list-categories ()
       "Return a list of (category indent matching-regexp sample).
@@ -3734,9 +3537,7 @@ Use the region if active."
 			results)))))
 	   list))
 	(append '(("x" 2 "^$" nil)) results)))
-;; Digital index piles with Emacs:1 ends here
 
-;; [[file:../Sacha.org::sacha-org-move-current-item-to-category][sacha-org-move-current-item-to-category]]
 ;;;###autoload
 (defun sacha-org-move-current-item-to-category (category)
     "Move current list item under CATEGORY earlier in the list.
@@ -3802,9 +3603,7 @@ Use the region if active."
       (sacha-org-move-current-item-to-category
        (cdr (car found)))
       t)))
-;; sacha-org-move-current-item-to-category ends here
 
-;; [[file:../Sacha.org::#digital-index-piles-with-emacs][Digital index piles with Emacs:4]]
 (defvar sacha-org-browse-link-while-categorizing 'eww-readable
 "Set to nil to skip browsing.")
 
@@ -3839,9 +3638,7 @@ Use the region if active."
   (add-hook 'eww-after-render-hook #'sacha-eww-readable-nonce)
   (eww (match-string 1))))
 
-;; Digital index piles with Emacs:4 ends here
 
-;; [[file:../Sacha.org::#digital-index-piles-with-emacs][Digital index piles with Emacs:5]]
 ;;;###autoload
 (defun sacha-org-sort-list-by-regexp (regexp)
   (interactive "MRegexp: ")
@@ -3859,9 +3656,7 @@ Use the region if active."
       ((org-at-item-p) 'org-sort-list)
       (t 'org-sort-entries))
      nil ?f sort-func (lambda (a b) (if (and (stringp a) (stringp b)) (string< a b) t)))))
-;; Digital index piles with Emacs:5 ends here
 
-;; [[file:../Sacha.org::#multimedia-images-doodles][Doodles:1]]
 ;;;###autoload
 (defun sacha-org-copy-as-doodle ()
 	(interactive)
@@ -3880,9 +3675,7 @@ Use the region if active."
 				 "#+begin_center-doodle\n#+ATTR_HTML: :style max-height:100px :alt \n%s\n#+end_center-doodle"
 				 (org-link-make-string (concat "file:" (buffer-file-name))))))
 	))
-;; Doodles:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-simplify-inserting-audio-links][Simplify inserting audio links:2]]
 ;;;###autoload
 (defun sacha-org-next-item-or-paragraph (&optional by-sentence)
   (cond
@@ -3903,9 +3696,7 @@ Use the region if active."
     (when (looking-at org-heading-regexp)
       (org-end-of-meta-data t))
     (skip-syntax-forward " "))))
-;; Simplify inserting audio links:2 ends here
 
-;; [[file:../Sacha.org::#mastodon-news][Collecting Emacs News from Mastodon:4]]
 ;;;###autoload
 (defun sacha-org-link-url-from-string (s)
 	"Return the link URL from S."
@@ -3913,9 +3704,7 @@ Use the region if active."
 			(or
 			 (match-string 7 s)
 			 (match-string 2 s))))
-;; Collecting Emacs News from Mastodon:4 ends here
 
-;; [[file:../Sacha.org::#clock-in][Quantified Awesome:1]]
 (require 'quantified nil t)
 
 (defmacro sacha-org-with-current-task (&rest body)
@@ -4011,9 +3800,7 @@ Use the region if active."
         (org-refile 4 nil location)
         (sacha-org-clock-in-and-track)))))
 
-;; Quantified Awesome:1 ends here
 
-;; [[file:../Sacha.org::#compare-time][Compare times and effort estimates:1]]
 ;;;###autoload
 (defun sacha-compare-times (clocked estimated)
   (if (and (> (length clocked) 0) estimated)
@@ -4021,9 +3808,7 @@ Use the region if active."
               (/ (* 1.0 (org-hh:mm-string-to-minutes clocked))
                  (org-hh:mm-string-to-minutes estimated)))
     ""))
-;; Compare times and effort estimates:1 ends here
 
-;; [[file:../Sacha.org::#list-upcoming-tasks-so-that-i-can-see-if-i-m-overloaded][List upcoming tasks so that I can see if I'm overloaded:1]]
 ;;;###autoload
 (defun sacha-org-summarize-upcoming-week ()
   "Summarize upcoming tasks as a list."
@@ -4054,9 +3839,7 @@ Use the region if active."
     (if (called-interactively-p 'any)
         (kill-new string)
       string)))
-;; List upcoming tasks so that I can see if I'm overloaded:1 ends here
 
-;; [[file:../Sacha.org::#list-upcoming-tasks-so-that-i-can-see-if-i-m-overloaded][List upcoming tasks so that I can see if I'm overloaded:2]]
 ;;;###autoload
 (defun sacha-org-summarize-previous-week ()
   "Summarize previously-completed tasks as a list."
@@ -4091,9 +3874,7 @@ Use the region if active."
           (kill-new string)
         string))))
 
-;; List upcoming tasks so that I can see if I'm overloaded:2 ends here
 
-;; [[file:../Sacha.org::#show-emacs-related-tasks][Show Emacs-related tasks:1]]
 ;;;###autoload
 (defun sacha-show-emacs-tasks ()
   (interactive)
@@ -4106,17 +3887,13 @@ Use the region if active."
     :title "Emacs-related project tasks"
     :sort '(date priority todo)
     :super-groups '((:auto-parent t))))
-;; Show Emacs-related tasks:1 ends here
 
-;; [[file:../Sacha.org::sacha-org-time-at-point][sacha-org-time-at-point]]
 (defun sacha-org-time-at-point ()
 	"Return Emacs time object for timestamp at point."
 	(if (eq (org-element-type (org-element-context)) 'timestamp)
 			(org-timestamp-to-time (org-timestamp-from-string (org-element-property :raw-value (org-element-context))))
 		(org-read-date t t)))
-;; sacha-org-time-at-point ends here
 
-;; [[file:../Sacha.org::#oddmuse][Oddmuse:2]]
 (declare-function oddmuse-compute-pagename-completion-table "oddmuse")
 ;;;###autoload
 (defun sacha-org-emacswiki-complete ()
@@ -4135,9 +3912,7 @@ Use the region if active."
 (defun sacha-emacswiki-open (path)
 	(when (string-match "https?://emacswiki\\.org/emacs/\\(.+\\)" path)
 		(oddmuse-edit "EmacsWiki" (match-string 1 path))))
-;; Oddmuse:2 ends here
 
-;; [[file:../Sacha.org::#making-it-easier-to-execute-commands][Making it easier to execute commands:2]]
 ;;;###autoload
 (defun sacha-org-replace-heading (new-text)
   (interactive (list (read-string (concat (org-get-heading t t t t) ": "))))
@@ -4145,9 +3920,7 @@ Use the region if active."
   (when (looking-at org-complex-heading-regexp)
     (replace-match new-text t t nil 4)))
 
-;; Making it easier to execute commands:2 ends here
 
-;; [[file:../Sacha.org::#coding-with-plover][Coding with Plover:2]]
 ;;;###autoload
 (defun sacha-org-edit-special-dwim ()
   (interactive)
@@ -4164,9 +3937,7 @@ Use the region if active."
     ((org-src-edit-buffer-p) (eval-buffer))
     ((org-in-src-block-p) (org-babel-execute-src-block))
     (t (eval-buffer))))
-;; Coding with Plover:2 ends here
 
-;; [[file:../Sacha.org::#shopping][Comparison-shopping with Org Mode:2]]
 (defvar sacha-get-shopping-details-functions
 	'(sacha-org-shopping-get-details-from-spookfox
 		sacha-get-shopping-details-amazon
@@ -4408,7 +4179,6 @@ price: window.rawData?.Product?.MinPrice || document.querySelector('.nl-price--t
 						 (concat (assoc-default 'longDescription item) " - "
 										 (assoc-default 'washingDescription item)))
 			 (cons 'url link)))))
-;; Comparison-shopping with Org Mode:2 ends here
 
 (provide 'sacha-org)
 ;;; sacha-org.el ends here

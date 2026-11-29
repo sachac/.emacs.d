@@ -1,6 +1,6 @@
 ;;; sacha-org-export.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,55 +27,56 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Changing Org Mode underlines to the HTML mark element
-;;   https://sachachua.com/dotemacs#org-mode-publishing-changing-org-mode-underlines-to-the-html-mark-element
+;;   <dotemacs:org-mode-publishing-changing-org-mode-underlines-to-the-html-mark-element>
 ;;
 ;; - Include inline SVGs in Org Mode HTML and Markdown exports
-;;   https://sachachua.com/dotemacs#org-inline-svg
+;;   <dotemacs:org-inline-svg>
 ;;
-;; - Org Mode: Export HTML, copy files, and serve the results via simple-httpd so that media files work
-;;   https://sachachua.com/dotemacs#org-mode-publishing-html-export-html-copy-files-and-serve-via-simple-httpd
+;; - Org Mode: Export HTML, copy files, and serve the results via
+;;   simple-httpd so that media files work
+;;   <dotemacs:org-mode-publishing-html-export-html-copy-files-and-serve-via-simple-httpd>
 ;;
 ;; - Moving my Org post subtree to the 11ty directory
-;;   https://sachachua.com/dotemacs#moving-sacha-org-post-subtree-to-the-11ty-directory
+;;   <dotemacs:moving-sacha-org-post-subtree-to-the-11ty-directory>
 ;;
 ;; - Remove heading from TOC
-;;   https://sachachua.com/dotemacs#org-mode-publishing-remove-heading-from-toc
+;;   <dotemacs:org-mode-publishing-remove-heading-from-toc>
 ;;
 ;; - Add a note to the bottom of blog posts exported from my config file
-;;   https://sachachua.com/dotemacs#config-footer
+;;   <dotemacs:config-footer>
 ;;
 ;; - Cleaning up export
-;;   https://sachachua.com/dotemacs#cleaning-up-export
+;;   <dotemacs:cleaning-up-export>
 ;;
 ;; - Publish without prompting
-;;   https://sachachua.com/dotemacs#publish-without-prompting
+;;   <dotemacs:publish-without-prompting>
 ;;
 ;; - Abbreviations
-;;   https://sachachua.com/dotemacs#org-mode-publishing-abbreviations
+;;   <dotemacs:org-mode-publishing-abbreviations>
 ;;
-;; - Adding a custom header argument to Org Mode source blocks and using that argument during export
-;;   https://sachachua.com/dotemacs#adding-a-custom-header-argument-to-org-mode-source-blocks-and-using-that-argument-during-export
+;; - Adding a custom header argument to Org Mode source blocks and using
+;;   that argument during export
+;;   <dotemacs:adding-a-custom-header-argument-to-org-mode-source-blocks-and-using-that-argument-during-export>
 ;;
 ;; - Org Mode: Asynchronous export and tangle of a large file
-;;   https://sachachua.com/dotemacs#org-async-export-and-tangle
+;;   <dotemacs:org-async-export-and-tangle>
 ;;
 ;; - Plain text
-;;   https://sachachua.com/dotemacs#org-mode-publishing-plain-text
+;;   <dotemacs:org-mode-publishing-plain-text>
 ;;
 ;; - Fix elisp links
-;;   https://sachachua.com/dotemacs#fix-elisp-links
+;;   <dotemacs:fix-elisp-links>
 ;;
 ;; - IRC
-;;   https://sachachua.com/dotemacs#irc
+;;   <dotemacs:irc>
 ;;
 ;; - Save when Emacs loses focus
-;;   https://sachachua.com/dotemacs#save-when-emacs-loses-focus
+;;   <dotemacs:save-when-emacs-loses-focus>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#org-mode-publishing-changing-org-mode-underlines-to-the-html-mark-element][Changing Org Mode underlines to the HTML mark element:2]]
 ;;;###autoload
 (defun sacha-org-highlight-export (link desc format _)
 	(pcase format
@@ -85,9 +86,7 @@
 								 (format " class=\"%s\"" link)
 							 link)
 						 desc))))
-;; Changing Org Mode underlines to the HTML mark element:2 ends here
 
-;; [[file:../Sacha.org::#org-inline-svg][Include inline SVGs in Org Mode HTML and Markdown exports:2]]
 ;;;###autoload
 (defun sacha-ox-link-path (link _ info)
       (let* ((raw-path (org-element-property :path link)))
@@ -165,9 +164,7 @@
 							      (buffer-string)))
 				      (org-11ty-link link desc info)))
 	      (org-11ty-link link desc info)))
-;; Include inline SVGs in Org Mode HTML and Markdown exports:2 ends here
 
-;; [[file:../Sacha.org::#org-inline-svg][Include inline SVGs in Org Mode HTML and Markdown exports:3]]
 (with-eval-after-load 'ox-html
 	(setf
 	 (alist-get 'link (org-export-backend-transcoders (org-export-get-backend 'html)))
@@ -180,9 +177,7 @@
 	(setf
 	 (alist-get 'link (org-export-backend-transcoders (org-export-get-backend '11ty)))
 	 'sacha-org-11ty-link))
-;; Include inline SVGs in Org Mode HTML and Markdown exports:3 ends here
 
-;; [[file:../Sacha.org::#org-mode-publishing-html-export-html-copy-files-and-serve-via-simple-httpd][Org Mode: Export HTML, copy files, and serve the results via simple-httpd so that media files work:4]]
 ;;;###autoload
 (defun sacha-org-serve-buffer (&optional async _subtreep visible-only body-only ext-plist)
   (sacha-org-export-and-serve nil))
@@ -264,9 +259,7 @@
     (browse-url (format "http://localhost:%d/%s"
                         httpd-port
                         (file-name-nondirectory html-file)))))
-;; Org Mode: Export HTML, copy files, and serve the results via simple-httpd so that media files work:4 ends here
 
-;; [[file:../Sacha.org::#moving-sacha-org-post-subtree-to-the-11ty-directory][Moving my Org post subtree to the 11ty directory:2]]
 ;;;###autoload
 (defun sacha-org-export-filter-body-add-index-link (info)
 (when (and
@@ -281,9 +274,7 @@
 	      (insert
 	       (format "<div><a href=\"%sindex.org\">View Org source for this post</a></div>"
 					       (plist-get info :permalink)))))
-;; Moving my Org post subtree to the 11ty directory:2 ends here
 
-;; [[file:../Sacha.org::#org-mode-publishing-remove-heading-from-toc][Remove heading from TOC:1]]
 ;;;###autoload
 (defun sacha-org-html-toc (depth info &optional scope)
 "Build a table of contents.
@@ -320,9 +311,7 @@ of contents as a string, or nil if it is empty."
 
 ;; (with-eval-after-load 'org
 ;;   (advice-add 'org-html-toc :override #'sacha-org-html-toc))
-;; Remove heading from TOC:1 ends here
 
-;; [[file:../Sacha.org::#config-footer][Add a note to the bottom of blog posts exported from my config file:1]]
 ;;;###autoload
 (defun sacha-org-export-filter-body-add-emacs-configuration-link (string backend info)
     (when (and (member backend '(md html 11ty)) (plist-get info :input-file) (string-match "\\.emacs\\.d/Sacha\\.org\\|sync/emacs/Sacha\\.org" (plist-get info :input-file)))
@@ -333,9 +322,7 @@ of contents as a string, or nil if it is empty."
 								     "\nThis is part of my [EmacsConfiguration](https://sachachua.com/dotemacs%s)\n"
 							     "\n<div class=\"note\">This is part of my <a href=\"https://sachachua.com/dotemacs%s\">EmacsConfiguration.</a></div>")
 						     (if id (concat "#" id) ""))))))
-;; Add a note to the bottom of blog posts exported from my config file:1 ends here
 
-;; [[file:../Sacha.org::#cleaning-up-export][Cleaning up export:1]]
 (defun sacha-org-export-resolve-id-link (link info)
 "Return headline referenced as LINK destination.
 
@@ -367,9 +354,7 @@ tree or a file name.  Assume LINK type is either \"id\" or
       ;; Otherwise, look for external files.
       (cdr (assoc id (plist-get info :id-alist)))
 			      "")))
-;; Cleaning up export:1 ends here
 
-;; [[file:../Sacha.org::#cleaning-up-export][Cleaning up export:4]]
 (defun sacha-org-11ty-publish-from-project (_ from-file _)
 (with-current-buffer (find-file-noselect from-file)
   (save-excursion
@@ -378,9 +363,7 @@ tree or a file name.  Assume LINK type is either \"id\" or
      (sacha-org-11ty-export)))))
 ;(load "~/proj/dev/emacs-chats/build-site.el" t)
 ;(load "~/proj/dev/emacs-notes/build-site.el" t)
-;; Cleaning up export:4 ends here
 
-;; [[file:../Sacha.org::#cleaning-up-export][Cleaning up export:5]]
 ;;;###autoload
 (defun sacha-org-publish-maybe ()
 (require 'ox-publish)
@@ -390,18 +373,14 @@ tree or a file name.  Assume LINK type is either \"id\" or
        (buffer-file-name (buffer-base-buffer)) 'up)
       (org-publish-current-file t)
     (sacha-org-html-export-trustingly))))
-;; Cleaning up export:5 ends here
 
-;; [[file:../Sacha.org::#cleaning-up-export][Cleaning up export:6]]
 ;;;###autoload
 (defun sacha-org-publish-and-browse ()
 (interactive)
 (save-buffer)
 (sacha-org-publish-maybe)
 (browse-url (org-export-output-file-name ".html" nil default-directory)))
-;; Cleaning up export:6 ends here
 
-;; [[file:../Sacha.org::#publish-without-prompting][Publish without prompting:1]]
 ;;;###autoload
 (defun sacha-org-html-export-trustingly ()
 (interactive)
@@ -412,9 +391,7 @@ tree or a file name.  Assume LINK type is either \"id\" or
 (defun sacha-org-html-publish-to-html-trustingly (plist filename pub-dir)
 (let ((org-confirm-babel-evaluate nil))
   (org-html-publish-to-html plist filename pub-dir)))
-;; Publish without prompting:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-publishing-abbreviations][Abbreviations:1]]
 ;;;###autoload
 (defun sacha-org-abbr-export (path desc backend info)
 "Export abbr links for Org mode.
@@ -453,14 +430,10 @@ INFO is a plist holding contextual information."
    (if desc
        (format "%s (%s)" desc path)
      path))))
-;; Abbreviations:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-publishing-abbreviations][Abbreviations:2]]
 (with-eval-after-load 'org
 	(org-link-set-parameters "abbr"	:export #'sacha-org-abbr-export))
-;; Abbreviations:2 ends here
 
-;; [[file:../Sacha.org::#adding-a-custom-header-argument-to-org-mode-source-blocks-and-using-that-argument-during-export][Adding a custom header argument to Org Mode source blocks and using that argument during export:1]]
 (eval-and-compile
 (require 'org-macs nil t))
 ;;;###autoload
@@ -493,9 +466,7 @@ INFO is a plist holding contextual information."
 		      (format "<details><summary>%s</summary>%s</details>"
 						      summary
 						      result))))
-;; Adding a custom header argument to Org Mode source blocks and using that argument during export:1 ends here
 
-;; [[file:../Sacha.org::#org-async-export-and-tangle][Org Mode: Asynchronous export and tangle of a large file:3]]
 (defmacro sacha-org-debounce-idle-timer (seconds var body &rest args)
 `(progn
    (defvar ,var nil "Timer.")
@@ -553,26 +524,25 @@ the mode, `toggle' toggles the state."
       (when (string= (buffer-file-name) (expand-file-name "~/sync/emacs/Sacha.org")) (sacha-org-export-and-tangle-when-saved-in-focus-mode 1)))
 
 ;;;###autoload
-(defun sacha-emacs-export (&optional sync)
+(defun sacha-emacs-export (&optional sync html-only)
       (interactive (list current-prefix-arg))
       (with-current-buffer (find-file-noselect "~/sync/emacs/Sacha.org")
   (if sync
 			      (progn
-				      (org-babel-tangle)
+				      (unless html-only (org-babel-tangle))
 				      (org-export-to-file 'html "index.html"))
 		(async-start
 		 `(lambda ()
-				      (load-file "~/sync/emacs/batch-tangle.el")
-				      (org-babel-tangle-file "~/sync/emacs/Sacha.org")
-				      (load-file "~/sync/emacs/Sacha.el")
+				(load-file "~/sync/emacs/batch-tangle.el")
+				(unless ,html-only
+					(org-babel-tangle-file "~/sync/emacs/Sacha.org"))
+				(load-file "~/sync/emacs/Sacha.el")
 				(find-file "~/sync/emacs/Sacha.org")
 				(org-export-to-file 'html "index.html"))
 		 (lambda (&rest results) (message "Tangled and exported."))))))
 ;(use-package org
 ;  :hook ((org-mode . sacha-org-save-and-tangle-sacha-config)))
-;; Org Mode: Asynchronous export and tangle of a large file:3 ends here
 
-;; [[file:../Sacha.org::#org-mode-publishing-plain-text][Plain text:1]]
 ;;;###autoload
 (defun sacha-plain-text-link (link contents info)
 "Export LINK in 'description URL' format."
@@ -620,18 +590,14 @@ CONTENTS is nil.  INFO is a plist holding contextual information."
 (let ((file (org-export-output-file-name ".txt" subtreep)))
   (org-export-to-file 'sacha-plain-text file
     async subtreep visible-only body-only ext-plist)))
-;; Plain text:1 ends here
 
-;; [[file:../Sacha.org::org-elisp-link][org-elisp-link]]
 ;;;###autoload
 (defun sacha-org-elisp-link-export (link description format &optional arg)
   (pcase format
    ('html (format "<span title=\"%s\">%s</span>" (replace-regexp-in-string "\"" "&quot;" link) description))
    ((or 'icalendar 'ascii) description)
    ))
-;; org-elisp-link ends here
 
-;; [[file:../Sacha.org::#irc][IRC:2]]
 ;;;###autoload
 (defun sacha-org-ircs-export (link description format)
    "Export an ircs link.
@@ -642,9 +608,7 @@ FORMAT."
        (`html (format "<a href=\"ircs:%s\">%s</a>" link desc))
        (`md (format "[%s](ircs:%s)" desc link))
        (_ nil))))
-;; IRC:2 ends here
 
-;; [[file:../Sacha.org::#save-when-emacs-loses-focus][Save when Emacs loses focus:1]]
 ;;;###autoload
 (defun sacha-org-save-all-org-buffers ()
   (unless sacha-unfocusing
@@ -652,7 +616,6 @@ FORMAT."
       (sacha-org-debounce-idle-timer 10
                                   sacha-org-save-all-org-buffers-timer
                                   'org-save-all-org-buffers))))
-;; Save when Emacs loses focus:1 ends here
 
 (provide 'sacha-org-export)
 ;;; sacha-org-export.el ends here

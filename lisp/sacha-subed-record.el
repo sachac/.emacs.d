@@ -1,6 +1,6 @@
 ;;; sacha-subed-record.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,22 +27,21 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Add shadowing with tts to subed-record
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-add-shadowing-with-tts-to-subed-record
+;;   <dotemacs:writing-and-editing-learning-french-add-shadowing-with-tts-to-subed-record>
 ;;
 ;; - Make it easy to add reference links
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-make-it-easy-to-add-reference-links
+;;   <dotemacs:writing-and-editing-learning-french-make-it-easy-to-add-reference-links>
 ;;
 ;; - Insert a clip of the corresponding video
-;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-subed-record-insert-a-clip-of-the-corresponding-video
+;;   <dotemacs:multimedia-subtitles-with-subed-subed-record-insert-a-clip-of-the-corresponding-video>
 ;;
 ;; - Transcribe a VTT of the latest recording for easier editing
-;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-subed-record-transcribe-a-vtt-of-the-latest-recording-for-easier-editing
+;;   <dotemacs:multimedia-subtitles-with-subed-subed-record-transcribe-a-vtt-of-the-latest-recording-for-easier-editing>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-add-shadowing-with-tts-to-subed-record][Add shadowing with tts to subed-record:2]]
 ;;;###autoload
   (defun sacha-subed-record-normalize-current (file)
     (interactive (list (when (derived-mode-p 'subed-mode) (subed-media-file))))
@@ -60,9 +59,7 @@
 					 (when (string-match "finished" event)
 						 (rename-file temp-file file t)
 						 (message "Normalized %s" file)))))))
-;; Add shadowing with tts to subed-record:2 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-make-it-easy-to-add-reference-links][Make it easy to add reference links:1]]
 (defvar-local sacha-subed-record-references nil)
 ;;;###autoload
 (defun sacha-subed-record-load-references (file &optional skip-insert)
@@ -98,9 +95,7 @@
   (interactive)
   (subed-for-each-subtitle (point-min) (point-max) t
     (sacha-subed-record-insert-reference)))
-;; Make it easy to add reference links:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-subed-record-insert-a-clip-of-the-corresponding-video][Insert a clip of the corresponding video:1]]
 (defun sacha-subed-record-find-video-for-clip ()
 	"Return the video that probably has CLIP in it.
 Return (clip-filename start-ms end-ms)."
@@ -142,9 +137,7 @@ Return (clip-filename start-ms end-ms)."
 	(let* ((video-file (sacha-latest-file sacha-recordings-dir "\\.mkv\\'")))
 		(setq subed-record-backend 'obs-current-recording)
 		(subed-record-start-recording video-file (seconds-to-time (sacha-filename-timestamp video-file)))))
-;; Insert a clip of the corresponding video:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-subed-record-transcribe-a-vtt-of-the-latest-recording-for-easier-editing][Transcribe a VTT of the latest recording for easier editing:1]]
 (defun sacha-subed-record-prepare-recording (video-file &optional data)
 	"Create a VTT file for the latest recording."
 	(interactive (list (sacha-latest-file sacha-recordings-dir "\\.mkv\\'")))
@@ -170,7 +163,6 @@ Return (clip-filename start-ms end-ms)."
 		(when (called-interactively-p 'any)
 			(find-file output-file))
 		output-file))
-;; Transcribe a VTT of the latest recording for easier editing:1 ends here
 
 (provide 'sacha-subed-record)
 ;;; sacha-subed-record.el ends here

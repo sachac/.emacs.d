@@ -1,6 +1,6 @@
 ;;; sacha-lisp.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Create YouTube livestream broadcasts from Emacs Lisp
-;;   https://sachachua.com/dotemacs#streaming-create-youtube-livestream-broadcasts-from-emacs-lisp
+;;   <dotemacs:streaming-create-youtube-livestream-broadcasts-from-emacs-lisp>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#streaming-create-youtube-livestream-broadcasts-from-emacs-lisp][Create YouTube livestream broadcasts from Emacs Lisp:3]]
 (defun sacha-date-to-time (time)
 	"Return Emacs time object for TIME."
 	(when (stringp time)
@@ -53,7 +52,6 @@
 			(kill-new result)
 			(message "%s" result))
 		result))
-;; Create YouTube livestream broadcasts from Emacs Lisp:3 ends here
 
 (provide 'sacha-lisp)
 ;;; sacha-lisp.el ends here

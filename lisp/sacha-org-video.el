@@ -1,6 +1,6 @@
 ;;; sacha-org-video.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Videos
-;;   https://sachachua.com/dotemacs#videos
+;;   <dotemacs:videos>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::org-video-link][org-video-link]]
 ;;;###autoload
 (defun sacha-org-video-follow (path _)
       (cond
@@ -145,7 +144,6 @@
       "Complete video reference."
       (interactive)
       (concat "video:" (read-file-name "File: ")))
-;; org-video-link ends here
 
 (provide 'sacha-org-video)
 ;;; sacha-org-video.el ends here

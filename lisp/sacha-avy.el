@@ -1,6 +1,6 @@
 ;;; sacha-avy.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Quickly jump to positions
-;;   https://sachachua.com/dotemacs#quickly-jump-to-positions
+;;   <dotemacs:quickly-jump-to-positions>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#quickly-jump-to-positions][Quickly jump to positions:2]]
 ;;;###autoload
 (defun sacha-avy-action-copy-whole-line (pt)
 	"From https://karthinks.com/software/avy-can-do-anything/"
@@ -67,7 +66,6 @@
 			(ring-ref avy-ring 0)))
 		(insert symbol)
 		t))
-;; Quickly jump to positions:2 ends here
 
 (provide 'sacha-avy)
 ;;; sacha-avy.el ends here

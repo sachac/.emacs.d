@@ -1,6 +1,6 @@
 ;;; sacha-speech-input.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -26,38 +26,42 @@
 ;;
 ;; Related EmacsConfig sections:
 ;;
-;; - Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere
-;;   https://sachachua.com/dotemacs#multimedia-whisper
+;; - Using whisper.el to convert speech to text and save it to the
+;;   currently clocked task in Org Mode or elsewhere
+;;   <dotemacs:multimedia-whisper>
 ;;
-;; - Emacs and whisper.el: Trying out different speech-to-text backends and models
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-emacs-and-whisper-el-trying-out-different-speech-to-text-backends-and-models
+;; - Emacs and whisper.el: Trying out different speech-to-text backends and
+;;   models
+;;   <dotemacs:writing-and-editing-speech-recognition-emacs-and-whisper-el-trying-out-different-speech-to-text-backends-and-models>
 ;;
-;; - Using Silero voice activity detection to automatically queue multiple transcriptions with natrys/whisper.el
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-using-silero-voice-activity-detection-to-automatically-queue-multiple-transcriptions-with-natrys-whisper-el
+;; - Using Silero voice activity detection to automatically queue multiple
+;;   transcriptions with natrys/whisper.el
+;;   <dotemacs:writing-and-editing-speech-recognition-using-silero-voice-activity-detection-to-automatically-queue-multiple-transcriptions-with-natrys-whisper-el>
 ;;
 ;; - Slowly building speech-based commands for Emacs
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-slowly-building-speech-based-commands-for-emacs
+;;   <dotemacs:writing-and-editing-speech-recognition-slowly-building-speech-based-commands-for-emacs>
 ;;
 ;; - Okay, track...
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-okay-track
+;;   <dotemacs:writing-and-editing-speech-recognition-okay-track>
 ;;
 ;; - Keep track of files and stats
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-keep-track-of-files-and-stats
+;;   <dotemacs:writing-and-editing-speech-recognition-keep-track-of-files-and-stats>
 ;;
-;; - Using speech recognition for on-the-fly translations in Emacs and faking in-buffer completion for the results
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-using-speech-recognition-for-translations-in-emacs-and-faking-in-buffer-completion-for-the-results
+;; - Using speech recognition for on-the-fly translations in Emacs and
+;;   faking in-buffer completion for the results
+;;   <dotemacs:writing-and-editing-speech-recognition-using-speech-recognition-for-translations-in-emacs-and-faking-in-buffer-completion-for-the-results>
 ;;
-;; - Streaming speech recognition into Emacs using Google Chrome Web Speech API
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api
+;; - Streaming speech recognition into Emacs using Google Chrome Web Speech
+;;   API
+;;   <dotemacs:writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api>
 ;;
 ;; - speech and subed-record
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api-speech-and-subed-record
+;;   <dotemacs:writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api-speech-and-subed-record>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:2]]
 (defvar sacha-whisper-dir "~/recordings/whisper/")
 ;;;###autoload
 (defun sacha-whisper-set-temp-filename ()
@@ -65,9 +69,7 @@
 				(expand-file-name
 				 (format-time-string "%Y-%m-%d-%H-%M-%S.wav")
 				 sacha-whisper-dir)))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:2 ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:4]]
 ;;;###autoload
 (defun sacha-whisper-replay (&optional file)
 	"Replay the last temporary recording."
@@ -100,9 +102,7 @@
 	"Edit TEXT and retry."
 	(interactive (list (read-string "Text: ")))
 	(whisper--process-transcription-text text))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:4 ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:5]]
 ;;;###autoload
 (defun sacha-whisper-reset (text)
 	(setq sacha-whisper-skip-annotation nil)
@@ -113,29 +113,26 @@
 	"Save TEXT in `sacha-whisper-last-transcript'."
 	(setq sacha-whisper-last-transcript text)
 	text)
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:5 ends here
 
-;; [[file:../Sacha.org::sacha-whisper-maybe-type][sacha-whisper-maybe-type]]
 ;;;###autoload
 (defun sacha-whisper-maybe-type (text)
-	"If Emacs is not the focused app, simulate typing TEXT.
+	"If Emacs is not the focused app and we don't have markers, simulate typing TEXT.
 Add this function to `whisper-insert-text-at-point'."
 	(when text
-		(if (and (frame-focus-state)
-						 (eq (selected-frame) sacha-active-frame))
+		(if (or (and (frame-focus-state)
+								 (eq (selected-frame) sacha-active-frame))
+						sacha-whisper-target-markers)
 				text
 			(make-process :name "xdotool" :command
 										(list "xdotool" "type"
 													text))
 			nil)))
-;; sacha-whisper-maybe-type ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:12]]
 ;;;###autoload
 (defun sacha-whisper-clear-markers ()
 	(interactive)
 	(setq sacha-whisper-target-markers nil)
-	(when (overlayp sacha-whisper-voice-region-overlay)
+(when (overlayp sacha-whisper-voice-region-overlay)
 		(delete-overlay sacha-whisper-voice-region-overlay))
 	(setq sacha-voice-mark-indicator "☝️"))
 
@@ -154,9 +151,7 @@ Add this function to `whisper-insert-text-at-point'."
 	(interactive (list current-prefix-arg))
 	(sacha-whisper-clear-markers)
 	(whisper-run))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:12 ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:14]]
 ;;;###autoload
 (defun sacha-whisper-jump-to-marker ()
 	(interactive)
@@ -253,15 +248,11 @@ Add this function to `whisper-insert-text-at-point'."
 					 (set-window-configuration config)
 					 (message "Copied: %s" text))
 				 text config))))))))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:14 ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:16]]
 ;;;###autoload
 (defun sacha-whisper-org-clear-saved-annotation ()
 (setq sacha-whisper-org-last-annotation nil))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:16 ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:17]]
 (defvar sacha-whisper-notes "~/sync/stream/narration.org")
 ;;;###autoload
 (defun sacha-whisper-save-to-file (text)
@@ -273,9 +264,7 @@ Add this function to `whisper-insert-text-at-point'."
 	(save-buffer)
 	(run-at-time 0.5 nil (lambda (text) (message "Saved to file: %s" text)) text)))
     text))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:17 ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:18]]
 ;;;###autoload
 (defun sacha-save-to-kill-ring-after-current (text)
   "Save TEXT to the kill ring, but not at the top spot."
@@ -286,17 +275,13 @@ Add this function to `whisper-insert-text-at-point'."
 	  (push temp kill-ring))
       (kill-new text)))
   text)
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:18 ends here
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:19]]
 ;;;###autoload
 (defun sacha-whisper-redo ()
   (interactive)
   (setq whisper--marker (point-marker))
   (whisper--transcribe-audio))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:19 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-emacs-and-whisper-el-trying-out-different-speech-to-text-backends-and-models][Emacs and whisper.el: Trying out different speech-to-text backends and models:1]]
 (defvar sacha-whisper-url-format "http://%s:%d/transcribe")
 ;;;###autoload
 (defun sacha-whisper--transcribe-via-local-server ()
@@ -316,9 +301,7 @@ Add this function to `whisper-insert-text-at-point'."
 	       (concat "language=" whisper-language)))))
 ;;;###autoload
 (defun sacha-whisper--check-model-consistency () t)
-;; Emacs and whisper.el: Trying out different speech-to-text backends and models:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-emacs-and-whisper-el-trying-out-different-speech-to-text-backends-and-models][Emacs and whisper.el: Trying out different speech-to-text backends and models:6]]
 (defvar sacha-speech-input-model-aliases
   '(("small" . "Systran/faster-whisper-small.en")
     ("medium" . "Systran/faster-whisper-medium.en")
@@ -335,16 +318,12 @@ Use `sacha-speech-input-model-aliases' for aliases."
   (setq whisper-model model-name)
   (setq speech-input-model model-name
 	speech-input-transcribe-model model-name))
-;; Emacs and whisper.el: Trying out different speech-to-text backends and models:6 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-using-silero-voice-activity-detection-to-automatically-queue-multiple-transcriptions-with-natrys-whisper-el][Using Silero voice activity detection to automatically queue multiple transcriptions with natrys/whisper.el:3]]
 ;;;###autoload
 (defun sacha-whisper-maybe-continue ()
   (when (process-live-p whisper--recording-process)
     (sacha-whisper-continue)))
-;; Using Silero voice activity detection to automatically queue multiple transcriptions with natrys/whisper.el:3 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-slowly-building-speech-based-commands-for-emacs][Slowly building speech-based commands for Emacs:1]]
 (defvar sacha-number-words
   '(("eleven" . 11)    ("twelve" . 12)    ("thirteen" . 13)
     ("fourteen" . 14)    ("fifteen" . 15)    ("sixteen" . 16)
@@ -766,9 +745,7 @@ Add this to `whisper-insert-text-at-point.'"
   (let ((sacha-whisper-one-sentence-per-line nil))
     (whisper--process-transcription-text text))
   "")
-;; Slowly building speech-based commands for Emacs:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-okay-track][Okay, track...:1]]
 (defvar sacha-quantified-common-categories
   '(("Emacs" . "Discretionary - Productive - Emacs")
     ("Child care" . "Childcare")
@@ -790,9 +767,7 @@ Add this to `whisper-insert-text-at-point.'"
 	 (assoc-default category sacha-quantified-common-categories #'string=))
 	nil)
     text))
-;; Okay, track...:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-keep-track-of-files-and-stats][Keep track of files and stats:1]]
 ;;;###autoload
 (defun sacha-whisper-add-text-properties ()
   "Calculate time elapsed and keep track of filename."
@@ -822,12 +797,11 @@ Add this to `whisper-insert-text-at-point.'"
 								(list (format "--start=%f" (get-text-property (point) 'start))))
 							(when (get-text-property (point) 'end)
 								(list (format "--end=%f" (get-text-property (point) 'end))))
-							mpv-default-options)))
+							(when (boundp 'mpv-default-options)
+								mpv-default-options))))
 				(mpv-play (get-text-property (point) 'file)))
     (message "No file data.")))
-;; Keep track of files and stats:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-using-speech-recognition-for-translations-in-emacs-and-faking-in-buffer-completion-for-the-results][Using speech recognition for on-the-fly translations in Emacs and faking in-buffer completion for the results:2]]
 ;;;###autoload
 (defun sacha-whisper-translate (text)
 	(let ((case-fold-search t))
@@ -841,9 +815,7 @@ Add this to `whisper-insert-text-at-point.'"
 													'type-original s
 													'help-echo s))))
 		text))
-;; Using speech recognition for on-the-fly translations in Emacs and faking in-buffer completion for the results:2 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-using-speech-recognition-for-translations-in-emacs-and-faking-in-buffer-completion-for-the-results][Using speech recognition for on-the-fly translations in Emacs and faking in-buffer completion for the results:3]]
 ;;;###autoload
 (defun sacha-whisper-maybe-type-with-hints (text)
   "Add this function to `whisper-insert-text-at-point'."
@@ -854,9 +826,7 @@ Add this to `whisper-insert-text-at-point.'"
 	  (learn-lang-type-with-hint hint original)
 	  nil)
       text)))
-;; Using speech recognition for on-the-fly translations in Emacs and faking in-buffer completion for the results:3 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api][Streaming speech recognition into Emacs using Google Chrome Web Speech API:3]]
 ;;;###autoload
 (defun sacha-speech-sessions ()
   (seq-keep (lambda (o)
@@ -939,9 +909,7 @@ Call with \\[universal-argument] to specify the input."
       (insert "\n")
       (when link (insert link "\n"))
       (insert (sacha-speech-get-text-and-clear session) "\n"))))
-;; Streaming speech recognition into Emacs using Google Chrome Web Speech API:3 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api][Streaming speech recognition into Emacs using Google Chrome Web Speech API:4]]
 (defvar sacha-speech-etherpads nil "Alist of (session . pad-id)")
 ;; (setq sacha-speech-etherpads '(("chrome-VgjMhu" . "test")))
 
@@ -969,9 +937,7 @@ Call with \\[universal-argument] to specify the input."
 	(seq-remove (lambda (o)
 		(string= (cdr o) pad-id))
 				sacha-speech-etherpads)))
-;; Streaming speech recognition into Emacs using Google Chrome Web Speech API:4 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api][Streaming speech recognition into Emacs using Google Chrome Web Speech API:6]]
 (defvar sacha-speech-erc nil "Alist of (session . channel)")
 ;; (setq sacha-speech-erc '(("#chrome-HP7k8I" . "#emacsconf-test")))
 
@@ -1000,9 +966,7 @@ Call with \\[universal-argument] to specify the input."
 	(seq-remove (lambda (o)
 		      (string= (cdr o) channel))
 		    sacha-speech-erc)))
-;; Streaming speech recognition into Emacs using Google Chrome Web Speech API:6 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api][Streaming speech recognition into Emacs using Google Chrome Web Speech API:8]]
 ;;;###autoload
 (defun sacha-speech-fix-common-errors (info)
   (with-temp-buffer
@@ -1011,17 +975,13 @@ Call with \\[universal-argument] to specify the input."
     (sacha-subed-fix-common-errors-from-start)
     (setf (alist-get 'content info) (buffer-string)))
   info)
-;; Streaming speech recognition into Emacs using Google Chrome Web Speech API:8 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api][Streaming speech recognition into Emacs using Google Chrome Web Speech API:10]]
 ;;;###autoload
 (defun sacha-speech-insert-at-markers (info)
   (when (and sacha-whisper-target-markers info)
     (sacha-whisper-insert (alist-get 'content info))))
 (add-hook 'sacha-speech-functions #'sacha-speech-insert-at-markers 100)
-;; Streaming speech recognition into Emacs using Google Chrome Web Speech API:10 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api-speech-and-subed-record][speech and subed-record:1]]
 (defvar sacha-speech-timestamp-adjust-before 1000)
 (defvar sacha-speech-timestamp-adjust-after 300)
 
@@ -1114,7 +1074,6 @@ Call with \\[universal-argument] to specify the input."
 			 (not sacha-speech-subed-ignore))
 		(sacha-speech-subed-record-process info))
 	info)
-;; speech and subed-record:1 ends here
 
 (provide 'sacha-speech-input)
 ;;; sacha-speech-input.el ends here

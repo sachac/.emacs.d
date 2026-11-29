@@ -1,6 +1,6 @@
 ;;; sacha-helm.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,16 +27,15 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Helm completion with sacha-helm-org-sketches
-;;   https://sachachua.com/dotemacs#helm-completion-with-sacha-helm-org-sketches
+;;   <dotemacs:helm-completion-with-sacha-helm-org-sketches>
 ;;
 ;; - Digital index piles with Emacs
-;;   https://sachachua.com/dotemacs#digital-index-piles-with-emacs
+;;   <dotemacs:digital-index-piles-with-emacs>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#helm-completion-with-sacha-helm-org-sketches][Helm completion with sacha-helm-org-sketches:1]]
 ;;;###autoload
 (defun sacha-helm-source-org-sketch-list ()
   (sacha-list-sketches "."))
@@ -74,9 +73,7 @@
   (interactive)
   (helm :sources '(sacha-helm-source-org-sketches)
         :buffer "*helm-org-sketches*"))
-;; Helm completion with sacha-helm-org-sketches:1 ends here
 
-;; [[file:../Sacha.org::#digital-index-piles-with-emacs][Digital index piles with Emacs:2]]
 (defvar sacha-helm-org-list-candidates nil)
 ;;;###autoload
 (defun sacha-helm-org-list-categories-init-candidates ()
@@ -88,7 +85,6 @@
                           (car x))
                         x))
                 (sacha-org-get-list-categories))))
-;; Digital index piles with Emacs:2 ends here
 
 (provide 'sacha-helm)
 ;;; sacha-helm.el ends here

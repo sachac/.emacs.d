@@ -1,6 +1,6 @@
 ;;; sacha-emacspeak.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Emacspeak
-;;   https://sachachua.com/dotemacs#emacspeak
+;;   <dotemacs:emacspeak>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#emacspeak][Emacspeak:2]]
 ;;;###autoload
   (defun sacha-emacspeak ()
     (interactive)
@@ -52,7 +51,6 @@
     (setq dtk-quiet t)
 		(dtk-interp-sync)
 		(ad-disable-regexp "emacspeak"))
-;; Emacspeak:2 ends here
 
 (provide 'sacha-emacspeak)
 ;;; sacha-emacspeak.el ends here

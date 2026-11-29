@@ -1,6 +1,6 @@
 ;;; sacha-irc.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,16 +27,15 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Internet Relay Chat
-;;   https://sachachua.com/dotemacs#internet-relay-chat
+;;   <dotemacs:internet-relay-chat>
 ;;
 ;; - Search logs
-;;   https://sachachua.com/dotemacs#search-logs
+;;   <dotemacs:search-logs>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#internet-relay-chat][Internet Relay Chat:2]]
 ;;;###autoload
   (defun erc-cmd-OPME ()
     "Request chanserv to op me."
@@ -74,9 +73,7 @@
     (interactive)
     (mapc #'kill-buffer (erc-buffer-list (lambda () (null (erc-server-process-alive)))))
     (erc-update-mode-line))
-;; Internet Relay Chat:2 ends here
 
-;; [[file:../Sacha.org::#search-logs][Search logs:1]]
 ;;;###autoload
 (defun sacha-search-irc-logs ()
   (interactive)
@@ -86,7 +83,6 @@
 (defun sacha-irc-log-dired ()
   (interactive)
 	(dired "~/backups/server/home/.znc/users/sachac/moddata/log"))
-;; Search logs:1 ends here
 
 (provide 'sacha-irc)
 ;;; sacha-irc.el ends here

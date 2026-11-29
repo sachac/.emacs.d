@@ -1,6 +1,6 @@
 ;;; sacha-org-babel.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -26,29 +26,29 @@
 ;;
 ;; Related EmacsConfig sections:
 ;;
-;; - Org Mode: Tangle EmacsConfig snippets to different files and add boilerplate
-;;   https://sachachua.com/dotemacs#org-mode-org-babel-tangling-sacha-emacs-config-snippets-to-different-files-and-adding-boilerplate
+;; - Org Mode: Tangle EmacsConfig snippets to different files and add
+;;   boilerplate
+;;   <dotemacs:org-mode-org-babel-tangling-sacha-emacs-config-snippets-to-different-files-and-adding-boilerplate>
 ;;
 ;; - Org Babel: Detangle just the current block
-;;   https://sachachua.com/dotemacs#org-mode-org-babel-detangle-just-the-current-block
+;;   <dotemacs:org-mode-org-babel-detangle-just-the-current-block>
 ;;
 ;; - Run source blocks in an Org Mode subtree by custom ID
-;;   https://sachachua.com/dotemacs#execute-subtree-by-custom-id
+;;   <dotemacs:execute-subtree-by-custom-id>
 ;;
 ;; - Execute named babel block
-;;   https://sachachua.com/dotemacs#execute-named-babel-block
+;;   <dotemacs:execute-named-babel-block>
 ;;
 ;; - JSON
-;;   https://sachachua.com/dotemacs#json
+;;   <dotemacs:json>
 ;;
 ;; - Fix block indentation
-;;   https://sachachua.com/dotemacs#org-block-indentation
+;;   <dotemacs:org-block-indentation>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::sacha-org-babel-post-tangle-insert-boilerplate-for-sacha-lisp][sacha-org-babel-post-tangle-insert-boilerplate-for-sacha-lisp]]
 (defvar sacha-emacs-config-modules-dir "~/sync/emacs/lisp/")
 (defvar sacha-emacs-config-modules-info nil "Alist of module info.")
 (defvar sacha-emacs-config-url "https://sachachua.com/dotemacs")
@@ -105,9 +105,7 @@
                       base
                       base))
       (save-buffer))))
-;; sacha-org-babel-post-tangle-insert-boilerplate-for-sacha-lisp ends here
 
-;; [[file:../Sacha.org::#org-mode-org-babel-detangle-just-the-current-block][Org Babel: Detangle just the current block:1]]
 ;;;###autoload
 (defun sacha-org-babel-detangle-current-block ()
 "Detangle just the current block."
@@ -127,9 +125,7 @@
 	       (match-end 0)
 	     (point-max))))
   (narrow-to-region start end)))
-;; Org Babel: Detangle just the current block:1 ends here
 
-;; [[file:../Sacha.org::#execute-subtree-by-custom-id][Run source blocks in an Org Mode subtree by custom ID:1]]
 ;;;###autoload
 (defun sacha-org-execute-subtree-by-custom-id (id &optional filename)
       "Prompt for a CUSTOM_ID value and execute the subtree with that ID.
@@ -150,9 +146,7 @@ If called with \\[universal-argument], prompt for a file, and then prompt for th
 				      (org-babel-execute-subtree)
 			      (if filename(error "Could not find %s in %s" id filename)
 				      (error "Could not find %s" id))))))
-;; Run source blocks in an Org Mode subtree by custom ID:1 ends here
 
-;; [[file:../Sacha.org::test][test]]
 ;;;###autoload
 (defun sacha-org-execute-src-block-by-name (name)
 (interactive (list (completing-read "Block: "(org-babel-src-block-names))))
@@ -160,9 +154,7 @@ If called with \\[universal-argument], prompt for a file, and then prompt for th
   (goto-char (point-min))
   (when (re-search-forward (format "^#\\+NAME:[ \t]+%s[ \t]*$" (regexp-quote name)) nil t)
     (org-babel-execute-src-block))))
-;; test ends here
 
-;; [[file:../Sacha.org::#json][JSON:1]]
 ;;;###autoload
 (defun sacha-org-babel-execute:json (body params)
 (let ((jq (cdr (assoc :jq params)))
@@ -183,9 +175,7 @@ If called with \\[universal-argument], prompt for a file, and then prompt for th
       (insert node)
       (shell-command-on-region (point-min) (point-max) "node -p" nil 't)
       (buffer-string))))))
-;; JSON:1 ends here
 
-;; [[file:../Sacha.org::#org-block-indentation][Fix block indentation:1]]
 ;;;###autoload
 (defun sacha-org-fix-block-indentation ()
 	"Fix the indentation of the current src block."
@@ -193,7 +183,6 @@ If called with \\[universal-argument], prompt for a file, and then prompt for th
 	(org-edit-special)
 	(indent-region (point-min) (point-max))
 	(org-edit-src-exit))
-;; Fix block indentation:1 ends here
 
 (provide 'sacha-org-babel)
 ;;; sacha-org-babel.el ends here

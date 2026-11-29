@@ -1,6 +1,6 @@
 ;;; sacha-complete.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,31 +27,30 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Extended command list
-;;   https://sachachua.com/dotemacs#keybindings-extended-command-list
+;;   <dotemacs:keybindings-extended-command-list>
 ;;
 ;; - Define abbreviations
-;;   https://sachachua.com/dotemacs#completion-define-abbreviations
+;;   <dotemacs:completion-define-abbreviations>
 ;;
 ;; - Emacs completion and handling accented characters with orderless
-;;   https://sachachua.com/dotemacs#completion-emacs-completion-and-handling-accented-characters-with-orderless
+;;   <dotemacs:completion-emacs-completion-and-handling-accented-characters-with-orderless>
 ;;
 ;; - Marginalia
-;;   https://sachachua.com/dotemacs#marginalia
+;;   <dotemacs:marginalia>
 ;;
 ;; - Marginalia and annotating journal entries
-;;   https://sachachua.com/dotemacs#marginalia-and-annotating-journal-entries
+;;   <dotemacs:marginalia-and-annotating-journal-entries>
 ;;
 ;; - Expand
-;;   https://sachachua.com/dotemacs#expand
+;;   <dotemacs:expand>
 ;;
 ;; - Snippets
-;;   https://sachachua.com/dotemacs#snippets
+;;   <dotemacs:snippets>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#keybindings-extended-command-list][Extended command list:2]]
 ;;; Mostly the same as my/read-extended-command-from-list
 ;;;###autoload
 (defun sacha-read-extended-command-from-list (list)
@@ -184,9 +183,7 @@
 	  (sit-for (if (numberp suggest-key-bindings)
 		       suggest-key-bindings
 		     2))))))))
-;; Extended command list:2 ends here
 
-;; [[file:../Sacha.org::#completion-define-abbreviations][Define abbreviations:2]]
 (eval-when-compile (require 'cl-lib))
 ;;;###autoload
 (defun sacha-insert-abbrev-or-yasnippet ()
@@ -223,17 +220,13 @@ From https://github.com/davep/unabbrev.el and yas-insert-snippet."
 		       (expand-abbrev))
 		      ('yas (yas-expand-snippet (elt choice 1) (car where) (cdr where))))))
 (defalias 'sacha-unabbrev 'sacha-insert-abbrev-or-yasnippet)
-;; Define abbreviations:2 ends here
 
-;; [[file:../Sacha.org::#completion-emacs-completion-and-handling-accented-characters-with-orderless][Emacs completion and handling accented characters with orderless:1]]
 ;;;###autoload
 (defun sacha-orderless-accent-regexp (pattern)
 	"Convert PATTERN to a regular expression."
  	(orderless-regexp
 	 (learn-lang-expand-accents pattern)))
-;; Emacs completion and handling accented characters with orderless:1 ends here
 
-;; [[file:../Sacha.org::#marginalia][Marginalia:1]]
 (eval-when-compile (require 'marginalia))
 ;;;###autoload
 (defun sacha-marginalia-annotate-variable (cand)
@@ -245,9 +238,7 @@ Omit values when streaming."
    ((or (documentation-property sym 'variable-documentation)
 	(marginalia--definition-prefix sym))
     :truncate 1.0 :face 'marginalia-documentation))))
-;; Marginalia:1 ends here
 
-;; [[file:../Sacha.org::#marginalia][Marginalia:3]]
 ;;;###autoload
 (defun marginalia-annotate-alias (cand)
   "Annotate CAND with the function it aliases."
@@ -271,9 +262,7 @@ Omit values when streaming."
 	((facep sym) (documentation-property sym 'face-documentation))
 	(t (documentation-property sym 'variable-documentation)))
        :truncate 1.0 :face 'marginalia-documentation)))))
-;; Marginalia:3 ends here
 
-;; [[file:../Sacha.org::#marginalia-and-annotating-journal-entries][Marginalia and annotating journal entries:1]]
 ;;;###autoload
 (defun sacha-marginalia-annotate-journal (cand)
   (when-let ((o (cdr (assoc cand sacha-journal-search-cache))))
@@ -285,21 +274,15 @@ Omit values when streaming."
 (use-package marginalia
   :config
   (add-to-list 'marginalia-annotators '(journal sacha-marginalia-annotate-journal builtin none)))
-;; Marginalia and annotating journal entries:1 ends here
 
-;; [[file:../Sacha.org::#expand][Expand:2]]
 ;;;###autoload
   (defun sanityinc/dabbrev-friend-buffer (other-buffer)
     (< (buffer-size other-buffer) (* 1 1024 1024)))
   (setq dabbrev-friend-buffer-function 'sanityinc/dabbrev-friend-buffer)
-;; Expand:2 ends here
 
-;; [[file:../Sacha.org::#snippets][Snippets:1]]
 ;;;###autoload
 (defun sacha-use-yasnippet-capf () (add-to-list 'completion-at-point-functions #'yasnippet-capf))
-;; Snippets:1 ends here
 
-;; [[file:../Sacha.org::#snippets][Snippets:3]]
 ;;;###autoload
 (defun shk-yas/helm-prompt (prompt choices &optional display-fn)
   "Use helm to select a snippet. Put this into `yas/prompt-functions.'"
@@ -320,9 +303,7 @@ Omit values when streaming."
             (signal 'quit "user quit!")
           (cdr (assoc result rmap))))
     nil))
-;; Snippets:3 ends here
 
-;; [[file:../Sacha.org::#snippets][Snippets:5]]
 ;; It will test whether it can expand, if yes, cursor color -> green.
 ;;;###autoload
 (defun yasnippet-can-fire-p (&optional field)
@@ -357,9 +338,7 @@ Omit values when streaming."
   "For binding to the SPC SPC keychord."
   (interactive)
   (condition-case nil (or (sacha-hippie-expand-maybe nil) (insert "  "))))
-;; Snippets:5 ends here
 
-;; [[file:../Sacha.org::#snippets][Snippets:7]]
 ;;;###autoload
 (defun sacha-hippie-expand-maybe (arg)
   "Try to expand text before point, using multiple methods.
@@ -404,7 +383,6 @@ Omit values when streaming."
                    (not (window-minibuffer-p)))
               (message "Undoing expansions"))))))
 
-;; Snippets:7 ends here
 
 (provide 'sacha-complete)
 ;;; sacha-complete.el ends here

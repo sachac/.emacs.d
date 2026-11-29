@@ -1,6 +1,6 @@
 ;;; sacha-speech-input-speaches-realtime.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -26,14 +26,13 @@
 ;;
 ;; Related EmacsConfig sections:
 ;;
-;; - Try speaches with realtime
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-try-speaches-with-realtime
+;; - CANCELLED Try speaches with realtime
+;;   <dotemacs:writing-and-editing-speech-recognition-try-speaches-with-realtime>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-try-speaches-with-realtime][Try speaches with realtime:1]]
 (defvar sacha-speaches-process nil)
 (defvar sacha-speaches-dir "~/vendor/speaches")
 ;;;###autoload
@@ -88,7 +87,6 @@
 	(unless (bolp) (insert "\n"))
 	(insert text))))
    (t (prin1 o)))))
-;; Try speaches with realtime:1 ends here
 
 (provide 'sacha-speech-input-speaches-realtime)
 ;;; sacha-speech-input-speaches-realtime.el ends here

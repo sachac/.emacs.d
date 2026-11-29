@@ -1,6 +1,6 @@
 ;;; sacha-org-hint.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Custom Org link type for hints (and sound effects)
-;;   https://sachachua.com/dotemacs#streaming-custom-org-link-type-for-hints-and-sound-effects
+;;   <dotemacs:streaming-custom-org-link-type-for-hints-and-sound-effects>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#streaming-custom-org-link-type-for-hints-and-sound-effects][Custom Org link type for hints (and sound effects):1]]
 (defun sacha-org-hint-export (path desc format _)
 	"Export hint."
 	(pcase format
@@ -74,7 +73,6 @@
 Match it against `sacha-org-hint-sound-alist'."
   (when-let* ((sound (assoc-default text sacha-org-hint-sound-alist #'string=)))
     (start-process "mpv" nil "mpv" (expand-file-name sound) "--no-video" "--force-window=no")))
-;; Custom Org link type for hints (and sound effects):1 ends here
 
 (provide 'sacha-org-hint)
 ;;; sacha-org-hint.el ends here

@@ -1,6 +1,6 @@
 ;;; sacha-sketch.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,64 +27,63 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Embark and images
-;;   https://sachachua.com/dotemacs#embark-image
+;;   <dotemacs:embark-image>
 ;;
 ;; - Completing sketches
-;;   https://sachachua.com/dotemacs#completing-sketches
+;;   <dotemacs:completing-sketches>
 ;;
 ;; - Writing about sketches and including their text
-;;   https://sachachua.com/dotemacs#org-mode-writing-about-sketches-and-including-their-text
+;;   <dotemacs:org-mode-writing-about-sketches-and-including-their-text>
 ;;
 ;; - Sketch list
-;;   https://sachachua.com/dotemacs#flickr-extract
+;;   <dotemacs:flickr-extract>
 ;;
 ;; - Breaking up a PDF from Supernote
-;;   https://sachachua.com/dotemacs#multimedia-images-svg-animating-svgs-breaking-up-a-pdf-from-supernote
+;;   <dotemacs:multimedia-images-svg-animating-svgs-breaking-up-a-pdf-from-supernote>
 ;;
 ;; - Finding sketches
-;;   https://sachachua.com/dotemacs#finding-sketches
+;;   <dotemacs:finding-sketches>
 ;;
 ;; - Renaming and recoloring sketches
-;;   https://sachachua.com/dotemacs#sketch-rename-recolor
+;;   <dotemacs:sketch-rename-recolor>
 ;;
 ;; - Button-based interface
-;;   https://sachachua.com/dotemacs#button-based-interface
+;;   <dotemacs:button-based-interface>
 ;;
 ;; - Templates
-;;   https://sachachua.com/dotemacs#templates
+;;   <dotemacs:templates>
 ;;
 ;; - Get information for sketched books
-;;   https://sachachua.com/dotemacs#get-information-for-sketched-books
+;;   <dotemacs:get-information-for-sketched-books>
 ;;
 ;; - Make it easy to follow up on a sketch
-;;   https://sachachua.com/dotemacs#make-it-easy-to-follow-up-on-a-sketch
+;;   <dotemacs:make-it-easy-to-follow-up-on-a-sketch>
 ;;
 ;; - Digital index piles with Emacs
-;;   https://sachachua.com/dotemacs#digital-index-piles-with-emacs
+;;   <dotemacs:digital-index-piles-with-emacs>
 ;;
 ;; - Sketched books
-;;   https://sachachua.com/dotemacs#insert-point
+;;   <dotemacs:insert-point>
 ;;
 ;; - Other sketches
-;;   https://sachachua.com/dotemacs#other-sketches
+;;   <dotemacs:other-sketches>
 ;;
 ;; - Other sketch-related functions
-;;   https://sachachua.com/dotemacs#other-sketch-related-functions
+;;   <dotemacs:other-sketch-related-functions>
 ;;
-;; - Write about half-page scans
-;;   https://sachachua.com/dotemacs#write-about-half-page-scans
+;; - CANCELLED Write about half-page scans
+;;   <dotemacs:write-about-half-page-scans>
 ;;
 ;; - Supernote
-;;   https://sachachua.com/dotemacs#supernote
+;;   <dotemacs:supernote>
 ;;
 ;; - org-attaching the latest image from my Supernote via Browse and Access
-;;   https://sachachua.com/dotemacs#supernote-browse
+;;   <dotemacs:supernote-browse>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#embark-image][Embark and images:1]]
 ;;;###autoload
 (defun sacha-sketch-insert-file-as-link (f)
   (interactive (list (sacha-complete-sketch-filename)))
@@ -94,9 +93,7 @@
    ((or (derived-mode-p 'html-mode) (derived-mode-p 'web-mode))
     (insert "{% sketchFull \"" (file-name-base f) "\" %}"))
    (t (insert f))))
-;; Embark and images:1 ends here
 
-;; [[file:../Sacha.org::sacha-image--state][sacha-image--state]]
 (declare-function sacha-geeqie-view "Sacha.el")
 
 (defvar sacha-sketch-preview 'text
@@ -131,9 +128,7 @@
                           (and cand
                                (eq action 'preview)
                                (funcall open filename)))))))))))
-;; sacha-image--state ends here
 
-;; [[file:../Sacha.org::#completing-sketches][Completing sketches:2]]
 ;;;###autoload
 (defun sacha-complete-sketch-filename (&optional filter)
 (interactive)
@@ -197,9 +192,7 @@
 (interactive "FFile: ")
 (let ((text (sacha-sketch-text file)))
   (insert (or text ""))))
-;; Completing sketches:2 ends here
 
-;; [[file:../Sacha.org::#org-mode-writing-about-sketches-and-including-their-text][Writing about sketches and including their text:1]]
 ;;;###autoload
 (defun sacha-insert-sketch-and-text (sketch)
       (interactive (list (sacha-complete-sketch-filename)))
@@ -242,9 +235,7 @@
 (save-excursion
   (with-selected-window (split-window-horizontally)
     (find-file sketch))))
-;; Writing about sketches and including their text:1 ends here
 
-;; [[file:../Sacha.org::#flickr-extract][Sketch list:1]]
 ;;;###autoload
 (defun sacha-sketches-export-and-extract (start end &optional do-insert update-db filter)
 "Create a list of links to sketches."
@@ -263,9 +254,7 @@
   (if do-insert
       (insert value)
     value)))
-;; Sketch list:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-images-svg-animating-svgs-breaking-up-a-pdf-from-supernote][Breaking up a PDF from Supernote:1]]
 (defvar sacha-debug-buffer (get-buffer-create "*temp*"))
 ;;;###autoload
 (defun sacha-sketch-convert-pdf (pdf-file)
@@ -446,9 +435,7 @@
 																		 t)))
 		(with-temp-file (or new-file file) (svg-print (car dom)))
 		(or new-file file)))
-;; Breaking up a PDF from Supernote:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-images-svg-animating-svgs-breaking-up-a-pdf-from-supernote][Breaking up a PDF from Supernote:2]]
 ;;;###autoload
 (defun sacha-sketch-regroup (dom groups)
 	"Move matching paths to their own group.
@@ -505,9 +492,7 @@ or a list of nodes."
 		(with-temp-file new-file
 			(svg-print (car dom)))
 		new-file))
-;; Breaking up a PDF from Supernote:2 ends here
 
-;; [[file:../Sacha.org::#finding-sketches][Finding sketches:2]]
 (defvar sacha-sketch-directories
   '("~/sync/sketches"
     "~/sync/private-sketches"))
@@ -584,9 +569,7 @@ If AS-REGEXP is non-nil, treat BASE as a regular expression."
                               'file-name-nondirectory)
                             (sacha-get-sketch-filenames regexp t)))
                    'string>))))
-;; Finding sketches:2 ends here
 
-;; [[file:../Sacha.org::#sketch-rename-recolor][Renaming and recoloring sketches:1]]
 ;;;###autoload
 (defun sacha-sketch-rename (file)
 	(interactive "FFile: ")
@@ -613,9 +596,7 @@ If AS-REGEXP is non-nil, treat BASE as a regular expression."
 								(expand-file-name file))
 	file)
 (defalias 'sacha-image-recolor 'sacha-sketch-recolor-png)
-;; Renaming and recoloring sketches:1 ends here
 
-;; [[file:../Sacha.org::#button-based-interface][Button-based interface:1]]
 ;;;###autoload
 (defun sacha-set-up-sketch-buffer ()
   "Populate a widget buffer with a few handy buttons."
@@ -707,9 +688,7 @@ If AS-REGEXP is non-nil, treat BASE as a regular expression."
                             ((= degrees 180) "inverted")
                             ((= degrees 90) "left")
                             ((= degrees 270) "right")))))))
-;; Button-based interface:1 ends here
 
-;; [[file:../Sacha.org::#templates][Templates:1]]
 ;;;###autoload
 (defun sacha-prepare-drawing-template (&optional name date template)
   "Create the image file for NAME. Return the new filename."
@@ -782,18 +761,14 @@ If AS-REGEXP is non-nil, treat BASE as a regular expression."
       (save-excursion
         (org-refile 4 nil location)
         (sacha-prepare-index-card-for-subtree)) t)))
-;; Templates:1 ends here
 
-;; [[file:../Sacha.org::#get-information-for-sketched-books][Get information for sketched books:1]]
 ;;;###autoload
 (defun sacha-prepare-sketchnote-file ()
   (interactive)
   (let* ((base-name (org-entry-get-with-inheritance  "BASENAME")))
     (unless base-name (error "Missing basename property"))
     (sacha-org-sketch-open (sacha-prepare-large-template base-name))))
-;; Get information for sketched books:1 ends here
 
-;; [[file:../Sacha.org::#make-it-easy-to-follow-up-on-a-sketch][Make it easy to follow up on a sketch:1]]
 ;;;###autoload
 (defun sacha-follow-up-on-sketch (filename)
   "Prompt for FILENAME to follow up on.
@@ -816,9 +791,7 @@ If AS-REGEXP is non-nil, treat BASE as a regular expression."
                            (shell-quote-argument (expand-file-name index-card))))
     (sacha-rotate-screen 180)
     (sacha-set-up-sketch-buffer)))
-;; Make it easy to follow up on a sketch:1 ends here
 
-;; [[file:../Sacha.org::#digital-index-piles-with-emacs][Digital index piles with Emacs:6]]
 ;;;###autoload
 (defun sacha-refile-sketches-to-questions ()
 (interactive)
@@ -829,9 +802,7 @@ If AS-REGEXP is non-nil, treat BASE as a regular expression."
       (if (save-match-data (search-forward (concat "* " title) nil t))
 	  (progn (forward-line) (insert (match-string 0)) (replace-match ""))
 	(forward-line 1))))))
-;; Digital index piles with Emacs:6 ends here
 
-;; [[file:../Sacha.org::#insert-point][Sketched books:2]]
 ;;;###autoload
 (defun sacha-convert-sketch-title-to-filename (text)
   (setq text (replace-regexp-in-string "[?!]$" "" text))
@@ -892,9 +863,7 @@ If AS-REGEXP is non-nil, treat BASE as a regular expression."
            (org-entry-get-with-inheritance "SHORT_TITLE")
            (org-entry-get-with-inheritance "AUTHOR"))))
 
-;; Sketched books:2 ends here
 
-;; [[file:../Sacha.org::#other-sketches][Other sketches:1]]
 ;;;###autoload
 (defun sacha-get-tile-dimensions (num-items orig-width orig-height target-aspect-ratio)
   (let ((rows 1) (cols 1)
@@ -994,9 +963,7 @@ If AS-REGEXP is non-nil, treat BASE as a regular expression."
     (sacha-rotate-screen 180)
     (sacha-set-up-sketch-buffer)))
 
-;; Other sketches:1 ends here
 
-;; [[file:../Sacha.org::#other-sketch-related-functions][Other sketch-related functions:1]]
 ;;;###autoload
 (defun sacha-show-sketches-as-slideshow (list &optional shuffle)
   "Display a quick slideshow of sketches in LIST.
@@ -1050,9 +1017,7 @@ If AS-REGEXP is non-nil, treat BASE as a regular expression."
   (quantified-track "Drawing")
   (sacha-prepare-index-card "Journal"))
 
-;; Other sketch-related functions:1 ends here
 
-;; [[file:../Sacha.org::#write-about-half-page-scans][Write about half-page scans:1]]
 ;;;###autoload
 (defun sacha-write-about-half-page-scan (filename)
   (interactive (list (read-file-name (format "Sketch (%s): "
@@ -1074,9 +1039,7 @@ If AS-REGEXP is non-nil, treat BASE as a regular expression."
                                          sacha-sketches-directory))
         (rename-file filename new-name)))
     (sacha-write-about-sketch new-name)))
-;; Write about half-page scans:1 ends here
 
-;; [[file:../Sacha.org::#supernote][Supernote:4]]
 ;;;###autoload
 (defun sacha-sketch-process (file &optional do-crop recognize)
   (interactive (list (read-file-name "File: ") nil current-prefix-arg))
@@ -1103,9 +1066,7 @@ If AS-REGEXP is non-nil, treat BASE as a regular expression."
 	(find-file file)
 	(find-file-other-window (concat (file-name-sans-extension file) ".txt"))
 	file)
-;; Supernote:4 ends here
 
-;; [[file:../Sacha.org::#supernote-browse][org-attaching the latest image from my Supernote via Browse and Access:3]]
 ;;;###autoload
 (defun sacha-sketch-insert-latest-doodle ()
 	(interactive)
@@ -1117,9 +1078,7 @@ If AS-REGEXP is non-nil, treat BASE as a regular expression."
 %s
 #+end_right-doodle"
 			(org-link-make-string (concat "file:" file))))))
-;; org-attaching the latest image from my Supernote via Browse and Access:3 ends here
 
-;; [[file:../Sacha.org::#supernote-browse][org-attaching the latest image from my Supernote via Browse and Access:5]]
 ;;;###autoload
 (defun sacha-sketch-insert-latest ()
 	(interactive)
@@ -1131,7 +1090,6 @@ If AS-REGEXP is non-nil, treat BASE as a regular expression."
 				;; insert the link
 				(org-insert-link nil (concat "file:" renamed)))
 			(org-redisplay-inline-images))))
-;; org-attaching the latest image from my Supernote via Browse and Access:5 ends here
 
 (provide 'sacha-sketch)
 ;;; sacha-sketch.el ends here

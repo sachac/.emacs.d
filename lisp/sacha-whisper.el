@@ -1,6 +1,6 @@
 ;;; sacha-whisper.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -26,26 +26,26 @@
 ;;
 ;; Related EmacsConfig sections:
 ;;
-;; - Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere
-;;   https://sachachua.com/dotemacs#multimedia-whisper
+;; - Using whisper.el to convert speech to text and save it to the
+;;   currently clocked task in Org Mode or elsewhere
+;;   <dotemacs:multimedia-whisper>
 ;;
 ;; - Queuing multiple transcriptions with whisper.el speech recognition
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-queue-multiple-transcriptions-with-whisper-el-speech-recognition
+;;   <dotemacs:writing-and-editing-speech-recognition-queue-multiple-transcriptions-with-whisper-el-speech-recognition>
 ;;
 ;; - Switch task
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-switch-task
+;;   <dotemacs:writing-and-editing-speech-recognition-switch-task>
 ;;
 ;; - Scratch that
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-scratch-that
+;;   <dotemacs:writing-and-editing-speech-recognition-scratch-that>
 ;;
 ;; - Expanding yasnippets by voice in Emacs and other applications
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-expanding-yasnippet-by-voice
+;;   <dotemacs:writing-and-editing-speech-recognition-expanding-yasnippet-by-voice>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:8]]
 (defcustom sacha-whisper-mode 'all
 	"Type of recognition."
 	:type '(choice
@@ -190,10 +190,12 @@ These commands get processed regardless of the mode:
 (defvar sacha-whisper-voice-region-overlay nil "Overlay highlighting current speech context.")
 (defvar sacha-whisper-voice-region-show-overlay t "Non-nil means highlight current speech context.")
 (eval-when-compile (require 'modus-themes))
+
+;;;###autoload
 (defun sacha-whisper-custom-faces (&rest _)
   (modus-themes-with-colors
     (custom-set-faces
-     `(sacha-whisper-voice-region-face ((,c :underline (:color ,border :style line)))))))
+     `(sacha-whisper-voice-region-face ((,c :underline (:color ,fg-dim :style line)))))))
 
 (defface sacha-whisper-voice-region-face '((t))
 	"Face for current dictated region.")
@@ -303,9 +305,7 @@ These commands get processed regardless of the mode:
 				(goto-char orig-marker)
 				(set-marker orig-marker nil))
 			nil)))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:8 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-queue-multiple-transcriptions-with-whisper-el-speech-recognition][Queuing multiple transcriptions with whisper.el speech recognition:1]]
 (defvar sacha-whisper--queue nil)
 ;;;###autoload
 (defun sacha-whisper-continue (&optional arg)
@@ -489,9 +489,7 @@ Call with \\[universal-argument] to signal that we can stop."
 		(message "All done.")
 		(sacha-whisper-done)))
 
-;; Queuing multiple transcriptions with whisper.el speech recognition:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-switch-task][Switch task:1]]
 ;;;###autoload
 (defmacro sacha-whisper-org-capture (filename function docstring template message)
 	"Register FUNCTION to be autoloaded from FILENAME to capture to TEMPLATE.
@@ -581,9 +579,7 @@ Display MESSAGE."
  "Next month: %s")
 
 
-;; Switch task:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-scratch-that][Scratch that:1]]
 ;;;###autoload
 (defun sacha-whisper-scratch-that (text)
 "Cancel the utterance if I end it with \"scratch that.\""
@@ -606,9 +602,7 @@ Display MESSAGE."
 						       whisper--temp-file))
 	      (setq text nil))
       text)
-;; Scratch that:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-expanding-yasnippet-by-voice][Expanding yasnippets by voice in Emacs and other applications:1]]
 
 (declare-function subed-word-data-compare-normalized-string-distance "subed-word-data")
 
@@ -641,7 +635,6 @@ Display MESSAGE."
 	      (buffer-string))))
       text))
   text))
-;; Expanding yasnippets by voice in Emacs and other applications:1 ends here
 
 (provide 'sacha-whisper)
 ;;; sacha-whisper.el ends here

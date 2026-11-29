@@ -1,6 +1,6 @@
 ;;; sacha-socialstream.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Comment overlay via socialstream.ninja
-;;   https://sachachua.com/dotemacs#streaming-comment-overlay-via-socialstream-ninja
+;;   <dotemacs:streaming-comment-overlay-via-socialstream-ninja>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#streaming-comment-overlay-via-socialstream-ninja][Comment overlay via socialstream.ninja:1]]
 (defvar sacha-socialstream-session nil "Session code (not the full URL).")
 
 ;;;###autoload
@@ -46,7 +45,6 @@
 					 (url-hexify-string text))
 	 #'ignore))
 
-;; Comment overlay via socialstream.ninja:1 ends here
 
 (provide 'sacha-socialstream)
 ;;; sacha-socialstream.el ends here

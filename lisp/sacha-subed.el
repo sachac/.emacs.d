@@ -1,6 +1,6 @@
 ;;; sacha-subed.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,85 +27,86 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Embark and subed
-;;   https://sachachua.com/dotemacs#embark-subed
+;;   <dotemacs:embark-subed>
 ;;
 ;; - Searching transcripts
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-searching-transcripts
+;;   <dotemacs:writing-and-editing-learning-french-searching-transcripts>
 ;;
 ;; - Remind me what section I'm in
-;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-remind-me-what-section-i-m-in
+;;   <dotemacs:multimedia-subtitles-with-subed-remind-me-what-section-i-m-in>
 ;;
 ;; - subed.el and quoting snippets of YouTube videos from the auto captions
-;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-subed-el-and-quoting-snippets-of-youtube-videos-from-the-auto-captions
+;;   <dotemacs:multimedia-subtitles-with-subed-subed-el-and-quoting-snippets-of-youtube-videos-from-the-auto-captions>
 ;;
 ;; - Reformat speaker in a two-speaker transcript
-;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-reformat-speaker-in-a-two-speaker-transcript
+;;   <dotemacs:multimedia-subtitles-with-subed-reformat-speaker-in-a-two-speaker-transcript>
 ;;
 ;; - Interleave images with transcript
-;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-interleave-images-with-transcript
+;;   <dotemacs:multimedia-subtitles-with-subed-interleave-images-with-transcript>
 ;;
-;; - Split a transcript into phrases for subtitles
-;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-split-a-transcript-into-phrases-for-subtitles
+;; - TOBLOG Split a transcript into phrases for subtitles
+;;   <dotemacs:multimedia-subtitles-with-subed-split-a-transcript-into-phrases-for-subtitles>
 ;;
 ;; - Transcript editing
-;;   https://sachachua.com/dotemacs#transcript-editing
+;;   <dotemacs:transcript-editing>
 ;;
 ;; - Remove underlining from WhisperX VTT
-;;   https://sachachua.com/dotemacs#remove-whisperx-underline
+;;   <dotemacs:remove-whisperx-underline>
 ;;
 ;; - Retranscribe a section
-;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-retranscribe-a-section
+;;   <dotemacs:multimedia-subtitles-with-subed-retranscribe-a-section>
 ;;
 ;; - Adjust subtitles
-;;   https://sachachua.com/dotemacs#adjust-subtitles
+;;   <dotemacs:adjust-subtitles>
 ;;
 ;; - Extract part of a video
-;;   https://sachachua.com/dotemacs#extract-part-of-a-video
+;;   <dotemacs:extract-part-of-a-video>
 ;;
 ;; - Hide IDs and times
-;;   https://sachachua.com/dotemacs#hide-ids-and-times
+;;   <dotemacs:hide-ids-and-times>
 ;;
 ;; - Other subtitle code
-;;   https://sachachua.com/dotemacs#other-subtitle-code
+;;   <dotemacs:other-subtitle-code>
 ;;
 ;; - Simplify inserting audio links
-;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-simplify-inserting-audio-links
+;;   <dotemacs:multimedia-subtitles-with-subed-simplify-inserting-audio-links>
 ;;
 ;; - Using Emacs to fix automatically generated subtitle timestamps
-;;   https://sachachua.com/dotemacs#using-emacs-to-fix-automatically-generated-subtitle-timestamps
+;;   <dotemacs:using-emacs-to-fix-automatically-generated-subtitle-timestamps>
 ;;
-;; - Using word-level timing information when editing subtitles or captions in Emacs
-;;   https://sachachua.com/dotemacs#word-level
+;; - Using word-level timing information when editing subtitles or captions
+;;   in Emacs
+;;   <dotemacs:word-level>
 ;;
-;; - Using WhisperX to get word-level timestamps for audio editing with Emacs and subed-record
-;;   https://sachachua.com/dotemacs#whisperx
+;; - Using WhisperX to get word-level timestamps for audio editing with
+;;   Emacs and subed-record
+;;   <dotemacs:whisperx>
 ;;
 ;; - Testing subtitle start times by skimming the first second
-;;   https://sachachua.com/dotemacs#sacha-subed-skim-starts
+;;   <dotemacs:sacha-subed-skim-starts>
 ;;
 ;; - Working with sections defined by NOTE comments
-;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-working-with-sections-defined-by-note-comments
+;;   <dotemacs:multimedia-subtitles-with-subed-working-with-sections-defined-by-note-comments>
 ;;
 ;; - Split up oops better
-;;   https://sachachua.com/dotemacs#split-up-oops-better
+;;   <dotemacs:split-up-oops-better>
 ;;
 ;; - Export transcript as list
-;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-export-transcript-as-list
+;;   <dotemacs:multimedia-subtitles-with-subed-export-transcript-as-list>
 ;;
 ;; - Removing gaps and merging subtitles
-;;   https://sachachua.com/dotemacs#subed-gaps
+;;   <dotemacs:subed-gaps>
 ;;
 ;; - Save a tsv.txt for easy uploading to Gemini Notebook
-;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-save-a-tsv-txt-for-easy-uploading-to-gemini-notebook
+;;   <dotemacs:multimedia-subtitles-with-subed-save-a-tsv-txt-for-easy-uploading-to-gemini-notebook>
 ;;
 ;; - Editing subtitles
-;;   https://sachachua.com/dotemacs#editing-subtitles
+;;   <dotemacs:editing-subtitles>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#embark-subed][Embark and subed:1]]
 ;;;###autoload
 (defun sacha-subed-set-timestamp-to-mpv-position (&optional rest)
 (interactive)
@@ -154,17 +155,15 @@
   (if (bolp)
       (sacha-subed-copy-timestamp-from-previous)
     (sacha-subed-copy-timestamp-to-next))))
-;; Embark and subed:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-searching-transcripts][Searching transcripts:1]]
 ;;;###autoload
-(defun sacha-subed-clean-up-youtube-vtt ()
+(defun sacha-subed-clean-up-youtube-vtt (&optional list)
   "Remove duplicate lines and word timestamps."
   (interactive)
-	(goto-char (point-min))
-	(subed-word-data-remove-word-timestamps)
-	(goto-char (point-min))
-	(subed-delete-duplicate-lines))
+	(unless list (goto-char (point-min)))
+	(subed-word-data-remove-word-timestamps nil nil list)
+	(unless list (goto-char (point-min)))
+	(subed-delete-duplicate-lines nil nil list))
 
 ;;;###autoload
 (defun sacha-subed-clean-up-youtube-vtt-and-convert-to-sentence-lines ()
@@ -179,9 +178,7 @@
 	  (let ((fill-column most-positive-fixnum))
 		  (fill-paragraph-semlf))
 	  (subed-align-word-data file (buffer-file-name) "VTT")))
-;; Searching transcripts:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-remind-me-what-section-i-m-in][Remind me what section I'm in:1]]
 ;;;###autoload
 (defun sacha-subed-show-section-comment ()
   "Show the current section comment in the echo area."
@@ -189,9 +186,7 @@
 	(save-excursion
 		(subed-vtt-backward-subtitle-with-comment)
 		(message "%s" (subed-subtitle-comment))))
-;; Remind me what section I'm in:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-subed-el-and-quoting-snippets-of-youtube-videos-from-the-auto-captions][subed.el and quoting snippets of YouTube videos from the auto captions:1]]
 (defvar sacha-subed-youtube-dir "~/proj/youtube-captions"
 	"Directory with YouTube captions.")
 (defvar sacha-subed-youtube-temp-dir "~/Downloads" "Snap installations need a workaround for permission.")
@@ -231,12 +226,17 @@
 												 (delete-directory directory t)))))))
 
 ;;;###autoload
-(defun sacha-subed-youtube (url)
-  "Download the automatic subtitles or check my cache."
-  (interactive "MURL: ")
+(defun sacha-subed-youtube (url &optional as-tsv)
+  "Download the automatic subtitles or check my cache.
+Call with `\\[universal-argument]' to show a TSV instead."
+  (interactive (list (read-string "URL: ")
+										 current-prefix-arg))
 	(let* ((id (sacha-org-yt-id url))
 				 (existing (car (directory-files sacha-subed-youtube-dir t
-																				 (concat "^" (regexp-quote id) ".*\\.vtt\\'")))))
+																				 (concat "^" (regexp-quote id)
+																								 (if as-tsv
+																										 ".*\\.tsv\\'"
+																									 ".*\\.vtt\\'"))))))
 		(if existing
 				(progn
 					(find-file existing)
@@ -284,6 +284,12 @@
 				 t)
 				(find-file filename)
 				(sacha-subed-clean-up-youtube-vtt)
+				(when as-tsv
+					(subed-create-file
+					 (concat (concat (file-name-sans-extension (buffer-file-name))) ".txt")
+					 (subed-subtitle-list)
+					 nil
+					 #'subed-tsv-mode))
 				(subed-mpv-play-from-url url)))))
 
 (defun sacha-subed-youtube-id ()
@@ -374,9 +380,7 @@
 				(kill-new s)
 				(message "%s" s))
 			s))
-;; subed.el and quoting snippets of YouTube videos from the auto captions:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-reformat-speaker-in-a-two-speaker-transcript][Reformat speaker in a two-speaker transcript:1]]
 ;;;###autoload
 (defun sacha-subed-format-second-speaker (speaker-name)
   "Italicize and shift the subtitles for SPEAKER-NAME"
@@ -395,9 +399,7 @@
                    (concat speaker-name ": ")
                  (match-string 1))))
       (setq first nil))))
-;; Reformat speaker in a two-speaker transcript:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-interleave-images-with-transcript][Interleave images with transcript:1]]
 ;;;###autoload
 (defun sacha-subed-interleave-image-links (dir &optional offset-ms)
 	(interactive (list (read-file-name "Directory: ")
@@ -458,9 +460,7 @@
 									 (time-to-seconds (time-subtract file-timestamp start-of-recording)))
 								(subed-subtitle-msecs-start)))))
 
-;; Interleave images with transcript:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-split-a-transcript-into-phrases-for-subtitles][Split a transcript into phrases for subtitles:1]]
 ;;;###autoload
 (defun sacha-split-at-words ()
 	(interactive)
@@ -500,9 +500,7 @@
 (defun sacha-split-clear-overlays ()
 	(interactive)
 	(remove-overlays (point-min) (point-max) 'sacha-split t))
-;; Split a transcript into phrases for subtitles:1 ends here
 
-;; [[file:../Sacha.org::#transcript-editing][Transcript editing:1]]
 ;;;###autoload
 (defun sacha-split-sentence-and-capitalize ()
   (interactive)
@@ -522,9 +520,7 @@
   (skip-syntax-backward "w")
   (kill-word 1)
   (capitalize-word 1))
-;; Transcript editing:1 ends here
 
-;; [[file:../Sacha.org::#remove-whisperx-underline][Remove underlining from WhisperX VTT:1]]
 ;;;###autoload
 (defun sacha-subed-remove-whisperx-underlines ()
   "Remove underlines from the transcript.
@@ -541,9 +537,7 @@ If you called whisperx with --highlight_words, this function can remove the unde
 		(subed-forward-subtitle-start-pos)
 		(delete-region (point) (point-max))
 		(subed-append-subtitle-list (reverse results))))
-;; Remove underlining from WhisperX VTT:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-retranscribe-a-section][Retranscribe a section:1]]
 (defvar sacha-whisperx-command "/home/sacha/bin/whisperx")
 ;;;###autoload
 (defun sacha-subed-whisper-retranscribe ()
@@ -588,9 +582,7 @@ If you called whisperx with --highlight_words, this function can remove the unde
 									(alist-get 'segments result))))
 				 t)))))
 
-;; Retranscribe a section:1 ends here
 
-;; [[file:../Sacha.org::#adjust-subtitles][Adjust subtitles:1]]
 ;;;###autoload
 (defun sacha-subed-move-succeeding-subtitles-based-on-mpv ()
   "Move current and succeeding subtitles so that current starts at MPV playing position."
@@ -610,9 +602,7 @@ If you called whisperx with --highlight_words, this function can remove the unde
 		 (subed-msecs-to-timestamp (elt (elt list pos) 1)))
 		(subed-mpv-jump-to-current-subtitle)
 		(subed-mpv-unpause)))
-;; Adjust subtitles:1 ends here
 
-;; [[file:../Sacha.org::#extract-part-of-a-video][Extract part of a video:1]]
 ;;;###autoload
 (defun sacha-subed-get-region-start-stop (beg end)
   (interactive "r")
@@ -719,9 +709,7 @@ If you called whisperx with --highlight_words, this function can remove the unde
       (message "%s" cmd)
       (if kill-only (kill-new cmd)
 				(shell-command cmd)))))
-;; Extract part of a video:1 ends here
 
-;; [[file:../Sacha.org::#hide-ids-and-times][Hide IDs and times:1]]
 (define-minor-mode sacha-subed-hide-nontext-minor-mode
   "Minor mode for hiding non-text stuff.")
 ;;;###autoload
@@ -771,9 +759,7 @@ If you called whisperx with --highlight_words, this function can remove the unde
 (advice-add 'subed-merge-with-previous :around #'sacha-ignore-read-only)
 (advice-add 'subed-regenerate-ids :around #'sacha-ignore-read-only)
 (advice-add 'subed-kill-subtitle :around #'sacha-ignore-read-only)
-;; Hide IDs and times:1 ends here
 
-;; [[file:../Sacha.org::#other-subtitle-code][Other subtitle code:1]]
 ;;;###autoload
 (defun sacha-subed-forward-word (&optional arg)
   "Skip timestamps."
@@ -806,9 +792,7 @@ If you called whisperx with --highlight_words, this function can remove the unde
             (setq end (point))
             (subed-jump-to-subtitle-end)
             (backward-word 1)))))
-;; Other subtitle code:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-simplify-inserting-audio-links][Simplify inserting audio links:1]]
 (defvar sacha-subed-audio-link-list nil)
 ;;;###autoload
 (defun sacha-subed-remove-audio-links (beg end)
@@ -874,9 +858,7 @@ If you called whisperx with --highlight_words, this function can remove the unde
     (goto-char beg)
     (while (re-search-forward "vtime:[0-9:]+ " end t)
       (replace-match ""))))
-;; Simplify inserting audio links:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-simplify-inserting-audio-links][Simplify inserting audio links:4]]
 ;;;###autoload
 (defun sacha-subed-insert-next-audio-link (&optional by-sentence)
   (interactive (list current-prefix-arg))
@@ -959,9 +941,7 @@ If you called whisperx with --highlight_words, this function can remove the unde
   (interactive)
   (dolist (cue sacha-subed-audio-link-list)
     (insert "- " (sacha-org-vtime-link cue) " " (elt cue 3) "\n")))
-;; Simplify inserting audio links:4 ends here
 
-;; [[file:../Sacha.org::#using-emacs-to-fix-automatically-generated-subtitle-timestamps][Using Emacs to fix automatically generated subtitle timestamps:1]]
 ;;;###autoload
 (defun sacha-subed-fix-timestamps ()
   "Change all ending timestamps to the start of the next subtitle."
@@ -971,9 +951,7 @@ If you called whisperx with --highlight_words, this function can remove the unde
     (while (subed-backward-subtitle-time-start)
       (subed-set-subtitle-time-stop timestamp)
       (setq timestamp (subed-subtitle-msecs-start)))))
-;; Using Emacs to fix automatically generated subtitle timestamps:1 ends here
 
-;; [[file:../Sacha.org::#word-level][Using word-level timing information when editing subtitles or captions in Emacs:3]]
 ;;;###autoload
 (defun subed-avy-set-up-actions ()
   (interactive)
@@ -985,9 +963,7 @@ If you called whisperx with --highlight_words, this function can remove the unde
 ;;;###autoload
 (defun sacha-subed-maybe-save-place ()
   (when buffer-file-name (save-place-local-mode 1)))
-;; Using word-level timing information when editing subtitles or captions in Emacs:3 ends here
 
-;; [[file:../Sacha.org::#whisperx][Using WhisperX to get word-level timestamps for audio editing with Emacs and subed-record:3]]
 ;;;###autoload
 (defun sacha-subed-word-tsv-from-whisperx-json (file)
 	(interactive "FJSON: ")
@@ -1023,9 +999,7 @@ If you called whisperx with --highlight_words, this function can remove the unde
 		 t
 		 'subed-tsv-mode)
 		(find-file filename)))
-;; Using WhisperX to get word-level timestamps for audio editing with Emacs and subed-record:3 ends here
 
-;; [[file:../Sacha.org::#whisperx][Using WhisperX to get word-level timestamps for audio editing with Emacs and subed-record:4]]
 ;;;###autoload
 (defun sacha-subed-load-word-data-from-whisperx-highlights (file)
 	"Return a list of word cues from FILE.
@@ -1047,9 +1021,7 @@ FILE should be a VTT or SRT file produced by whisperx with the
     (mapc (lambda (sub) (apply #'subed-append-subtitle nil (cdr sub)))
 					(sacha-subed-load-word-data-from-whisperx-highlights file))
 		(switch-to-buffer (current-buffer))))
-;; Using WhisperX to get word-level timestamps for audio editing with Emacs and subed-record:4 ends here
 
-;; [[file:../Sacha.org::#whisperx][Using WhisperX to get word-level timestamps for audio editing with Emacs and subed-record:5]]
 (defvar sacha-subed-merge-close-subtitles-threshold 500)
 ;;;###autoload
 (defun sacha-subed-merge-close-subtitles (threshold)
@@ -1064,9 +1036,7 @@ FILE should be a VTT or SRT file produced by whisperx with the
 			(if (and end next-start (< (- next-start end) threshold))
 					(subed-merge-with-next)
 				(or (subed-forward-subtitle-end) (goto-char (point-max)))))))
-;; Using WhisperX to get word-level timestamps for audio editing with Emacs and subed-record:5 ends here
 
-;; [[file:../Sacha.org::#sacha-subed-skim-starts][Testing subtitle start times by skimming the first second:1]]
 (defvar sacha-subed-skim-msecs 1000 "Number of milliseconds to play when skimming.")
 ;;;###autoload
 (defun sacha-subed-skim-starts ()
@@ -1086,9 +1056,7 @@ FILE should be a VTT or SRT file produced by whisperx with the
 				(subed-waveform-refresh))
 			(recenter)))
 	(subed-mpv-pause))
-;; Testing subtitle start times by skimming the first second:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-working-with-sections-defined-by-note-comments][Working with sections defined by NOTE comments:1]]
 ;;;###autoload
 (defun sacha-subed-group-sections (subtitles)
 	"Return a list of ((:comment ... :start-ms ... :stop-ms ... :subtitles ...) ...)."
@@ -1159,9 +1127,7 @@ The current section is defined by NOTE comments."
 			(push-mark start)
 			(goto-char end)
 			(activate-mark))))
-;; Working with sections defined by NOTE comments:1 ends here
 
-;; [[file:../Sacha.org::#split-up-oops-better][Split up oops better:3]]
 ;;;###autoload
 (defun sacha-subed-delete-oops (&optional skip-only)
 	(interactive (list current-prefix-arg))
@@ -1261,9 +1227,7 @@ The current section is defined by NOTE comments."
 
 
 
-;; Split up oops better:3 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-export-transcript-as-list][Export transcript as list:1]]
 (ert-deftest sacha-subed-org-format-by-speaker ()
   "Tests `sacha-subed-org-format-by-speaker'."
   (should
@@ -1328,9 +1292,7 @@ Speaker: text ...
 		(if (called-interactively-p 'any)
 				(insert s)
 			s)))
-;; Export transcript as list:1 ends here
 
-;; [[file:../Sacha.org::#subed-gaps][Removing gaps and merging subtitles:1]]
 ;;;###autoload
 (defun sacha-subed-remove-gaps (&optional threshold)
 	"Remove gaps between cues below threshold.
@@ -1371,9 +1333,7 @@ If threshold is 0, remove all gaps."
 			(unless (subed-forward-subtitle-start-pos)
 				(goto-char (point-max))))))
 
-;; Removing gaps and merging subtitles:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-save-a-tsv-txt-for-easy-uploading-to-gemini-notebook][Save a tsv.txt for easy uploading to Gemini Notebook:1]]
 ;;;###autoload
 (defun sacha-subed-convert-tsv-txt ()
   "Convert to tsv with a .txt extension."
@@ -1387,9 +1347,7 @@ If threshold is 0, remove all gaps."
 		(kill-new file)
 		(message "%s" file)
 		file))
-;; Save a tsv.txt for easy uploading to Gemini Notebook:1 ends here
 
-;; [[file:../Sacha.org::#editing-subtitles][Editing subtitles:1]]
 ;;;###autoload
 (defun sacha-subed-subtitle-set-text (text)
   (interactive "MNew text: ")
@@ -1470,7 +1428,6 @@ If threshold is 0, remove all gaps."
           ;; (t (sacha-subed-subtitle-set-text input))
           ))
        nil))))
-;; Editing subtitles:1 ends here
 
 (provide 'sacha-subed)
 ;;; sacha-subed.el ends here

@@ -1,6 +1,6 @@
 ;;; sacha-svg.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,28 +27,27 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Identifying paths
-;;   https://sachachua.com/dotemacs#svg-identifying-paths
+;;   <dotemacs:svg-identifying-paths>
 ;;
 ;; - Linking paths
-;;   https://sachachua.com/dotemacs#multimedia-images-svg-animating-svgs-linking-paths
+;;   <dotemacs:multimedia-images-svg-animating-svgs-linking-paths>
 ;;
 ;; - Sorting paths
-;;   https://sachachua.com/dotemacs#svg-sorting-paths
+;;   <dotemacs:svg-sorting-paths>
 ;;
 ;; - Animating paths in order
-;;   https://sachachua.com/dotemacs#svg-animating-paths-in-order
+;;   <dotemacs:svg-animating-paths-in-order>
 ;;
 ;; - Animate SVGs within Emacs itself
-;;   https://sachachua.com/dotemacs#multimedia-images-svg-animating-svgs-animate-svgs-within-emacs-itself
+;;   <dotemacs:multimedia-images-svg-animating-svgs-animate-svgs-within-emacs-itself>
 ;;
 ;; - RevealJS CSS animation of sketches
-;;   https://sachachua.com/dotemacs#reveal-js-sketch-animation
+;;   <dotemacs:reveal-js-sketch-animation>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#svg-identifying-paths][Identifying paths:1]]
 (defvar sacha-svg-auto-resize-timer nil)
 ;; based on image-mode
 ;;;###autoload
@@ -195,9 +194,7 @@ better to set Inkscape's Preferences - Input/Output - SVG output
 				 (when (> (elt box 2) x2) (setq x2 (elt box 2)))
 				 (when (> (elt box 3) y2) (setq y2 (elt box 3))))
 			 (list x1 y1 x2 y2)))))
-;; Identifying paths:1 ends here
 
-;; [[file:../Sacha.org::#svg-identifying-paths][Identifying paths:3]]
 ;;;###autoload
 (defun sacha-svg-display (buffer-name svg &optional highlight-id full-window selector)
 	"HIGHLIGHT-ID is a string ID or a node."
@@ -460,9 +457,7 @@ better to set Inkscape's Preferences - Input/Output - SVG output
 			(svg-print dom))))
 
 
-;; Identifying paths:3 ends here
 
-;; [[file:../Sacha.org::#multimedia-images-svg-animating-svgs-linking-paths][Linking paths:1]]
 ;;;###autoload
 (defun sacha-dom-closest (dom node tag)
 	(let ((current node))
@@ -634,9 +629,7 @@ Paths should have the title attribute."
 			(goto-char (point-min))
 			(switch-to-buffer (current-buffer)))))
 ;; (sacha-svg-link-paths (sacha-latest-file "~/sync/sketches"))
-;; Linking paths:1 ends here
 
-;; [[file:../Sacha.org::#svg-sorting-paths][Sorting paths:1]]
 ;;;###autoload
 (defun sacha-svg-reorder-paths (filename &optional ids output-filename)
 	"Sort paths in FILENAME."
@@ -714,9 +707,7 @@ Paths should have the title attribute."
 													(unless (string-match "g[0-9]+" (or (dom-attr path 'id) "g0"))
 														(dom-attr path 'id)))
 												(dom-by-tag dom 'path)))))
-;; Sorting paths:1 ends here
 
-;; [[file:../Sacha.org::#svg-animating-paths-in-order][Animating paths in order:1]]
 ;;;###autoload
 (defun sacha-animate-svg-paths (filename output-dir &optional elements clear-fn show-fn)
 	"Add one path at a time. Save the resulting SVGs to OUTPUT-DIR."
@@ -779,9 +770,7 @@ Paths should have the title attribute."
 		 (dom-set-attribute elem 'opacity "0"))
 	 (lambda (elem)
 		 (dom-set-attribute elem 'opacity "1.0"))))
-;; Animating paths in order:1 ends here
 
-;; [[file:../Sacha.org::#multimedia-images-svg-animating-svgs-animate-svgs-within-emacs-itself][Animate SVGs within Emacs itself:1]]
 (defvar-keymap sacha-svg-animation-keymap
 	"n" #'sacha-svg-animate-groups-in-emacs-next
 	"SPC" #'sacha-svg-animate-groups-in-emacs-next
@@ -844,9 +833,7 @@ Paths should have the title attribute."
 		(decf sacha-svg-animation-step)
 		(sacha-svg-animate-display-image)))
 
-;; Animate SVGs within Emacs itself:1 ends here
 
-;; [[file:../Sacha.org::revealjs-css-animation-code][revealjs-css-animation-code]]
 ;;;###autoload
 (defun sacha-reveal-svg-animation (slide)
 	(string-join
@@ -902,7 +889,6 @@ map-progression should be a list of lists with the following format:
 								(sacha-reveal-svg-highlight-different-colors slide)))
 			map-progression
 			"\n"))))
-;; revealjs-css-animation-code ends here
 
 (provide 'sacha-svg)
 ;;; sacha-svg.el ends here

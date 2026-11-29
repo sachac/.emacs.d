@@ -1,6 +1,6 @@
 ;;; sacha-git.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,22 +27,21 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Magit - nice git interface
-;;   https://sachachua.com/dotemacs#magit
+;;   <dotemacs:magit>
 ;;
 ;; - Finding repos with uncommitted changes
-;;   https://sachachua.com/dotemacs#coding-magit-nice-git-interface-finding-repos-with-uncommitted-changes
+;;   <dotemacs:coding-magit-nice-git-interface-finding-repos-with-uncommitted-changes>
 ;;
 ;; - Use difftastic
-;;   https://sachachua.com/dotemacs#coding-magit-nice-git-interface-use-difftastic
+;;   <dotemacs:coding-magit-nice-git-interface-use-difftastic>
 ;;
 ;; - Checking things out
-;;   https://sachachua.com/dotemacs#checking-things-out
+;;   <dotemacs:checking-things-out>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#magit][Magit - nice git interface:1]]
 (defvar sacha-magit-limit-to-directory nil "Limit magit status to a specific directory.")
 ;;;###autoload
 (defun sacha-magit-stage-all-and-commit (message)
@@ -62,9 +61,7 @@ so that it's still active even after you stage a change. Very experimental."
                           default-directory))))
     (setq sacha-magit-limit-to-directory directory)
     (magit-status directory))
-;; Magit - nice git interface:1 ends here
 
-;; [[file:../Sacha.org::#coding-magit-nice-git-interface-finding-repos-with-uncommitted-changes][Finding repos with uncommitted changes:1]]
 ;;;###autoload
 (defun sacha-git-find-unclean-repo (root-dir)
   "Find repo with modified files."
@@ -103,9 +100,7 @@ so that it's still active even after you stage a change. Very experimental."
 			(insert s)
 			(org-mode))
 		s))
-;; Finding repos with uncommitted changes:1 ends here
 
-;; [[file:../Sacha.org::#coding-magit-nice-git-interface-use-difftastic][Use difftastic:1]]
 ;;;###autoload
 (defun th/magit--with-difftastic (buffer command)
   "Run COMMAND with GIT_EXTERNAL_DIFF=difftastic then show result in BUFFER."
@@ -205,9 +200,7 @@ so that it's still active even after you stage a change. Very experimental."
    ("d" "Difftastic Diff (dwim)" th/magit-diff-with-difftastic)
 	 ("s" "Difftastic Show" th/magit-show-with-difftastic)])
 
-;; Use difftastic:1 ends here
 
-;; [[file:../Sacha.org::#checking-things-out][Checking things out:1]]
 (defvar sacha-git-clone-destination "~/vendor")
 ;;;###autoload
 (defun sacha-git-clone-clipboard-url ()
@@ -244,7 +237,6 @@ so that it's still active even after you stage a change. Very experimental."
                                          (dired project-dir))
                                      (user-error (format "%s\n%s" command output))))))
     (set-process-filter proc #'comint-output-filter)))
-;; Checking things out:1 ends here
 
 (provide 'sacha-git)
 ;;; sacha-git.el ends here

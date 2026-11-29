@@ -1,6 +1,6 @@
 ;;; sacha-dired.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,16 +27,15 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Mark today's files or other recent files
-;;   https://sachachua.com/dotemacs#navigation-dired-mark-today-s-files-or-other-recent-files
+;;   <dotemacs:navigation-dired-mark-today-s-files-or-other-recent-files>
 ;;
 ;; - Open files externally
-;;   https://sachachua.com/dotemacs#navigation-open-files-externally
+;;   <dotemacs:navigation-open-files-externally>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#navigation-dired-mark-today-s-files-or-other-recent-files][Mark today's files or other recent files:1]]
 ;;;###autoload
 (defun sacha-dired-mark-recent (days)
 "Mark files last modified at most (abs(DAYS)-1) days ago.
@@ -71,9 +70,7 @@ From https://mbork.pl/2026-05-18_Marking_today%e2%80%99s_files_in_Dired"
 	  (file-attributes (dired-get-filename t t))))
 	(not (looking-at-p dired-re-dot)))
    msg)))
-;; Mark today's files or other recent files:1 ends here
 
-;; [[file:../Sacha.org::#navigation-open-files-externally][Open files externally:1]]
 ;;;###autoload
 (defun dired-open-externally (&optional arg)
 "Open marked or current file in operating system's default application.
@@ -83,7 +80,6 @@ From oantolin's config."
 (dired-map-over-marks
  (embark-open-externally (dired-get-filename))
  arg))
-;; Open files externally:1 ends here
 
 (provide 'sacha-dired)
 ;;; sacha-dired.el ends here

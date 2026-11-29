@@ -1,6 +1,6 @@
 ;;; sacha-org-treemap.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Treemap visualization
-;;   https://sachachua.com/dotemacs#org-mode-diagrams-and-graphics-treemap-visualization
+;;   <dotemacs:org-mode-diagrams-and-graphics-treemap-visualization>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#org-mode-diagrams-and-graphics-treemap-visualization][Treemap visualization:1]]
 (defvar sacha-org-treemap-temp-file "~/Downloads/treemap.html") ; Firefox inside Snap can't access /tmp
 (defvar sacha-org-treemap-command "treemap" "Executable to generate a treemap.")
 
@@ -114,7 +113,6 @@
 				 nil
 				 sacha-org-treemap-command nil t t))
 			(browse-url (concat "file://" (expand-file-name sacha-org-treemap-temp-file))))))
-;; Treemap visualization:1 ends here
 
 (provide 'sacha-org-treemap)
 ;;; sacha-org-treemap.el ends here

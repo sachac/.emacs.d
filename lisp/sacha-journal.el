@@ -1,6 +1,6 @@
 ;;; sacha-journal.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,34 +27,33 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Update journal entry from paragraph
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-update-journal-entry-from-paragraph
+;;   <dotemacs:writing-and-editing-learning-french-update-journal-entry-from-paragraph>
 ;;
 ;; - Other speed commands
-;;   https://sachachua.com/dotemacs#org-mode-keyboard-shortcuts-other-speed-commands
+;;   <dotemacs:org-mode-keyboard-shortcuts-other-speed-commands>
 ;;
 ;; - Journal
-;;   https://sachachua.com/dotemacs#journal
+;;   <dotemacs:journal>
 ;;
 ;; - Working with journal entries
-;;   https://sachachua.com/dotemacs#working-with-journal-entries
+;;   <dotemacs:working-with-journal-entries>
 ;;
 ;; - Tagging journal entries
-;;   https://sachachua.com/dotemacs#tagging-journal-entries
+;;   <dotemacs:tagging-journal-entries>
 ;;
 ;; - Moments
-;;   https://sachachua.com/dotemacs#org-mode-journal-moments
+;;   <dotemacs:org-mode-journal-moments>
 ;;
 ;; - Slicing and dicing the journal entries
-;;   https://sachachua.com/dotemacs#org-mode-journal-slicing-and-dicing-the-journal-entries
+;;   <dotemacs:org-mode-journal-slicing-and-dicing-the-journal-entries>
 ;;
 ;; - Easily backfill my journal
-;;   https://sachachua.com/dotemacs#easily-backfill-sacha-journal
+;;   <dotemacs:easily-backfill-sacha-journal>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-update-journal-entry-from-paragraph][Update journal entry from paragraph:1]]
 ;;;###autoload
 (defun sacha-insert-journal-entries-for-french (date)
   "Insert entries starting DATE."
@@ -124,9 +123,7 @@
 							      (not (eobp)))
 		      (org-end-of-meta-data)
 		      (skip-syntax-forward " "))))
-;; Update journal entry from paragraph:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-keyboard-shortcuts-other-speed-commands][Other speed commands:5]]
 ;;;###autoload
 (defun sacha-org-mark-done-and-add-to-journal (&optional note category)
 (interactive (list (if current-prefix-arg
@@ -159,9 +156,7 @@
    (org-back-to-heading)
    (sacha-copy-observation))))
 
-;; Other speed commands:5 ends here
 
-;; [[file:../Sacha.org::#journal][Journal:1]]
 (defvar sacha-journal-category-map
   '(("Gross" . "Gross motor")
     ("Fine" . "Fine motor")
@@ -349,9 +344,7 @@
 		(sacha-json-request (concat sacha-journal-url "/" url))))
 ;;;###autoload
 (defun sacha-journal-get-entry (zid) (sacha-journal-get (format "api/entries/zid/%s" zid)))
-;; Journal:1 ends here
 
-;; [[file:../Sacha.org::helm-journal][helm-journal]]
 (defun sacha-json-request (url)
   (let ((json-object-type 'plist)
         (url-request-extra-headers (cons '("Content-Type" . "application/json") url-request-extra-headers)))
@@ -440,9 +433,7 @@
     (unless (file-exists-p filename)
       (copy-file sacha-sketch-large-template-file filename))
     (sacha-org-sketch-open filename)))
-;; helm-journal ends here
 
-;; [[file:../Sacha.org::#journal][Journal:3]]
 ;;;###autoload
 (defun sacha-journal-format-entry (type o)
   (cond
@@ -468,9 +459,7 @@
     ((eq type 'list-item-with-zid) "")
     ((eq type 'list-item) "")
     ((eq type 'text) " "))))
-;; Journal:3 ends here
 
-;; [[file:../Sacha.org::org-journal-link][org-journal-link]]
 ;;;###autoload
 (defun sacha-org-journal-open (id &optional arg)
   (browse-url (format "%s/zid/%s" sacha-journal-url id)))
@@ -497,9 +486,7 @@
 ;;;###autoload
 (defun sacha-org-journal-complete (&optional prefix)
   (cdr (assoc 'ZIDString (helm-comp-read "Entry: " 'sacha-helm-journal-search :volatile t))))
-;; org-journal-link ends here
 
-;; [[file:../Sacha.org::#journal][Journal:6]]
 ;;;###autoload
 (defun sacha-org-journal-summarize (from to &optional search category-map categories)
   (sacha-org-group-journal-entries (sacha-journal-get-entries from to search) category-map categories))
@@ -537,9 +524,7 @@
                 category-map categories)
                include)))
     (if (called-interactively-p 'any) (insert list) list)))
-;; Journal:6 ends here
 
-;; [[file:../Sacha.org::#journal][Journal:7]]
 ;;;###autoload
 (defun sacha-read-journal-category ()
   (completing-read "Category: " sacha-journal-categories))
@@ -566,9 +551,7 @@
   (interactive)
   (sacha-send-intent "com.sachachua.journal.export" '(("a" . "b"))))
 
-;; Journal:7 ends here
 
-;; [[file:../Sacha.org::#journal][Journal:9]]
 ;;;###autoload
 (defun sacha-prompt-for-uncategorized-entries ()
   (interactive)
@@ -583,9 +566,7 @@
         (if (string= category ".")
             (setq done t)
           (sacha-update-journal-entry (assoc-default "Note" x nil "") text category))))))
-;; Journal:9 ends here
 
-;; [[file:../Sacha.org::#working-with-journal-entries][Working with journal entries:1]]
 ;;;###autoload
 (defun sacha-journal-insert-matching-entries (from to match)
   (interactive (list (org-read-date "From: ") (org-read-date "To: ") (read-string "Match: ")))
@@ -653,9 +634,7 @@
 	 (format "https://journal.sachachua.com/day/%s"
 					 (format-time-string "%Y-%m-%d"
 															 (sacha-filename-timestamp (buffer-file-name))))))
-;; Working with journal entries:1 ends here
 
-;; [[file:../Sacha.org::#tagging-journal-entries][Tagging journal entries:1]]
 ;;;###autoload
 (defun sacha-journal-list-toggle-monthly-highlight ()
 	(interactive)
@@ -704,16 +683,12 @@
 						 (replace-regexp-in-string "\n" " " (sacha-journal-other row)))))
 				 (sacha-journal-get-entries start end filter)))
 	(sacha-journal-list-mode))
-;; Tagging journal entries:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-journal-moments][Moments:1]]
 ;;;###autoload
 (defun sacha-journal-moments (date)
 	(interactive (list (org-read-date "Start: ")))
 	(sacha-journal-post (concat "Moments starting " date " #moment") :Date (concat date " 23:00") :Category "Thoughts"))
-;; Moments:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-journal-slicing-and-dicing-the-journal-entries][Slicing and dicing the journal entries:1]]
 ;;;###autoload
 (defun sacha-journal-filter-by-category (category list)
 	(reverse (seq-filter (lambda (o) (string= (sacha-journal-category o) "Eating"))
@@ -762,9 +737,7 @@
 						'string<
 						:key #'car)
 					 "\n"))
-;; Slicing and dicing the journal entries:1 ends here
 
-;; [[file:../Sacha.org::#easily-backfill-sacha-journal][Easily backfill my journal:1]]
 ;;;###autoload
 (defun sacha-draw-journal-entry (date)
   "Creates a blank journal entry for DATE and brings up the log."
@@ -825,7 +798,6 @@
        missing-dates)
       (widget-setup)
       (widget-minor-mode))))
-;; Easily backfill my journal:1 ends here
 
 (provide 'sacha-journal)
 ;;; sacha-journal.el ends here

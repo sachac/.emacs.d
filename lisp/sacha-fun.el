@@ -1,6 +1,6 @@
 ;;; sacha-fun.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -26,26 +26,27 @@
 ;;
 ;; Related EmacsConfig sections:
 ;;
-;; - Building a today-I-learned habit, and displaying the documentation for random Emacs commands
-;;   https://sachachua.com/dotemacs#building-a-today-i-learned-habit-and-displaying-the-documentation-for-random-emacs-commands
+;; - Building a today-I-learned habit, and displaying the documentation for
+;;   random Emacs commands
+;;   <dotemacs:building-a-today-i-learned-habit-and-displaying-the-documentation-for-random-emacs-commands>
 ;;
 ;; - Shuffling lines
-;;   https://sachachua.com/dotemacs#shuffling-lines
+;;   <dotemacs:shuffling-lines>
 ;;
-;; - Controlling my stream audio from Emacs: background music, typing sounds, and push to talk
-;;   https://sachachua.com/dotemacs#controlling-sacha-stream-audio-from-emacs-background-music-typing-sounds-and-push-to-talk
+;; - Controlling my stream audio from Emacs: background music, typing
+;;   sounds, and push to talk
+;;   <dotemacs:controlling-sacha-stream-audio-from-emacs-background-music-typing-sounds-and-push-to-talk>
 ;;
 ;; - Stardew Valley
-;;   https://sachachua.com/dotemacs#miscellaneous-stardew-valley
+;;   <dotemacs:miscellaneous-stardew-valley>
 ;;
 ;; - Diagrams
-;;   https://sachachua.com/dotemacs#diagrams
+;;   <dotemacs:diagrams>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#building-a-today-i-learned-habit-and-displaying-the-documentation-for-random-emacs-commands][Building a today-I-learned habit, and displaying the documentation for random Emacs commands:1]]
 ;;;###autoload
 (defun sacha-describe-random-interactive-function ()
 (interactive)
@@ -59,9 +60,7 @@
 		(null (get s 'byte-obsolete-info)))
        (setq result (cons s result)))))
   (describe-function (elt result (random (length result))))))
-;; Building a today-I-learned habit, and displaying the documentation for random Emacs commands:1 ends here
 
-;; [[file:../Sacha.org::#shuffling-lines][Shuffling lines:1]]
 ;;;###autoload
 (defun sacha-shuffle-lines-in-region (beg end)
 "Randomize the order of lines from BEG to END."
@@ -69,17 +68,13 @@
 (let ((list (split-string (buffer-substring beg end) "[\r\n]+")))
   (delete-region beg end)
   (insert (string-join (seq-sort-by (lambda (_) (random)) #'<= list) "\n"))))
-;; Shuffling lines:1 ends here
 
-;; [[file:../Sacha.org::#controlling-sacha-stream-audio-from-emacs-background-music-typing-sounds-and-push-to-talk][Controlling my stream audio from Emacs: background music, typing sounds, and push to talk:3]]
 ;;;###autoload
 (defun sacha-selectric-type-sound ()
   "Make the sound of typing."
   ;; Someday, randomize this or something
   (selectric-make-sound (expand-file-name "selectric-move.wav" selectric-files-path)))
-;; Controlling my stream audio from Emacs: background music, typing sounds, and push to talk:3 ends here
 
-;; [[file:../Sacha.org::#miscellaneous-stardew-valley][Stardew Valley:1]]
 ;;;###autoload
 (defun sacha-stardew-install-mod (file)
 	(interactive (list (read-file-name "Zip: " "~/Downloads/")))
@@ -96,9 +91,7 @@
 (defun sacha-stardew-install-latest-mod ()
 	(interactive)
 	(sacha-stardew-install-mod (sacha-latest-file "~/Downloads")))
-;; Stardew Valley:1 ends here
 
-;; [[file:../Sacha.org::#diagrams][Diagrams:1]]
 ;; Start of cubing code
 (defun sacha-cubing-pos (size n i)
 	(list
@@ -272,7 +265,6 @@ Ex: (sacha-cubing-last-layer-with-sides \"ORRBOOGGGRBB\" \"YYYYYYYYY\" '((3 1 t)
 			(svg-print svg)
 			(buffer-string))))
 ;; end of cubing code
-;; Diagrams:1 ends here
 
 (provide 'sacha-fun)
 ;;; sacha-fun.el ends here

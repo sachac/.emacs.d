@@ -1,6 +1,6 @@
 ;;; sacha-similar.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,28 +27,27 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Vector search
-;;   https://sachachua.com/dotemacs#org-mode-vector-search
+;;   <dotemacs:org-mode-vector-search>
 ;;
 ;; - Indexing-related code
-;;   https://sachachua.com/dotemacs#org-mode-vector-search-indexing-related-code
+;;   <dotemacs:org-mode-vector-search-indexing-related-code>
 ;;
 ;; - Consult-based interface for searching blog posts
-;;   https://sachachua.com/dotemacs#org-mode-vector-search-consult-based-interface-for-searching-blog-posts
+;;   <dotemacs:org-mode-vector-search-consult-based-interface-for-searching-blog-posts>
 ;;
 ;; - Handle sketches too
-;;   https://sachachua.com/dotemacs#org-mode-vector-search-consult-based-interface-for-searching-blog-posts-handle-sketches-too
+;;   <dotemacs:org-mode-vector-search-consult-based-interface-for-searching-blog-posts-handle-sketches-too>
 ;;
 ;; - Multiple sources
-;;   https://sachachua.com/dotemacs#org-mode-vector-search-consult-based-interface-for-searching-blog-posts-multiple-sources
+;;   <dotemacs:org-mode-vector-search-consult-based-interface-for-searching-blog-posts-multiple-sources>
 ;;
 ;; - emacs-rag-search?
-;;   https://sachachua.com/dotemacs#org-mode-vector-search-emacs-rag-search
+;;   <dotemacs:org-mode-vector-search-emacs-rag-search>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#org-mode-vector-search][Vector search:2]]
 ;;;###autoload
 (defun sacha-org-db-v3-to-emacs-rag-search (query &optional limit filename-pattern)
   "Search org-db-v3 and transform the data to look like emacs-rag-search's output."
@@ -68,9 +67,7 @@
                             :as #'json-read))
            :key (lambda (o) (alist-get 'similarity_score o))
            :reverse t)))
-;; Vector search:2 ends here
 
-;; [[file:../Sacha.org::#org-mode-vector-search-indexing-related-code][Indexing-related code:3]]
 ;; Based on org-db-v3-reindex-database
 ;;;###autoload
 (defun sacha-org-db-v3-remove-missing-files ()
@@ -111,9 +108,7 @@ Skips remote Tramp files."
                 )))
     :else (lambda (error)
             (message "Error fetching file list: %s" (plz-error-message error)))))
-;; Indexing-related code:3 ends here
 
-;; [[file:../Sacha.org::sacha-blog-similar-link][sacha-blog-similar-link]]
 ;;;###autoload
 (defun sacha-blog-similar-link (link)
   "Vector-search blog posts using `emacs-rag-search' and insert a link.
@@ -188,9 +183,7 @@ Returns a list of cons cells (DISPLAY-STRING . PLIST)."
                (lambda (a b) (string= (alist-get 'source_path a)
                                       (alist-get 'source_path b)))))))
 
-;; sacha-blog-similar-link ends here
 
-;; [[file:../Sacha.org::sacha-org-db-v3-index-recent-sketches][sacha-org-db-v3-index-recent-sketches]]
 ;;;###autoload
 (defun sacha-org-db-v3-index-recent-sketches (after)
   (interactive (list
@@ -201,9 +194,7 @@ Returns a list of cons cells (DISPLAY-STRING . PLIST)."
           (seq-remove
            (lambda (o) (string> after (file-name-base o)))
            (directory-files "~/sync/sketches" t "\\.txt$"))))
-;; sacha-org-db-v3-index-recent-sketches ends here
 
-;; [[file:../Sacha.org::org-db-v3-sketches][org-db-v3-sketches]]
 ;;;###autoload
 (defun sacha-org-db-v3-sketch--collection (input)
   "Perform the RAG search and format the results for Consult.
@@ -264,9 +255,7 @@ HIDE-INITIAL means hide the initial query, which is handy if the query is very l
   (when (and (listp link) (alist-get 'source_path link))
     (setq link (sacha-image-filename (file-name-base link))))
   (insert (org-link-make-string (concat "sketchLink:" link) (file-name-base link))))
-;; org-db-v3-sketches ends here
 
-;; [[file:../Sacha.org::sacha-consult-similar][sacha-consult-similar]]
 (with-eval-after-load 'consult
 (defvar sacha-consult-source-similar-sketches
     (list :name "Sketches"
@@ -307,9 +296,7 @@ HIDE-INITIAL means hide the initial query, which is handy if the query is very l
   (mapc #'org-db-v3-index-file-async
         (sacha-blog-org-files-except-reviews after))
   (sacha-org-db-v3-index-recent-sketches after))
-;; sacha-consult-similar ends here
 
-;; [[file:../Sacha.org::#org-mode-vector-search-emacs-rag-search][emacs-rag-search?:2]]
 ;;;###autoload
 (defun sacha-emacs-rag-search (query limit)
   (assoc-default 'results
@@ -349,7 +336,6 @@ Start with LIMIT results and keep only unique blog posts."
           (sacha-blog-post-info-for-url (alist-get 'source_path o) blog-posts)
           nil)))
      results)))
-;; emacs-rag-search?:2 ends here
 
 (provide 'sacha-similar)
 ;;; sacha-similar.el ends here

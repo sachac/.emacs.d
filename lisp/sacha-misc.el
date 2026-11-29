@@ -1,6 +1,6 @@
 ;;; sacha-misc.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -26,71 +26,75 @@
 ;;
 ;; Related EmacsConfig sections:
 ;;
-;; - Using Embark and qrencode to show a QR code for the Org Mode link at point
-;;   https://sachachua.com/dotemacs#embark-qr
+;; - Using Embark and qrencode to show a QR code for the Org Mode link at
+;;   point
+;;   <dotemacs:embark-qr>
 ;;
 ;; - Cargo-culted stuff
-;;   https://sachachua.com/dotemacs#cargo-culted-stuff
+;;   <dotemacs:cargo-culted-stuff>
+;;
+;; - Allow focusing on side windows
+;;   <dotemacs:navigation>
 ;;
 ;; - Copy and append string
-;;   https://sachachua.com/dotemacs#navigation-copy-and-append-string
+;;   <dotemacs:navigation-copy-and-append-string>
 ;;
 ;; - Emacs PDF View: Replace current page with file using PDFtk
-;;   https://sachachua.com/dotemacs#navigation-pdf-view-emacs-pdf-view-replace-current-page-with-file-using-pdftk
+;;   <dotemacs:navigation-pdf-view-emacs-pdf-view-replace-current-page-with-file-using-pdftk>
 ;;
-;; - Copy text from current PDFview page in other window
-;;   https://sachachua.com/dotemacs#pdf-copy
+;; - TOBLOG Copy text from current PDFview page in other window
+;;   <dotemacs:pdf-copy>
 ;;
 ;; - Replace with latest download
-;;   https://sachachua.com/dotemacs#navigation-downloaded-files-replace-with-latest-download
+;;   <dotemacs:navigation-downloaded-files-replace-with-latest-download>
 ;;
 ;; - C-g improvement
-;;   https://sachachua.com/dotemacs#navigation-c-g-improvement
+;;   <dotemacs:navigation-c-g-improvement>
 ;;
 ;; - Writing and editing
-;;   https://sachachua.com/dotemacs#writing-and-editing
+;;   <dotemacs:writing-and-editing>
 ;;
 ;; - Check for capitalization
-;;   https://sachachua.com/dotemacs#writing-and-editing-check-for-capitalization
+;;   <dotemacs:writing-and-editing-check-for-capitalization>
 ;;
-;; - Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document
+;; - Emacs Lisp and NodeJS: Getting the bolded words from a section of a
+;;   Google Document
+;;   <dotemacs:writing-and-editing-learning-french-emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document>
 ;;
 ;; - Formatting the subtitles into Org Mode subtrees
-;;   https://sachachua.com/dotemacs#formatting-the-subtitles-into-org-mode-subtrees
+;;   <dotemacs:formatting-the-subtitles-into-org-mode-subtrees>
 ;;
 ;; - Expand
-;;   https://sachachua.com/dotemacs#expand
+;;   <dotemacs:expand>
 ;;
 ;; - Save frame reference
-;;   https://sachachua.com/dotemacs#writing-and-editing-speech-recognition-save-frame-reference
+;;   <dotemacs:writing-and-editing-speech-recognition-save-frame-reference>
 ;;
 ;; - Web development
-;;   https://sachachua.com/dotemacs#web-development
+;;   <dotemacs:web-development>
 ;;
 ;; - Alignment
-;;   https://sachachua.com/dotemacs#alignment
+;;   <dotemacs:alignment>
 ;;
 ;; - Emacs Lisp
-;;   https://sachachua.com/dotemacs#emacs-lisp
+;;   <dotemacs:emacs-lisp>
 ;;
 ;; - Other useful functions
-;;   https://sachachua.com/dotemacs#coding-emacs-lisp-other-useful-functions
+;;   <dotemacs:coding-emacs-lisp-other-useful-functions>
 ;;
 ;; - Emacs and my phone
-;;   https://sachachua.com/dotemacs#on-sacha-phone
+;;   <dotemacs:on-sacha-phone>
 ;;
 ;; - Turn off display-line-number-mode for images
-;;   https://sachachua.com/dotemacs#streaming-turn-off-display-line-number-mode-for-images
+;;   <dotemacs:streaming-turn-off-display-line-number-mode-for-images>
 ;;
 ;; - Laser pointer
-;;   https://sachachua.com/dotemacs#streaming-and-videos-laser-pointer
+;;   <dotemacs:streaming-and-videos-laser-pointer>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#embark-qr][Using Embark and qrencode to show a QR code for the Org Mode link at point:1]]
 ;;;###autoload
 (defun sacha-org-link-qr (url)
 	"Display a QR code for URL in a buffer."
@@ -98,18 +102,24 @@
 		(if (> (frame-width) 80)
 				(display-buffer-in-side-window buf '((side . right)))
 			(display-buffer buf))))
-;; Using Embark and qrencode to show a QR code for the Org Mode link at point:1 ends here
 
-;; [[file:../Sacha.org::#cargo-culted-stuff][Cargo-culted stuff:1]]
 ;;;###autoload
 (defun sacha-store-action-key+cmd (cmd)
   (setq keycast--this-command-keys (this-single-command-keys) keycast--this-command cmd))
 ;;;###autoload
 (defun sacha-force-keycast-update (&rest _)
   (force-mode-line-update t))
-;; Cargo-culted stuff:1 ends here
 
-;; [[file:../Sacha.org::#navigation-copy-and-append-string][Copy and append string:1]]
+;;;###autoload
+(defun sacha-promote-side-window (&optional window &rest _)
+  "Convert a side window into a regular window before `delete-other-windows'."
+	(interactive)
+	(setq window (or window (selected-window)))
+	(when (window-parameter win 'window-side)
+    (dolist (param '(window-side window-slot))
+      (set-window-parameter window param nil))
+    (set-window-dedicated-p window nil)))
+
 (defvar sacha-copy-append-string nil "String to append when copying.")
 ;;;###autoload
 (defun sacha-copy-and-append (beg end append)
@@ -122,9 +132,7 @@
 	(when append
 		(setq sacha-copy-append-string append))
 	(kill-new (concat (buffer-substring beg end) append)))
-;; Copy and append string:1 ends here
 
-;; [[file:../Sacha.org::#navigation-pdf-view-emacs-pdf-view-replace-current-page-with-file-using-pdftk][Emacs PDF View: Replace current page with file using PDFtk:1]]
 
 
 (declare-function pdf-view-current-page "pdf-view")
@@ -160,9 +168,7 @@ Requires pdftk."
 							      "output"
 							      temp-file)))))
 	      (rename-file temp-file (buffer-file-name) t)))
-;; Emacs PDF View: Replace current page with file using PDFtk:1 ends here
 
-;; [[file:../Sacha.org::#pdf-copy][Copy text from current PDFview page in other window:1]]
 ;;;###autoload
 (defun sacha-pdf-view-insert-current-page-text ()
 	(interactive)
@@ -177,9 +183,7 @@ Requires pdftk."
 																		 (list 0 0 1 1)))
 						 (throw 'found text))))))
 		(when text (save-excursion (insert text)))))
-;; Copy text from current PDFview page in other window:1 ends here
 
-;; [[file:../Sacha.org::#navigation-downloaded-files-replace-with-latest-download][Replace with latest download:1]]
 ;;;###autoload
 (defun sacha-replace-with-latest-download (&optional file)
 	"Replace file contents with latest download."
@@ -213,9 +217,7 @@ Requires pdftk."
 	(erase-buffer)
 	(yank)
 	(save-buffer))
-;; Replace with latest download:1 ends here
 
-;; [[file:../Sacha.org::#navigation-c-g-improvement][C-g improvement:1]]
 ;;;###autoload
 (defun prot/keyboard-quit-dwim ()
   "Do-What-I-Mean behaviour for a general `keyboard-quit'.
@@ -242,9 +244,7 @@ The DWIM behaviour of this command is as follows:
     (keyboard-quit))))
 
 (define-key global-map (kbd "C-g") #'prot/keyboard-quit-dwim)
-;; C-g improvement:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing][Writing and editing:3]]
 ;;;###autoload
 (defmacro sacha-inserter (string)
   "Command that inserts given STRING.
@@ -270,9 +270,7 @@ From oantolin."
 	(cond
 	 ((derived-mode-p 'dired-mode) (dired-copy-filename-as-kill 0))
 	 (t (kill-new (buffer-file-name)))))
-;; Writing and editing:3 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-check-for-capitalization][Check for capitalization:1]]
 ;;;###autoload
 (defun sacha-query-capitalize ()
 "Capitalize the first letter of sentences interactively."
@@ -287,9 +285,7 @@ From oantolin."
 					      (when (save-match-data (y-or-n-p "Capitalize?"))
 						      (replace-match (upcase (match-string 2)) t t nil 2)))
 			      (delete-overlay overlay)))))
-;; Check for capitalization:1 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document][Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document:5]]
 ;;;###autoload
 (defun sacha-split-string-keep-delimiters (string delimiter)
   (when string
@@ -311,9 +307,7 @@ From oantolin."
 	  ", \\| que \\| qui \\| qu'ils? \\| qu'elles? \\| qu'on "
 	  )
  )))
-;; Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document:5 ends here
 
-;; [[file:../Sacha.org::#formatting-the-subtitles-into-org-mode-subtrees][Formatting the subtitles into Org Mode subtrees:2]]
 ;;;###autoload
 (defun sacha-file-start-time (filename &optional base-date)
 "Return the local time based on FILENAME."
@@ -360,9 +354,7 @@ From oantolin."
 (should
  (time-equal-p (sacha-file-start-time "Sunday at 12-49.txt")
 	       (org-read-date t t "-sun 12:49"))))
-;; Formatting the subtitles into Org Mode subtrees:2 ends here
 
-;; [[file:../Sacha.org::#expand][Expand:4]]
 (defun sacha-he-subst-suffix-overlap (ins rem)
 "The longest suffix of the string INS that is a prefix of REM.
 This is intended to be used when INS is a newly inserted string and REM is the
@@ -374,9 +366,7 @@ From https://code.tecosaur.net/tec/emacs-config/commit/1e6e64991e"
 	      (not (eq t (compare-strings ins (- len) nil rem 0 len))))
     (setq len (1- len)))
   len))
-;; Expand:4 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-speech-recognition-save-frame-reference][Save frame reference:1]]
 (defvar sacha-vad-asr-process)
   (defvar sacha-active-frame nil
   "The current non-emacsclient frame.")
@@ -439,9 +429,7 @@ From https://code.tecosaur.net/tec/emacs-config/commit/1e6e64991e"
   		(with-selected-frame sacha-active-frame
   			(with-current-buffer (window-buffer (frame-selected-window sacha-active-frame))
   				(call-interactively 'sacha-whisper-run-with-pending-indicator)))))
-;; Save frame reference:1 ends here
 
-;; [[file:../Sacha.org::#web-development][Web development:3]]
 (defvar sacha-copy-append "" "String to append.")
 ;;;###autoload
 (defun sacha-copy-and-append (beg end string)
@@ -463,38 +451,28 @@ From https://code.tecosaur.net/tec/emacs-config/commit/1e6e64991e"
 											 sacha-copy-append)))
 	(setq sacha-copy-append string)
 	(spookfox-eval-js-in-active-tab (concat (buffer-substring beg end) string) t))
-;; Web development:3 ends here
 
-;; [[file:../Sacha.org::#web-development][Web development:4]]
 ;;;###autoload
 (defun sacha-replace-buffer-with-clipboard ()
 	(interactive)
 	(erase-buffer)
 	(insert (car kill-ring)))
-;; Web development:4 ends here
 
-;; [[file:../Sacha.org::#alignment][Alignment:1]]
 ;;;###autoload
 (defun sacha-align-non-space (beg end)
 "Align non-space columns in region BEG END."
 (interactive "r")
 (align-regexp beg end "\\(\\s-*\\)\\S-+" 1 1 t))
-;; Alignment:1 ends here
 
-;; [[file:../Sacha.org::#emacs-lisp][Emacs Lisp:3]]
 ;;;###autoload
 (defun sacha-set-sentence-end-double-space ()
 	(setq-local sentence-end-double-space t))
-;; Emacs Lisp:3 ends here
 
-;; [[file:../Sacha.org::#coding-emacs-lisp-other-useful-functions][Other useful functions:1]]
 ;;;###autoload
 (defun sacha-weekly-average (count start end)
   "Report weekly average for COUNT from START to END."
   (/ (* 7.0 count) (days-between end start)))
-;; Other useful functions:1 ends here
 
-;; [[file:../Sacha.org::#on-sacha-phone][Emacs and my phone:2]]
 ;;;###autoload
 (defun sacha-format-intent (intent &optional params)
   "Return a command string for sending INTENT with PARAMS.
@@ -519,16 +497,12 @@ From https://code.tecosaur.net/tec/emacs-config/commit/1e6e64991e"
         (shell-command command)
       (shell-command (format "ssh phone %s" (shell-quote-argument command))))))
 
-;; Emacs and my phone:2 ends here
 
-;; [[file:../Sacha.org::#streaming-turn-off-display-line-number-mode-for-images][Turn off display-line-number-mode for images:1]]
 ;;;###autoload
 (defun sacha-disable-display-line-number-mode ()
 	"Disable `display-line-number-mode'."
 	(display-line-numbers-mode -1))
-;; Turn off display-line-number-mode for images:1 ends here
 
-;; [[file:../Sacha.org::#streaming-and-videos-laser-pointer][Laser pointer:1]]
 (defvar sacha-highlight-pointer-process nil
 	"Process for highlight-pointer.")
 (defvar sacha-highlight-pointer-command '("highlight-pointer"
@@ -546,7 +520,6 @@ From https://code.tecosaur.net/tec/emacs-config/commit/1e6e64991e"
 						 :name "highlight-pointer"
 						 :command sacha-highlight-pointer-command))
 		(kill-process sacha-highlight-pointer-process)))
-;; Laser pointer:1 ends here
 
 (provide 'sacha-misc)
 ;;; sacha-misc.el ends here

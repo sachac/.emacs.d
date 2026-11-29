@@ -1,6 +1,6 @@
 ;;; sacha-youtube.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Replace YouTube captions from Emacs Lisp
-;;   https://sachachua.com/dotemacs#streaming-and-videos-replace-youtube-captions-from-emacs-lisp
+;;   <dotemacs:streaming-and-videos-replace-youtube-captions-from-emacs-lisp>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#streaming-and-videos-replace-youtube-captions-from-emacs-lisp][Replace YouTube captions from Emacs Lisp:2]]
 ;;;###autoload
 (defun sacha-youtube-replace-captions (url language vtt-file)
   "Replace captions for URL in LANGUAGE with VTT-FILE."
@@ -109,7 +108,6 @@
 													(when (re-search-forward "^Language: \\(.+\\)\n" (or (save-excursion (re-search-forward "\n\n" nil t))
 																																							 (point-max)))
 														(match-string 1)))))))
-;; Replace YouTube captions from Emacs Lisp:2 ends here
 
 (provide 'sacha-youtube)
 ;;; sacha-youtube.el ends here

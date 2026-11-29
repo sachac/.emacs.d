@@ -4,26 +4,19 @@
 (add-to-list 'load-path "/usr/local/share/emacs/site-lisp")
 (setq use-package-always-ensure t)
 
-;; [[file:Sacha.org::#starting-up][Starting up:2]]
 (use-package memoize)
-;; Starting up:2 ends here
 
-;; [[file:Sacha.org::#add-package-sources][Add package sources:1]]
 (unless (assoc-default "melpa" package-archives)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t))
 (unless (assoc-default "nongnu" package-archives)
 (add-to-list 'package-archives '("nongnu" . "https://elpa.nongnu.org/nongnu/") t))
-;; Add package sources:1 ends here
 
-;; [[file:Sacha.org::#about-this-file-emacs-initialization-review-packages-when-upgrading][Review packages when upgrading:1]]
 (setq package-review-policy t
       package-review-diff-command '("git" "diff" "--no-index" "--color=never" "--diff-filter=d"))
 (add-to-list 'display-buffer-alist
 	     '("\\`\\*Package Review Diff:"
 	       (display-buffer-full-frame)))
-;; Review packages when upgrading:1 ends here
 
-;; [[file:Sacha.org::package-setup][package-setup]]
 (add-to-list 'load-path "~/elisp")
 (setq use-package-verbose t)
 (setq use-package-always-ensure t)
@@ -32,38 +25,28 @@
 (use-package quelpa-use-package)
 (quelpa-use-package-activate-advice)
 (setq load-prefer-newer t)
-;; package-setup ends here
 
-;; [[file:Sacha.org::#personal-information][Personal information:1]]
 (setq user-full-name "Sacha Chua"
     user-mail-address "sacha@sachachua.com")
-;; Personal information:1 ends here
 
-;; [[file:Sacha.org::system-info][system-info]]
 (defvar sacha-laptop-p (or (equal (system-name) "sacha-x230") (equal (system-name) "sacha-p52")))
 (defvar sacha-server-p (and (equal (system-name) "localhost") (equal user-login-name "sacha")))
 (defvar sacha-phone-p (not (null (getenv "ANDROID_ROOT")))
   "If non-nil, GNU Emacs is running on Termux.")
 (when sacha-phone-p (setq gnutls-algorithm-priority "NORMAL:-VERS-TLS1.3"))
 (global-auto-revert-mode)  ; simplifies syncing
-;; system-info ends here
 
-;; [[file:Sacha.org::#backups][Backups:1]]
 (setq backup-directory-alist
 			      '(("\\.env$" . nil)
 				      ("." . "~/.config/emacs/backups")))
 (with-eval-after-load 'tramp
 	(setq tramp-backup-directory-alist nil))
-;; Backups:1 ends here
 
-;; [[file:Sacha.org::#backups][Backups:2]]
 (setq delete-old-versions -1)
 (setq version-control t)
 (setq vc-make-backup-files t)
 (setq auto-save-file-name-transforms '((".*" "~/.config/emacs/auto-save-list/" t)))
-;; Backups:2 ends here
 
-;; [[file:Sacha.org::#about-this-file-backups-obscure-emacs-package-appreciation-backup-walker][Obscure Emacs package appreciation: backup-walker:1]]
 (setq backup-directory-alist '(("\\.env$" . nil)
 															 ("." . "~/.config/emacs/backups")))
 (with-eval-after-load 'tramp
@@ -71,16 +54,12 @@
 (setq delete-old-versions -1)
 (setq version-control t)
 (setq auto-save-file-name-transforms '((".*" "~/.config/emacs/auto-save-list/" t)))
-;; Obscure Emacs package appreciation: backup-walker:1 ends here
 
-;; [[file:Sacha.org::#about-this-file-backups-obscure-emacs-package-appreciation-backup-walker][Obscure Emacs package appreciation: backup-walker:2]]
 (use-package backup-walker
 	:vc (:url "https://github.com/sachac/backup-walker")
 				      :load-path "~/vendor/backup-walker"
 	:commands backup-walker-start)
-;; Obscure Emacs package appreciation: backup-walker:2 ends here
 
-;; [[file:Sacha.org::#history][History:1]]
 (setq savehist-file "~/.config/emacs/savehist")
 (savehist-mode 1)
 (setq history-length t)
@@ -96,35 +75,21 @@
 	  (setq kill-ring
 		(mapcar #'substring-no-properties
 			(cl-remove-if-not #'stringp kill-ring)))))
-;; History:1 ends here
 
-;; [[file:Sacha.org::#windows-configuration][Disabling the toolbar:1]]
 (tool-bar-mode -1)
-;; Disabling the toolbar:1 ends here
 
-;; [[file:Sacha.org::#change-yes-or-no-to-y-or-n][Change "yes or no" to "y or n":1]]
 (setopt use-short-answers t)
-;; Change "yes or no" to "y or n":1 ends here
 
-;; [[file:Sacha.org::#minibuffer-editing-more-space][Minibuffer editing - more space!:1]]
 (use-package miniedit
   :commands minibuffer-edit
   :init (miniedit-install))
-;; Minibuffer editing - more space!:1 ends here
 
-;; [[file:Sacha.org::#killing-text][Killing text:1]]
-  (setq kill-ring-max 1000)
-;; Killing text:1 ends here
+(setq kill-ring-max 1000)
 
-;; [[file:Sacha.org::#killing-text][Killing text:4]]
 (keymap-global-set "M-w" #'sacha-copy-symbol-if-region-is-inactive)
-;; Killing text:4 ends here
 
-;; [[file:Sacha.org::#keybindings][Keybindings:1]]
 (repeat-mode 1)
-;; Keybindings:1 ends here
 
-;; [[file:Sacha.org::#embark][Embark:1]]
 (use-package embark
 :after org
 :load-path "~/vendor/embark"
@@ -204,9 +169,7 @@
 (with-eval-after-load 'embark-org
 (define-key embark-org-src-block-map
 						      "i" #'sacha-org-fix-block-indentation))
-;; Embark:1 ends here
 
-;; [[file:Sacha.org::#embark][Embark:2]]
   (defun sacha-embark-on-last-message (arg)
     "Act on the last message displayed in the echo area.
 From https://github.com/oantolin/emacs-config"
@@ -219,22 +182,16 @@ From https://github.com/oantolin/emacs-config"
     "Jump to location of the TARGET.
 From https://github.com/oantolin/emacs-config"
     (goto-char (car (consult--get-location target))))
-;; Embark:2 ends here
 
-;; [[file:Sacha.org::#embark][Embark:3]]
 (setq prefix-help-command 'embark-prefix-help-command)
-;; Embark:3 ends here
 
-;; [[file:Sacha.org::#embark-qr][Using Embark and qrencode to show a QR code for the Org Mode link at point:2]]
-  (use-package qrencode
-          :defer t
-          :commands (qrencode--encode-to-buffer qrencode-format qrencode)
-          :config
-          (with-eval-after-load 'embark-org
-                  (define-key embark-org-link-map (kbd "q") #'sacha-org-link-qr)))
-;; Using Embark and qrencode to show a QR code for the Org Mode link at point:2 ends here
+(use-package qrencode
+        :defer t
+        :commands (qrencode--encode-to-buffer qrencode-format qrencode)
+        :config
+        (with-eval-after-load 'embark-org
+                (define-key embark-org-link-map (kbd "q") #'sacha-org-link-qr)))
 
-;; [[file:Sacha.org::#embark-video][Using Embark to act on video:2]]
 (with-eval-after-load 'embark
 	(add-to-list 'embark-target-finders 'sacha-embark-video)
 	(defvar-keymap sacha-embark-video-actions
@@ -251,9 +208,7 @@ From https://github.com/oantolin/emacs-config"
 		"t" #'sacha-audio-text
 		"W" #'waveform-show)
 	(add-to-list 'embark-keymap-alist '(video . sacha-embark-video-actions)))
-;; Using Embark to act on video:2 ends here
 
-;; [[file:Sacha.org::#embark-audio][Using Embark to act on audio:2]]
 (with-eval-after-load 'embark
 (add-to-list 'embark-target-finders 'sacha-embark-audio)
 (defvar-keymap sacha-embark-audio-actions
@@ -270,19 +225,13 @@ From https://github.com/oantolin/emacs-config"
 	      "t" #'sacha-audio-text
   "W" #'waveform-show)
 (add-to-list 'embark-keymap-alist '(audio . sacha-embark-audio-actions)))
-;; Using Embark to act on audio:2 ends here
 
-;; [[file:Sacha.org::#using-embark-to-insert-files-as-org-includes][Using Embark to insert files as Org INCLUDEs:2]]
 (with-eval-after-load 'embark
   (define-key embark-file-map "O" #'sacha-insert-file-as-org-include))
-;; Using Embark to insert files as Org INCLUDEs:2 ends here
 
-;; [[file:Sacha.org::#using-embark-to-offer-context-sensitive-actions-for-org-elements][Using Embark to offer context-sensitive actions for Org elements:2]]
 (with-eval-after-load 'embark-org
   (keymap-set embark-org-src-block-map "N" #'sacha-embark-org-src-block-copy-noweb-reference))
-;; Using Embark to offer context-sensitive actions for Org elements:2 ends here
 
-;; [[file:Sacha.org::#whichkey-embark][Whichkey and Embark:2]]
 (setq embark-indicators
       '(embark-which-key-indicator
         embark-highlight-indicator
@@ -291,9 +240,7 @@ From https://github.com/oantolin/emacs-config"
 (with-eval-after-load 'embark
   (advice-add #'embark-completing-read-prompter
               :around #'embark-hide-which-key-indicator))
-;; Whichkey and Embark:2 ends here
 
-;; [[file:Sacha.org::#which-key-replacements][Changing the which-key labels for shortcuts:1]]
 (with-eval-after-load 'which-key
 	(setopt which-key-allow-multiple-replacements t
 				which-key-sort-order 'which-key-description-order
@@ -323,9 +270,7 @@ From https://github.com/oantolin/emacs-config"
 					 ("embark-become" "become")
 					 ("embark-collect" "collect")
 					 ("-" " ")))))
-;; Changing the which-key labels for shortcuts:1 ends here
 
-;; [[file:Sacha.org::#keybindings-embark-renaming-and-storing][Renaming and storing:3]]
 (with-eval-after-load 'embark
 (defvar-keymap sacha-embark-image-actions
   :doc "Images"
@@ -346,70 +291,52 @@ From https://github.com/oantolin/emacs-config"
   "C" #'sacha-image-recolor
   "d" #'sacha-image-insert-text-as-details)
 (add-to-list 'embark-keymap-alist '(image . sacha-embark-image-actions)))
-;; Renaming and storing:3 ends here
 
-;; [[file:Sacha.org::#embark-subed][Embark and subed:3]]
 (defhydra sacha-subed-adjust-timestamp ()
 ("<up>" sacha-subed-adjust-timestamp-up "Up" :exit nil)
 ("<down>" sacha-subed-adjust-timestamp-down "Down" :exit nil))
-;; Embark and subed:3 ends here
 
-;; [[file:Sacha.org::#keybindings-embark-use-embark-to-copy-the-name-of-a-defun-or-defvar][Use Embark to copy the name of a defun or defvar:2]]
 (with-eval-after-load 'embark
 	(keymap-set embark-defun-map "W" #'sacha-embark-copy-def-name)
 	(keymap-set embark-variable-map "W" #'sacha-embark-copy-def-name))
-;; Use Embark to copy the name of a defun or defvar:2 ends here
 
-;; [[file:Sacha.org::#keybindings-embark-use-embark-to-copy-the-name-of-a-defun-or-defvar][Use Embark to copy the name of a defun or defvar:3]]
 (use-package vared
 	:vc (:url "https://codeberg.org/imarko/vared.el")
 	:bind
 	(:map embark-variable-map
 				("V" . vared))
 	)
-;; Use Embark to copy the name of a defun or defvar:3 ends here
 
-;; [[file:Sacha.org::#casual-symbol-overlay][Embark, symbols, and casual-symbol-overlay:1]]
 (use-package casual-symbol-overlay
 	:if sacha-laptop-p
 	:after embark
 	:init
 	(with-eval-after-load 'embark
 		(keymap-set embark-symbol-map "z" #'casual-symbol-overlay-tmenu)))
-;; Embark, symbols, and casual-symbol-overlay:1 ends here
 
-;; [[file:Sacha.org::#keybindings-embark-embark-and-erefactor-rename-symbol-in-buffer][Embark and erefactor-rename-symbol-in-buffer:2]]
 (with-eval-after-load 'embark
   (keymap-set embark-command-map "r" #'sacha-embark-erefactor-rename-symbol-in-buffer)
   (keymap-set embark-symbol-map "r" #'sacha-embark-erefactor-rename-symbol-in-buffer))
-;; Embark and erefactor-rename-symbol-in-buffer:2 ends here
 
-;; [[file:Sacha.org::#keybindings-embark-embark-and-org-mode-timestamps][Embark and Org Mode timestamps:1]]
 (with-eval-after-load 'embark
 	(defvar-keymap sacha-embark-org-timestamp-map
 		:parent embark-general-map
 		:doc "Keymap for Org timestamps."
 		"W" #'sacha-org-timestamp-in-time-zones)
 	(add-to-list 'embark-keymap-alist '(org-timestamp . sacha-embark-org-timestamp-map)))
-;; Embark and Org Mode timestamps:1 ends here
 
-;; [[file:Sacha.org::#menus][Menus:1]]
-  (define-key-after global-map [menu-bar sacha-menu] (cons "Shortcuts" (make-sparse-keymap "Custom shortcuts")) 'tools)
-  (define-key global-map [menu-bar sacha-menu journal] '("Show journal entries" . sacha-show-missing-journal-entries))
-  (define-key global-map [menu-bar sacha-menu agenda] '("Org agenda" . (lambda () (interactive) (org-agenda nil "a"))))
-  (define-key global-map [menu-bar sacha-menu audio] '("Process audio" . (lambda () (interactive) (shell-command "~/bin/process-audio &"))))
-  (define-key global-map [menu-bar sacha-menu new-index-card] '("New index card" . (lambda () (interactive)
-                                                                                  (sacha-org-sketch-edit (sacha-prepare-index-card-template)))))
-;; Menus:1 ends here
+(define-key-after global-map [menu-bar sacha-menu] (cons "Shortcuts" (make-sparse-keymap "Custom shortcuts")) 'tools)
+(define-key global-map [menu-bar sacha-menu journal] '("Show journal entries" . sacha-show-missing-journal-entries))
+(define-key global-map [menu-bar sacha-menu agenda] '("Org agenda" . (lambda () (interactive) (org-agenda nil "a"))))
+(define-key global-map [menu-bar sacha-menu audio] '("Process audio" . (lambda () (interactive) (shell-command "~/bin/process-audio &"))))
+(define-key global-map [menu-bar sacha-menu new-index-card] '("New index card" . (lambda () (interactive)
+                                                                                (sacha-org-sketch-edit (sacha-prepare-index-card-template)))))
 
-;; [[file:Sacha.org::#context-menus][Context menus:1]]
-  (add-hook 'text-mode-hook 'context-menu-mode)
-  (with-eval-after-load 'dired
-          (add-hook 'dired-mode-hook 'context-menu-mode))
-  (add-hook 'shell-mode-hook 'context-menu-mode)
-;; Context menus:1 ends here
+(add-hook 'text-mode-hook 'context-menu-mode)
+(with-eval-after-load 'dired
+        (add-hook 'dired-mode-hook 'context-menu-mode))
+(add-hook 'shell-mode-hook 'context-menu-mode)
 
-;; [[file:Sacha.org::#hydras][Hydra keyboard shortcuts:1]]
 (use-package hydra :commands defhydra)
 (use-package use-package-hydra)
 (if sacha-laptop-p
@@ -418,96 +345,78 @@ From https://github.com/oantolin/emacs-config"
 			:if sacha-laptop-p :after hydra
 			:vc (:url "https://github.com/Ladicle/hydra-posframe")
 			))
-;; Hydra keyboard shortcuts:1 ends here
 
-;; [[file:Sacha.org::#hydras][Hydra keyboard shortcuts:2]]
-  (with-eval-after-load 'hydra
-    (defhydra sacha-window-movement ()
-      ("<left>" windmove-left)
-      ("<right>" windmove-right)
-      ("<down>" windmove-down)
-      ("<up>" windmove-up)
-      ("y" other-window "other")
-      ("h" switch-window "switch-window")
-      ("b" consult-buffer "buffer")
-      ("f" find-file "file")
-      ("F" find-file-other-window "other file")
-      ("v" (progn (split-window-right) (windmove-right)))
-      ("o" delete-other-windows :color blue)
-      ("a" ace-window)
-      ("s" ace-swap-window)
-      ("d" delete-window "delete")
-      ("D" ace-delete-window "ace delete")
-      ("i" ace-maximize-window "maximize")
-       ("q" nil)))
-;; Hydra keyboard shortcuts:2 ends here
+(with-eval-after-load 'hydra
+  (defhydra sacha-window-movement ()
+    ("<left>" windmove-left)
+    ("<right>" windmove-right)
+    ("<down>" windmove-down)
+    ("<up>" windmove-up)
+    ("y" other-window "other")
+    ("h" switch-window "switch-window")
+    ("b" consult-buffer "buffer")
+    ("f" find-file "file")
+    ("F" find-file-other-window "other file")
+    ("v" (progn (split-window-right) (windmove-right)))
+    ("o" delete-other-windows :color blue)
+    ("a" ace-window)
+    ("s" ace-swap-window)
+    ("d" delete-window "delete")
+    ("D" ace-delete-window "ace delete")
+    ("i" ace-maximize-window "maximize")
+     ("q" nil)))
 
-;; [[file:Sacha.org::#hydras][Hydra keyboard shortcuts:3]]
-  (with-eval-after-load 'hydra
-    (defhydra sacha-shortcuts (:exit t)
-      ("j" sacha-helm-journal "Journal")
-      ("C" sacha-resolve-orgzly-syncthing "Conflicts")
-      ("n" sacha-capture-timestamped-note "Note")
-      ("c" emacs-news-org-categorize/body "Categorize")
-      ("d" emacs-news-check-duplicates "Dupe")
-      ("s" save-buffer "Save")
-      ("f" sacha-file-shortcuts/body "File shortcut")
-      ("+" text-scale-increase "Increase")
-      ("-" text-scale-decrease "Decrease")
+(with-eval-after-load 'hydra
+  (defhydra sacha-shortcuts (:exit t)
+    ("j" sacha-helm-journal "Journal")
+    ("C" sacha-resolve-orgzly-syncthing "Conflicts")
+    ("n" sacha-capture-timestamped-note "Note")
+    ("c" emacs-news-org-categorize/body "Categorize")
+    ("d" emacs-news-check-duplicates "Dupe")
+    ("s" save-buffer "Save")
+    ("f" sacha-file-shortcuts/body "File shortcut")
+    ("+" text-scale-increase "Increase")
+    ("-" text-scale-decrease "Decrease")
 		  ("G" gif-screencast-start-or-stop "GIF screencast")
-      ("g" sacha-geeqie/body "Geeqie")
-      ("r" sacha-record-ffmpeg-toggle-recording "Record screen")
-      ("l" (sacha-toggle-or-create "*scratch*" (lambda () (switch-to-buffer (startup--get-buffer-create-scratch)))) "Lisp")
-      ("e" eshell-toggle "Eshell")
-      ("w" sacha-engine-dmode-hydra/body "Search web")
-      ("E" sacha-emacs-news/body "Emacs News"))
+    ("g" sacha-geeqie/body "Geeqie")
+    ("r" sacha-record-ffmpeg-toggle-recording "Record screen")
+    ("l" (sacha-toggle-or-create "*scratch*" (lambda () (switch-to-buffer (startup--get-buffer-create-scratch)))) "Lisp")
+    ("e" eshell-toggle "Eshell")
+    ("w" sacha-engine-dmode-hydra/body "Search web")
+    ("E" sacha-emacs-news/body "Emacs News"))
 	  (keymap-global-set "<f5>" #'sacha-shortcuts/body)
-    (defhydra sacha-emacs-news (:exit t)
-      "Emacs News"
-      ("f" (find-file "~/sync/emacs-news/index.org") "News")
-      ("C" (find-file "~/proj/emacs-calendar/README.org") "Calendar")
-      ("C" (find-file "/ssh:web:/var/www/emacslife.com/calendar/README.org" "Calendar on server"))
-      ("d" emacs-news-check-duplicates "Dupe")
-      ("c" emacs-news-org-categorize/body "Categorize")
-      ("h" (sacha-org-update-link-description "HN") "Link HN")
-      ("i" (sacha-org-update-link-description "Irreal") "Link Irreal")
-      ("m" sacha-share-emacs-news "Mail")
-      ("t" (browse-url "https://tweetdeck.twitter.com") "Twitter")))
-;; Hydra keyboard shortcuts:3 ends here
+  (defhydra sacha-emacs-news (:exit t)
+    "Emacs News"
+    ("f" (find-file "~/sync/emacs-news/index.org") "News")
+    ("C" (find-file "~/proj/emacs-calendar/README.org") "Calendar")
+    ("C" (find-file "/ssh:web:/var/www/emacslife.com/calendar/README.org" "Calendar on server"))
+    ("d" emacs-news-check-duplicates "Dupe")
+    ("c" emacs-news-org-categorize/body "Categorize")
+    ("h" (sacha-org-update-link-description "HN") "Link HN")
+    ("i" (sacha-org-update-link-description "Irreal") "Link Irreal")
+    ("m" sacha-share-emacs-news "Mail")
+    ("t" (browse-url "https://tweetdeck.twitter.com") "Twitter")))
 
-;; [[file:Sacha.org::#hydras][Hydra keyboard shortcuts:5]]
 (defalias 'sacha-org-insert-link 'sacha-org-insert-link-dwim)
-;; Hydra keyboard shortcuts:5 ends here
 
-;; [[file:Sacha.org::#hydra-completion][Emacs Hydra: Allow completion when I can't remember the command name:2]]
-   (with-eval-after-load 'hydra
-     (define-key hydra-base-map (kbd "<tab>") #'sacha-hydra-execute-extended))
-;; Emacs Hydra: Allow completion when I can't remember the command name:2 ends here
+(with-eval-after-load 'hydra
+  (define-key hydra-base-map (kbd "<tab>") #'sacha-hydra-execute-extended))
 
-;; [[file:Sacha.org::#which-key-and-which-key-posframe][which-key and which-key-posframe:1]]
 (use-package which-key
   :init (which-key-mode 1)
   :config
   (setq which-key-show-prefix 'top))
 (use-package which-key-posframe :if sacha-laptop-p :init (which-key-posframe-mode 1))
-;; which-key and which-key-posframe:1 ends here
 
-;; [[file:Sacha.org::#keybindings-casual][Casual:1]]
 (use-package casual
 	:load-path "~/vendor/casual/lisp")
-;; Casual:1 ends here
 
-;; [[file:Sacha.org::#keybindings-foot-pedal][Foot pedal:2]]
-  ;(keymap-global-set "S-<f1>" #'sacha-speechd-repeat-sentence)
-  ;(keymap-global-set "S-<f3>" #'sacha-speechd-speak-sentence-and-advance)
-;; Foot pedal:2 ends here
+;(keymap-global-set "S-<f1>" #'sacha-speechd-repeat-sentence)
+;(keymap-global-set "S-<f3>" #'sacha-speechd-speak-sentence-and-advance)
 
-;; [[file:Sacha.org::#completion][Completion:1]]
 (setq read-extended-command-predicate
     #'command-completion-default-include-p)
-;; Completion:1 ends here
 
-;; [[file:Sacha.org::#completion][Completion:2]]
 (global-completion-preview-mode 1)
 
 (use-package vertico
@@ -516,14 +425,10 @@ From https://github.com/oantolin/emacs-config"
 	(vertico-multiform-mode)
 	(with-eval-after-load 'vertico-multiform
 		(add-to-list 'vertico-multiform-categories '(embark-keybinding grid))))
-;; Completion:2 ends here
 
-;; [[file:Sacha.org::#completion][Completion:3]]
-  (use-package prescient :config (prescient-persist-mode +1))
-                                          ;(use-package company-prescient :init (company-prescient-mode +1))
-;; Completion:3 ends here
+(use-package prescient :config (prescient-persist-mode +1))
+                                        ;(use-package company-prescient :init (company-prescient-mode +1))
 
-;; [[file:Sacha.org::#completion-define-abbreviations][Define abbreviations:1]]
 (let ((abbrevs '(("meweb" "https://sachachua.com") ("mehub" "https://github.com/sachac") ("mem" "sacha@sachachua.com") ("mema" "@sacha@social.sachachua.com"))))
 (setq-default abbrev-mode 1)
 (define-abbrev global-abbrev-table "ot" ""
@@ -533,34 +438,26 @@ From https://github.com/oantolin/emacs-config"
 (dolist (row abbrevs)
       (define-abbrev global-abbrev-table (elt row 0) (elt row 1)))
 )
-;; Define abbreviations:1 ends here
 
-;; [[file:Sacha.org::#completion-define-abbreviations][Define abbreviations:3]]
 (use-package unabbrev :vc (:url "https://github.com/davep/unabbrev.el"))
-;; Define abbreviations:3 ends here
 
-;; [[file:Sacha.org::#completion-remove-defaults-from-minibuffer][Remove defaults from minibuffer:1]]
 (use-package minibuf-eldef ; built-in
 	:init
 	(minibuffer-electric-default-mode 1)
 	:config
 	(setopt minibuffer-eldef-shorten-default t))
-;; Remove defaults from minibuffer:1 ends here
 
-;; [[file:Sacha.org::#completion-emacs-completion-and-handling-accented-characters-with-orderless][Emacs completion and handling accented characters with orderless:2]]
-  (use-package orderless
-          :custom
-          (completion-styles '(orderless basic))
-          (completion-category-overrides '((file (styles basic partial-completion))))
+(use-package orderless
+        :custom
+        (completion-styles '(orderless basic))
+        (completion-category-overrides '((file (styles basic partial-completion))))
 					(orderless-matching-styles '(orderless-literal
 																			 sacha-orderless-accent-regexp
 																			 orderless-regexp
 																			 ;orderless-flex
 																			 ))
 					(orderless-style-dispatchers '(orderless-affix-dispatch)))
-;; Emacs completion and handling accented characters with orderless:2 ends here
 
-;; [[file:Sacha.org::#completion-placeholders][Placeholders:1]]
 (use-package placeholder
 :vc (:url "https://github.com/oantolin/placeholder")
       :config
@@ -569,9 +466,7 @@ From https://github.com/oantolin/emacs-config"
       ("C-S-n" . placeholder-forward)
       ("C-S-p" . placeholder-backward)
       ("C-S-x" . placeholder-insert))
-;; Placeholders:1 ends here
 
-;; [[file:Sacha.org::#consult][Consult:1]]
 (use-package consult
   :load-path "~/vendor/consult"
   :after projectile
@@ -640,33 +535,27 @@ From https://github.com/oantolin/emacs-config"
 	      (advice-add #'register-preview :override #'consult-register-window) ; oantolin
 
 	      )
-;; Consult:1 ends here
 
-;; [[file:Sacha.org::#consult-directory-navigation][Consult directory navigation:1]]
-     (use-package consult-dir
+(use-package consult-dir
 	    :ensure t
 	    :bind (("C-x C-d" . consult-dir)
 		   :map minibuffer-local-completion-map
 		   ("C-x C-d" . consult-dir)
 		   ("C-x C-j" . consult-dir-jump-file)))
-;; Consult directory navigation:1 ends here
 
-;; [[file:Sacha.org::#using-projects-as-a-source-for-consult-buffer][Using projects as a source for consult-buffer:1]]
-  (use-package consult
-    :after projectile
-    :defines consult-buffer-sources
-    :config
-    (projectile-load-known-projects)
-    (setq sacha-consult-source-projectile-projects
-          `(:name "Projectile projects"
-                  :narrow   ?P
-                  :category project
-                  :action   ,#'projectile-switch-project-by-name
-                  :items    ,projectile-known-projects))
-    (add-to-list 'consult-buffer-sources 'sacha-consult-source-projectile-projects 'append))
-;; Using projects as a source for consult-buffer:1 ends here
+(use-package consult
+  :after projectile
+  :defines consult-buffer-sources
+  :config
+  (projectile-load-known-projects)
+  (setq sacha-consult-source-projectile-projects
+        `(:name "Projectile projects"
+                :narrow   ?P
+                :category project
+                :action   ,#'projectile-switch-project-by-name
+                :items    ,projectile-known-projects))
+  (add-to-list 'consult-buffer-sources 'sacha-consult-source-projectile-projects 'append))
 
-;; [[file:Sacha.org::#completion-consult-consult-omni-bookmarks][Favorites:2]]
 ;; (consult--multi (list sacha-consult--source-org-favorite))
 (with-eval-after-load 'consult-omni
   (consult-omni-define-source
@@ -678,15 +567,11 @@ From https://github.com/oantolin/emacs-config"
    :group #'consult-omni--group-function
    :min-input 1
    :require-match t))
-;; Favorites:2 ends here
 
-;; [[file:Sacha.org::#searching-sacha-blog][Searching my blog, notes, and sketches with consult-ripgrep and consult-omni:3]]
 (bind-key "b" #'sacha-search-public-notes goto-map)
 (bind-key "N" #'sacha-search-notes goto-map)
 (bind-key "B" #'consult-omni-google-sacha-blog goto-map)
-;; Searching my blog, notes, and sketches with consult-ripgrep and consult-omni:3 ends here
 
-;; [[file:Sacha.org::#marginalia][Marginalia:2]]
 (use-package marginalia
   :vc (:url "https://github.com/minad/marginalia")
   :init
@@ -703,9 +588,7 @@ From https://github.com/oantolin/emacs-config"
               (alist-get 'function marginalia-annotators))
   (cl-pushnew #'marginalia-annotate-symbol-with-alias
               (alist-get 'symbol marginalia-annotators)))
-;; Marginalia:2 ends here
 
-;; [[file:Sacha.org::#cargo-culted-stuff][Cargo-culted stuff:2]]
   (use-package keycast
     :if sacha-laptop-p
     :after embark
@@ -734,39 +617,29 @@ From https://github.com/oantolin/emacs-config"
 		(define-advice embark-act (:before (&rest _) force-keycast-update)
 			(keycast--update))
 		))
-;; Cargo-culted stuff:2 ends here
 
-;; [[file:Sacha.org::#appearance][Appearance:1]]
 (pixel-scroll-precision-mode 1)
-;; Appearance:1 ends here
 
-;; [[file:Sacha.org::#color-theme-sometimes-comes-across-lists-odd][color-theme sometimes comes across lists. Odd!:1]]
 ;  (defadvice face-attribute (around sacha activate)
 ;    (if (symbolp (ad-get-arg 0))
 ;        ad-do-it))
-;; color-theme sometimes comes across lists. Odd!:1 ends here
 
-;; [[file:Sacha.org::#display][Display:2]]
-  (keymap-global-set "C-M-8" (lambda () (interactive) (sanityinc/adjust-opacity nil -2)))
-  (keymap-global-set "C-M-9" (lambda () (interactive) (sanityinc/adjust-opacity nil 2)))
-  (keymap-global-set "C-M-0" (lambda () (interactive) (modify-frame-parameters nil `((alpha . 100)))))
-;; Display:2 ends here
+(keymap-global-set "C-M-8" (lambda () (interactive) (sanityinc/adjust-opacity nil -2)))
+(keymap-global-set "C-M-9" (lambda () (interactive) (sanityinc/adjust-opacity nil 2)))
+(keymap-global-set "C-M-0" (lambda () (interactive) (modify-frame-parameters nil `((alpha . 100)))))
 
-;; [[file:Sacha.org::#display][Display:3]]
 (add-to-list 'display-buffer-alist
 	     '("\\`\\*\\(Warnings\\|Compile-Log\\)\\*\\'"
 	       (display-buffer-no-window)
 	       (allow-no-window . t)))
-;; Display:3 ends here
 
-;; [[file:Sacha.org::#set-up-a-light-on-dark-color-scheme][Set up a color scheme:2]]
-  (use-package modus-themes
-          :vc (:url "https://github.com/protesilaos/modus-themes")
-          :init (setq modus-themes-to-toggle '(modus-vivendi-tinted modus-operandi-tinted))
-          :config (sacha-setup-color-theme))
-;; Set up a color scheme:2 ends here
+(use-package modus-themes
+  :vc (:url "https://github.com/protesilaos/modus-themes")
+  :init (setq modus-themes-to-toggle '(modus-vivendi-tinted modus-operandi-tinted))
+  :config
+		(load-file "~/sync/emacs/lisp/sacha-appearance.el")
+		(sacha-setup-color-theme))
 
-;; [[file:Sacha.org::#modeline][Modeline:1]]
 (use-package window-extras
 	:load-path "~/vendor/oantolin-config/user-lisp"
 	:init (load-file "~/vendor/oantolin-config/user-lisp/oantolin-autoloads.el")
@@ -778,24 +651,16 @@ From https://github.com/oantolin/emacs-config"
 	(:map sacha-toggle-map
  	("s" . oantolin-toggle-mode-line)
 	))
-;; Modeline:1 ends here
 
-;; [[file:Sacha.org::#time-in-the-modeline][Time in the header line:1]]
 (display-time-mode 1)
 (setq header-line-format '((t display-time-string)))
-;; Time in the header line:1 ends here
 
-;; [[file:Sacha.org::#diminish][Diminish mode names in modeline:1]]
 (use-package diminish :ensure t)
-;; Diminish mode names in modeline:1 ends here
 
-;; [[file:Sacha.org::#highlight-the-active-modeline-using-colours-from-modus-themes][Highlight the active modeline using colours from modus-themes:2]]
-  (use-package modus-themes
-          :hook
-          (modus-themes-after-load-theme . sacha-update-active-mode-line-colors))
-;; Highlight the active modeline using colours from modus-themes:2 ends here
+(use-package modus-themes
+        :hook
+        (modus-themes-after-load-theme . sacha-update-active-mode-line-colors))
 
-;; [[file:Sacha.org::#face-text][Quickly adding face properties to regions:3]]
 (defvar-keymap sacha-face-text-property-mode-map
 	"M-o p" #'sacha-add-face-text-property
   "M-o +" #'sacha-face-text-larger
@@ -810,32 +675,24 @@ From https://github.com/oantolin/emacs-config"
 	"-" #'sacha-face-text-smaller)
 (dolist (cmd '(sacha-face-text-larger sacha-face-text-smaller))
   (put cmd 'repeat-map 'sacha-face-text-property-mode-repeat-map))
-;; Quickly adding face properties to regions:3 ends here
 
-;; [[file:Sacha.org::#navigation][Navigation:1]]
 (transient-mark-mode 1)
 (minibuffer-regexp-mode 1)
 (setq goto-line-history-local t)
-;; Navigation:1 ends here
 
-;; [[file:Sacha.org::#navigation][Navigation:2]]
 (bind-key "C-x !" #'delete-other-windows-vertically)
 (bind-key "M-H" #'mark-paragraph)
-;; Navigation:2 ends here
 
-;; [[file:Sacha.org::#navigation-scrolling-by-line][Scrolling by line:1]]
+(advice-add 'delete-other-windows :before #'sacha-promote-side-window)
+
 (bind-key "M-n" 'scroll-up-line)
 (bind-key "M-p" 'scroll-down-line)
-;; Scrolling by line:1 ends here
 
-;; [[file:Sacha.org::#navigation-going-to-the-last-change][Going to the last change:1]]
 (use-package goto-chg
 	:bind
 	(("C-(" . goto-last-change)
 	 ("C-)" . goto-last-change-reverse)))
-;; Going to the last change:1 ends here
 
-;; [[file:Sacha.org::#navigation-mouse-context-menus][Mouse context menus:1]]
 (use-package casual-suite)
 (use-package anju
 	:hook
@@ -845,9 +702,7 @@ From https://github.com/oantolin/emacs-config"
 	(shell-mode . context-menu-mode)
 	:init
 	(anju-init))
-;; Mouse context menus:1 ends here
 
-;; [[file:Sacha.org::#navigation-narrow][Narrow:1]]
 (use-package narrow-extras
 	:load-path "~/vendor/oantolin-config/user-lisp"
 	:vc (:url "https://github.com/oantolin/emacs-config/user-lisp")
@@ -864,9 +719,7 @@ From https://github.com/oantolin/emacs-config"
 	  ("r" . narrow-to-region)
 		("." . oantolin-narrow-to-point)
 	))
-;; Narrow:1 ends here
 
-;; [[file:Sacha.org::#navigation-rectangles][Rectangles:1]]
 (with-eval-after-load 'rect
       (bind-keys
        :map rectangle-mark-mode-map					; C-x r
@@ -879,17 +732,13 @@ From https://github.com/oantolin/emacs-config"
  (":" . calc-grab-sum-down)
  ("_" . calc-grab-sum-across)
  (" " . delete-whitespace-rectangle)))
-;; Rectangles:1 ends here
 
-;; [[file:Sacha.org::#navigation-expand-region][Expand region:1]]
 (use-package expand-region
   :bind
 	      ("C-=" . er/expand-region)
 	      ("s-e" . er/expand-region)
 	)
-;; Expand region:1 ends here
 
-;; [[file:Sacha.org::selected-config][selected-config]]
 (use-package ctrlf
 	;;:init (ctrlf-mode +1)   ; I'm also getting used to isearch-lazy-count, though.
 	)
@@ -926,55 +775,35 @@ From https://github.com/oantolin/emacs-config"
 (setq insert-pair-alist '((?\( ?\)) (?\[ ?\]) (?\{ ?\}) (?\< ?\>) (?\" ?\") (?\' ?\') (?\` ?\')
 													(?\= ?\=)
 													(?\~ ?\~)))
-;; selected-config ends here
 
-;; [[file:Sacha.org::#navigation-links][Links:1]]
-  (use-package link-hint
+(use-package link-hint
 		:bind
 		("C-S-j" . link-hint-open-link))
-;; Links:1 ends here
 
-;; [[file:Sacha.org::#navigation-manage-windows][Manage windows:1]]
 (setq window-combination-resize t)
-;; Manage windows:1 ends here
 
-;; [[file:Sacha.org::#navigation-manage-windows-rotate-windows][Rotate windows:1]]
 (keymap-global-set "M-r" #'window-layout-transpose) ; Emacs 31: override move-to-window-line-top-bottom
 (keymap-global-set "M-S-r" #'rotate-windows-back) ; Emacs 31
-;; Rotate windows:1 ends here
 
-;; [[file:Sacha.org::#navigation-jumping-between-windows][Jump between windows:1]]
 (keymap-global-set "M-o" #'other-window)
-;; Jump between windows:1 ends here
 
-;; [[file:Sacha.org::#navigation-focus-on-the-current-window][Focus on the current window:2]]
 (keymap-global-set "C-x 1" #'sacha-toggle-delete-other-windows)
-;; Focus on the current window:2 ends here
 
-;; [[file:Sacha.org::#winner-mode-undo-and-redo-window-configuration][Winner mode - undo and redo window configuration:1]]
 (use-package winner
 :init
 (winner-mode 1))
-;; Winner mode - undo and redo window configuration:1 ends here
 
-;; [[file:Sacha.org::#navigation-get-the-hang-of-using-vundo][Get the hang of using vundo:1]]
 (use-package vundo)
-;; Get the hang of using vundo:1 ends here
 
-;; [[file:Sacha.org::#navigation-get-scroll-other-window-to-work-with-pdfs][Get scroll-other-window to work with PDFs:1]]
 (use-package scroll-other-window
 	:vc (:url "https://gist.github.com/politza/3f46785742e6e12ba0d1a849f853d0b9")
 	:commands sow-mode
 	:init (sow-mode 1))
-;; Get scroll-other-window to work with PDFs:1 ends here
 
-;; [[file:Sacha.org::#navigation-manage-positions-save-place-between-sessions][Save place between sessions:1]]
 (save-place-mode 1)
 (advice-add 'save-place-find-file-hook
 	  :after (lambda (&rest _) (when buffer-file-name (ignore-errors (recenter)))))
-;; Save place between sessions:1 ends here
 
-;; [[file:Sacha.org::#quickly-jump-to-positions][Quickly jump to positions:3]]
 (use-package avy
 :if sacha-laptop-p
 :config
@@ -999,19 +828,13 @@ From https://github.com/oantolin/emacs-config"
 :bind
 (("M-z" . avy-zap-up-to-char-dwim)
  ("M-Z" . avy-zap-to-char-dwim)))
-;; Quickly jump to positions:3 ends here
 
-;; [[file:Sacha.org::#sort-read-file-name][Sort files in read-file-name:2]]
-  (advice-add 'completion-file-name-table :around #'ad-completion-file-name-table)
-;; Sort files in read-file-name:2 ends here
+(advice-add 'completion-file-name-table :around #'ad-completion-file-name-table)
 
-;; [[file:Sacha.org::#searching][Searching:1]]
 (setq search-whitespace-regexp ".*?")
 (setq isearch-lax-whitespace t)
 (setq isearch-regexp-lax-whitespace nil)
-;; Searching:1 ends here
 
-;; [[file:Sacha.org::#searching][Searching:2]]
 (use-package isearch										; built-in
 	:ensure nil
 	:bind
@@ -1022,38 +845,30 @@ From https://github.com/oantolin/emacs-config"
 				("C-M-w" . isearch-yank-region)
 				("M-t" . transpose-words)
 				))
-;; Searching:2 ends here
 
-;; [[file:Sacha.org::#searching][Searching:3]]
 (use-package isearch-extras
 	:load-path "~/vendor/oantolin-config/user-lisp"
 	:vc (:url "https://github.com/oantolin/emacs-config/user-lisp")
 	:commands (isearch-delete-wrong)
 	:config
 	(defalias 'oantolin-isearch-delete-wrong 'isearch-delete-wrong))
-;; Searching:3 ends here
 
-;; [[file:Sacha.org::#searching][Searching:4]]
 (setopt isearch-lazy-count t)
-;; Searching:4 ends here
 
-;; [[file:Sacha.org::#searching][Searching:6]]
-  (use-package helm-org-rifle
-    :bind
+(use-package helm-org-rifle
+  :bind
 		(:map goto-map
 					("r r" . helm-org-rifle)
 					("r a" . helm-org-rifle-org-agenda-files)
 					("r o" . helm-org-rifle-org-directory))
-    )
+  )
 
-  (use-package consult-recoll
-    :config
-    (setq consult-recoll-search-flags nil)
-    :bind
-    ("M-s S" . consult-recoll))
-;; Searching:6 ends here
+(use-package consult-recoll
+  :config
+  (setq consult-recoll-search-flags nil)
+  :bind
+  ("M-s S" . consult-recoll))
 
-;; [[file:Sacha.org::#navigation-searching-transient-for-isearch][Transient for isearch:1]]
 (require 'transient)
 (transient-define-prefix cc/isearch-menu ()
   "isearch Menu"
@@ -1132,31 +947,21 @@ From https://github.com/oantolin/emacs-config"
      :transient nil)]])
 
 (define-key isearch-mode-map (kbd "M-S") 'cc/isearch-menu)
-;; Transient for isearch:1 ends here
 
-;; [[file:Sacha.org::#navigation-searching-search-invisible-text][Search invisible text:1]]
-  (setq isearch-invisible t
-                          search-invisible t)
-;; Search invisible text:1 ends here
+(setq isearch-invisible t
+                        search-invisible t)
 
-;; [[file:Sacha.org::#navigation-searching-occur][Occur:1]]
 (with-eval-after-load 'occur
 	(keymap-set occur-mode-map "C-x C-q" #'occur-edit-mode))
-;; Occur:1 ends here
 
-;; [[file:Sacha.org::#ediff][Ediff:1]]
 (setq ediff-split-window-function 'split-window-horizontally)
 (setq ediff-window-setup-function 'ediff-setup-windows-plain)
 (add-hook 'ediff-before-setup-hook #'sacha-store-pre-ediff-winconfig)
 (add-hook 'ediff-quit-hook #'sacha-restore-pre-ediff-winconfig)
-;; Ediff:1 ends here
 
-;; [[file:Sacha.org::#ediff][Ediff:3]]
 (with-eval-after-load 'org
 	(add-hook 'org-mode-hook 'sacha-ediff-with-org-show-all))
-;; Ediff:3 ends here
 
-;; [[file:Sacha.org::#ediff][Ediff:4]]
 (defun sacha-read-backup-file-name (file)
 (if-let* ((backup-files (file-backup-file-names file)))
     (completing-read "Backup version: " backup-files nil t)
@@ -1208,24 +1013,18 @@ version control."
 	     (find-file-other-window backup)
 	   (user-error "No backup files available for %s" (buffer-file-name))))
      (apply #'signal errdata)))))
-;; Ediff:4 ends here
 
-;; [[file:Sacha.org::#hideshow][Hideshow:1]]
-  (use-package hideshow
-    :hook
-    (prog-mode . hs-minor-mode)
-    :bind
-    ("C-<tab>" . hs-cycle)
-    ("C-<iso-lefttab>" . hs-global-cycle)
-    ("C-S-<tab>" . hs-global-cycle))
-;; Hideshow:1 ends here
+(use-package hideshow
+  :hook
+  (prog-mode . hs-minor-mode)
+  :bind
+  ("C-<tab>" . hs-cycle)
+  ("C-<iso-lefttab>" . hs-global-cycle)
+  ("C-S-<tab>" . hs-global-cycle))
 
-;; [[file:Sacha.org::#pop-to-mark][Pop to mark:1]]
-  (keymap-global-set "C-x p" 'pop-to-mark-command)
-  (setq set-mark-command-repeat-pop t)
-;; Pop to mark:1 ends here
+(keymap-global-set "C-x p" 'pop-to-mark-command)
+(setq set-mark-command-repeat-pop t)
 
-;; [[file:Sacha.org::#helm-swoop-quickly-finding-lines][Helm-swoop - quickly finding lines:1]]
 (use-package helm-swoop
   :if sacha-laptop-p
   :bind
@@ -1241,18 +1040,12 @@ version control."
     (define-key isearch-mode-map (kbd "M-i") 'helm-swoop-from-isearch)
     (define-key helm-swoop-map (kbd "M-i") 'helm-multi-swoop-all-from-helm-swoop))
   )
-;; Helm-swoop - quickly finding lines:1 ends here
 
-;; [[file:Sacha.org::#highlight-line-mode][Highlight the current line while still being able to easily customize/describe underlying faces:1]]
 (add-hook 'prog-mode-hook 'hl-line-mode)
 (add-hook 'text-mode-hook 'hl-line-mode)
-;; Highlight the current line while still being able to easily customize/describe underlying faces:1 ends here
 
-;; [[file:Sacha.org::#highlight-line-mode][Highlight the current line while still being able to easily customize/describe underlying faces:3]]
-  (advice-add #'face-at-point :around #'sacha-suggest-other-faces)
-;; Highlight the current line while still being able to easily customize/describe underlying faces:3 ends here
+(advice-add #'face-at-point :around #'sacha-suggest-other-faces)
 
-;; [[file:Sacha.org::#windmove-switching-between-windows][Windmove - switching between windows:1]]
 (use-package windmove
   :bind
   (("s-<right>" . windmove-right)
@@ -1260,9 +1053,7 @@ version control."
    ("s-<up>" . windmove-up)
    ("s-<down>" . windmove-down)
    ))
-;; Windmove - switching between windows:1 ends here
 
-;; [[file:Sacha.org::#frequently-accessed-files][Frequently-accessed files:1]]
 (setq bookmark-watch-bookmark-file 'silent)
 (setq sacha-file-shortcuts
     '(("C" "~/proj/emacs-calendar/README.org" "Emacs calendar")
@@ -1289,35 +1080,26 @@ version control."
       ("V" "~/sync/topics/virelangues.org" "Virelangues")
       ("g" "~/proj/sachac.github.io/evil-plans/index.org" "Evil plans")))
 
+(load-file "~/sync/emacs/lisp/sacha-navigate.el")
 (sacha-navigate-set-up-file-shortcuts)
-;; Frequently-accessed files:1 ends here
 
-;; [[file:Sacha.org::#frequently-accessed-files][Frequently-accessed files:3]]
 (use-package prot-register
 :load-path "~/vendor/prot-dotfiles/emacs/.emacs.d/prot-lisp"
       :commands (prot-register-add-dwim)
       :bind
       (("C-x r a" . prot-register-add-dwim)))
-;; Frequently-accessed files:3 ends here
 
-;; [[file:Sacha.org::#smartscan][Smartscan:1]]
 (use-package smartscan
   :if sacha-laptop-p
   :defer t
   :config (global-smartscan-mode t))
-;; Smartscan:1 ends here
 
-;; [[file:Sacha.org::#dired][Dired:1]]
 (setq dired-listing-switches "-altr")
 (setq dired-dwim-target 'dired-dwim-target-next)
-;; Dired:1 ends here
 
-;; [[file:Sacha.org::#dired][Dired:2]]
 (require 'find-dired)
 (setq find-ls-option '("-print0 | xargs -0 ls -ld" . "-ld"))
-;; Dired:2 ends here
 
-;; [[file:Sacha.org::#dired][Dired:3]]
 (use-package dired-subtree
   :ensure t
   :after dired
@@ -1329,46 +1111,32 @@ version control."
     ("S-TAB" . dired-subtree-remove))
   :config
   (setq dired-subtree-use-backgrounds nil))
-;; Dired:3 ends here
 
-;; [[file:Sacha.org::#navigation-dired-mark-today-s-files-or-other-recent-files][Mark today's files or other recent files:2]]
 (with-eval-after-load 'dired
 	(bind-key "* r" #'sacha-dired-mark-recent dired-mode-map))
-;; Mark today's files or other recent files:2 ends here
 
-;; [[file:Sacha.org::#saving-photos][Saving photos:2]]
 (with-eval-after-load 'dired
 	(keymap-set dired-mode-map "b" 'sacha-save-photo)
 	(keymap-set dired-mode-map "r" 'sacha-backup-media))
-;; Saving photos:2 ends here
 
-;; [[file:Sacha.org::#navigation-open-files-externally][Open files externally:2]]
-  (use-package dired ; built-in
-    :ensure nil
-    :bind
-    (:map dired-mode-map
-      ("e" . dired-open-externally)))
-;; Open files externally:2 ends here
+(use-package dired ; built-in
+  :ensure nil
+  :bind
+  (:map dired-mode-map
+    ("e" . dired-open-externally)))
 
-;; [[file:Sacha.org::#move-to-beginning-of-line][Move to beginning of line:2]]
-  ;; remap C-a to `smarter-move-beginning-of-line'
-  (global-set-key [remap move-beginning-of-line]
-                  'sacha-smarter-move-beginning-of-line)
-;; Move to beginning of line:2 ends here
+;; remap C-a to `smarter-move-beginning-of-line'
+(global-set-key [remap move-beginning-of-line]
+                'sacha-smarter-move-beginning-of-line)
 
-;; [[file:Sacha.org::#recent-files][Recent files:1]]
 (require 'recentf)
 (setq recentf-max-saved-items 200
       recentf-max-menu-items 15)
 (recentf-mode)
-;; Recent files:1 ends here
 
-;; [[file:Sacha.org::#open-files-externally][Open files externally:2]]
 (with-eval-after-load 'org
   (add-to-list 'org-file-apps '("pdf" . "evince %s")))
-;; Open files externally:2 ends here
 
-;; [[file:Sacha.org::#toggle][Emacs: Toggle a buffer for quick reference:2]]
 (keymap-global-set
 "C-z"
 (sacha-make-toggle-buffer-function
@@ -1379,9 +1147,7 @@ sacha-toggle-live
 (sacha-make-toggle-buffer-function
 sacha-toggle-now
 "~/sync/topics/now.org"))
-;; Emacs: Toggle a buffer for quick reference:2 ends here
 
-;; [[file:Sacha.org::#navigation-navigating-by-points-of-interest][Navigating by points of interest:1]]
 (use-package poi
 	:load-path "~/vendor/karthink-emacs-d/plugins"
 	:commands (poi-register poi-next poi-previous)
@@ -1398,17 +1164,13 @@ sacha-toggle-now
 	(add-hook 'text-mode-hook (poi-register 'next-error))
 	(add-hook 'prog-mode-hook (poi-register 'next-error))
 	)
-;; Navigating by points of interest:1 ends here
 
-;; [[file:Sacha.org::#navigation-make-pop-to-buffer-jump-across-windows][Make pop-to-buffer jump across windows:1]]
 (define-advice pop-global-mark (:around (pgm) use-display-buffer)
 "Make `pop-to-buffer' jump buffers via `display-buffer'."
 (cl-letf (((symbol-function 'switch-to-buffer)
 		       #'pop-to-buffer))
 	      (funcall pgm)))
-;; Make pop-to-buffer jump across windows:1 ends here
 
-;; [[file:Sacha.org::#navigation-pop-buffers-up-or-down][Pop buffers up or down:1]]
 (use-package popper
 :ensure t ; or :straight t
 :bind (("C-`"   . popper-toggle)
@@ -1423,9 +1185,7 @@ sacha-toggle-now
 	compilation-mode))
 (popper-mode +1)
 (popper-echo-mode +1))                ; For echo area hints
-;; Pop buffers up or down:1 ends here
 
-;; [[file:Sacha.org::#navigation-pop-up-a-terminal-with-popterm][Pop up a terminal with popterm:1]]
 (use-package popterm
 :bind (("C-x C-z"   . popterm-toggle)
        ("C-x C-S-z"   . popterm-toggle-cd))
@@ -1435,17 +1195,13 @@ sacha-toggle-now
       popterm-scope          'project   ; or 'frame, 'dedicated, nil
       popterm-auto-cd        t)
 (popterm-global-mode 1))
-;; Pop up a terminal with popterm:1 ends here
 
-;; [[file:Sacha.org::#link-hint][link-hint:1]]
 (use-package link-hint
   :bind
 	      (:map goto-map
 				      ("u" . link-hint-open-link)
 				      ("U" . link-hint-open-multiple-links)))
-;; link-hint:1 ends here
 
-;; [[file:Sacha.org::#bookmarks][Bookmarks:1]]
 (easy-menu-define cc/bookmarks-menu nil
   "Keymap for CC Bookmarks Menu"
   '("Bookmarks"
@@ -1463,48 +1219,34 @@ sacha-toggle-now
 (defhydra+ sacha-shortcuts (:exit t)
 	("b" bookmark-jump "Jump to bookmark")
 	("B" bookmark-set-no-overwrite "Set bookmark"))
-;; Bookmarks:1 ends here
 
-;; [[file:Sacha.org::#dogears][Dogears:1]]
-  (use-package dogears
-    ;; These bindings are optional, of course:
-    :bind (:map goto-map
+(use-package dogears
+  ;; These bindings are optional, of course:
+  :bind (:map goto-map
 		("d" . dogears-go)
 		("M-b" . dogears-back)
 		("M-f" . dogears-forward)
 		("M-d" . dogears-list)
 		("M-D" . dogears-sidebar)))
-;; Dogears:1 ends here
 
-;; [[file:Sacha.org::#random][Randomness for serendipity:2]]
 (bind-key "R" #'sacha-goto-random-line goto-map)
-;; Randomness for serendipity:2 ends here
 
-;; [[file:Sacha.org::#network-tramp-and-editing-files-over-ssh][Network: TRAMP and editing files over SSH:1]]
 (when (eq system-type 'windows-nt)
   (setq tramp-default-method "plink")
   (setq tramp-auto-save-directory "c:\\sacha\\tmp"))
-;; Network: TRAMP and editing files over SSH:1 ends here
 
-;; [[file:Sacha.org::#network-tramp-and-editing-files-over-ssh][Network: TRAMP and editing files over SSH:2]]
 ;(use-package tramp-hlo
 ;    :ensure t
 ;    :config
 ;    (tramp-hlo-setup))
-;; Network: TRAMP and editing files over SSH:2 ends here
 
-;; [[file:Sacha.org::#touch][Touch gestures:2]]
 (keymap-global-set "<triple-wheel-right>" 'sacha-navigate-previous-buffer-debounced)
 (keymap-global-set "<triple-wheel-left>" 'sacha-navigate-next-buffer-debounced)
-;; Touch gestures:2 ends here
 
-;; [[file:Sacha.org::#keyboard-macros][Keyboard macros:1]]
 (bind-key "M-r" #'kmacro-start-macro-or-insert-counter) ; replace window-layout-transpose
 (bind-key "M-m" #'kmacro-end-or-call-macro)  ; replace back-to-indentation
 (bind-key "M-M" #'apply-macro-to-lines-of-paragraph)
-;; Keyboard macros:1 ends here
 
-;; [[file:Sacha.org::#settings][Settings:1]]
 (bind-keys :prefix-map sacha-toggle-map
 					 :prefix "C-c x"
 					 ("d" . toggle-debug-on-error)
@@ -1514,9 +1256,7 @@ sacha-toggle-now
 					 ("o" . sacha-stream-obs-toggle-current-task)
 					 ("m" . modus-themes-toggle))
 
-;; Settings:1 ends here
 
-;; [[file:Sacha.org::#reading][Reading:1]]
 (use-package pdf-tools
   :if sacha-laptop-p
   :config
@@ -1525,36 +1265,26 @@ sacha-toggle-now
   (setq-default pdf-view-display-size 'fit-page)
 	:defer t
   )
-;; Reading:1 ends here
 
-;; [[file:Sacha.org::#writing-and-editing][Writing and editing:1]]
 (setopt select-enable-primary nil)
 
   (keymap-global-set "M-c" #'sacha-capitalize-dwim)
   (setq-default fill-column 70)
   (keymap-global-set "M-o" #'join-line)
   (keymap-global-set "M-T" #'transpose-sentences)  ; https://www.matem.unam.mx/~omar/apropos-emacs.html#writing-experience
-;; Writing and editing:1 ends here
 
-;; [[file:Sacha.org::#writing-and-editing][Writing and editing:2]]
 (setq-default bidi-display-reordering 'left-to-right
 	    bidi-paragraph-direction 'left-to-right)
 (setq bidi-inhibit-bpa t)
 (setq redisplay-skip-fontification-on-input t)
 (setq save-interprogram-paste-before-kill t)
 (setq kill-do-not-save-duplicates t)
-;; Writing and editing:2 ends here
 
-;; [[file:Sacha.org::#writing-and-editing][Writing and editing:4]]
 ;; Bind it to the original M-c key
 (global-set-key (kbd "M-c") 'sacha-capitalize-dwim)
-;; Writing and editing:4 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-use-emacs-everywhere][Use Emacs everywhere:1]]
 (use-package emacs-everywhere)
-;; Use Emacs everywhere:1 ends here
 
-;; [[file:Sacha.org::#multimedia-learning-french][Learning French:1]]
 (use-package learn-lang :load-path "~/proj/learn-lang"
   :preface (load "~/proj/learn-lang/learn-lang-autoloads.el" nil t)
   :config
@@ -1562,9 +1292,7 @@ sacha-toggle-now
   (setq learn-lang-tatoeba-files
 	'(("fr" . "~/proj/french/tatoeba-fr-en.tsv")))
   )
-;; Learning French:1 ends here
 
-;; [[file:Sacha.org::#multimedia-learning-french][Learning French:3]]
 (setq search-default-mode 'char-fold-to-regexp)
 
 (defvar-keymap sacha-learn-lang-map
@@ -1614,9 +1342,7 @@ sacha-toggle-now
   (setq flycheck-grammalecte-report-esp nil)
   (with-eval-after-load 'flycheck
     (flycheck-grammalecte-setup)))
-;; Learning French:3 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-learning-french-cire-sur-mon-fonction-pour-sur-ma-fonction-pour-g-n-rer-des-nonces-en-fran-ais][Écrire sur mon fonction pour sur ma fonction pour générer des énonces en français:1]]
 (defun sacha-learn-lang-say-repeat-with-pause (s num-times multiple filename &optional force)
       (setq s (learn-lang-subed-record-simplify s))
       (when (file-directory-p filename)
@@ -1656,9 +1382,7 @@ sacha-toggle-now
 		      (let* ((s (learn-lang-subed-record-simplify s))
 					       (filename (expand-file-name (learn-lang-slugify s output-directory))))
 			      (sacha-learn-lang-say-repeat-with-pause s num-times multiple filename)))))
-;; Écrire sur mon fonction pour sur ma fonction pour générer des énonces en français:1 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-learning-french-gtts-cli][gtts-cli:1]]
 (use-package learn-lang-tts :load-path "~/proj/learn-lang"
 	:commands
 	(learn-lang-tts-kokoro-fastapi-ensure)
@@ -1666,16 +1390,12 @@ sacha-toggle-now
 	(learn-lang-tts-kokoro-fastapi-ensure)
   :config
   (setq learn-lang-tts-kokoro-cli-executable "~/.local/bin/kokoro-tts --model /home/sacha/vendor/kokoro-onnx/kokoro-v1.0.onnx --voices /home/sacha/vendor/kokoro-onnx/voices-v1.0.bin"))
-;; gtts-cli:1 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-learning-french-add-shadowing-with-tts-to-subed-record][Add shadowing with tts to subed-record:1]]
 (setq learn-lang-subed-record-reference-dir "~/proj/french/reference/")
 
 (with-eval-after-load 'subed-record
   (add-hook 'subed-record-finished-hook 'sacha-subed-record-normalize-current))
-;; Add shadowing with tts to subed-record:1 ends here
 
-;; [[file:Sacha.org::#gif-screencast][gif-screencast:3]]
 (use-package gif-screencast
 	:bind
 	("s-S" . sacha-gif-screencast-start-or-stop-and-choose-thumbnail)
@@ -1685,42 +1405,30 @@ sacha-toggle-now
 (use-package giffy
 	:vc (:url "https://github.com/larsmagne/giffy")
 	:defer t)
-;; gif-screencast:3 ends here
 
-;; [[file:Sacha.org::#sentences-end-with-a-single-space][Sentences end with a single space:1]]
 (setq sentence-end-double-space nil)
-;; Sentences end with a single space:1 ends here
 
-;; [[file:Sacha.org::#writeroom][Writeroom:1]]
 (use-package writeroom-mode
 	:defer t
 	:commands writeroom-mode
 	:config
 	(setq writeroom-global-effects (remove 'writeroom-set-fullscreen
 																				 writeroom-global-effects)))
-;; Writeroom:1 ends here
 
-;; [[file:Sacha.org::#try-redacting][Try redacting:2]]
 (with-eval-after-load 'notmuch
 (advice-add
  #'notmuch-show
  :after #'sacha-redact-emails))
-;; Try redacting:2 ends here
 
-;; [[file:Sacha.org::#markdown][Markdown:1]]
 (use-package markdown-mode
   :if sacha-laptop-p
   :mode ("\\.\\(njk\\|md\\)\\'" . markdown-mode))
-;; Markdown:1 ends here
 
-;; [[file:Sacha.org::#screenshot][Take screenshots in different ways:2]]
 (with-eval-after-load 'sacha-image
 	(add-hook 'sacha-screenshot-hook 'sacha-save-screenshot))
 (keymap-global-set "C-c s" #'sacha-screenshot)
 (keymap-global-set "s-s" #'sacha-screenshot)
-;; Take screenshots in different ways:2 ends here
 
-;; [[file:Sacha.org::#avoiding-weasel-words][Avoiding weasel words:1]]
 (use-package artbollocks-mode
   :if sacha-laptop-p
   :defer t
@@ -1747,74 +1455,57 @@ sacha-toggle-now
     ;; Don't show the art critic words, or at least until I figure
     ;; out my own jargon
     (setq artbollocks-jargon nil)))
-;; Avoiding weasel words:1 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-visual-line][Visual line:1]]
-  (global-visual-line-mode)
-  (add-hook 'minibuffer-mode-hook (lambda () (visual-line-mode -1)))
-;; Visual line:1 ends here
+(global-visual-line-mode)
+(add-hook 'minibuffer-mode-hook (lambda () (visual-line-mode -1)))
 
-;; [[file:Sacha.org::#unicode][Unicode:1]]
-  (defmacro sacha-insert-unicode (unicode-name)
-    `(lambda () (interactive)
-       (insert-char (cdr (assoc-string ,unicode-name (ucs-names))))))
-  (keymap-global-set "C-x 8 s" (sacha-insert-unicode "ZERO WIDTH SPACE"))
-  (keymap-global-set "C-x 8 S" (sacha-insert-unicode "SNOWMAN"))
-;; Unicode:1 ends here
+(defmacro sacha-insert-unicode (unicode-name)
+  `(lambda () (interactive)
+     (insert-char (cdr (assoc-string ,unicode-name (ucs-names))))))
+(keymap-global-set "C-x 8 s" (sacha-insert-unicode "ZERO WIDTH SPACE"))
+(keymap-global-set "C-x 8 S" (sacha-insert-unicode "SNOWMAN"))
 
-;; [[file:Sacha.org::#clean-up-spaces][Clean up spaces:1]]
-  (keymap-global-set "M-SPC" 'cycle-spacing)
-  (keymap-global-set "M-S-SPC" " ")
-;; Clean up spaces:1 ends here
+(keymap-global-set "M-SPC" 'cycle-spacing)
+(keymap-global-set "M-S-SPC" " ")
 
-;; [[file:Sacha.org::#expand][Expand:1]]
-  (setq save-abbrevs 'silently)
-  (keymap-global-set "C-M-/" 'hippie-expand)
-;; Expand:1 ends here
+(setq save-abbrevs 'silently)
+(keymap-global-set "C-M-/" 'hippie-expand)
 
-;; [[file:Sacha.org::#expand][Expand:3]]
-  (setq hippie-expand-try-functions-list
-        '(yas-hippie-try-expand
-          try-expand-all-abbrevs
-          try-complete-file-name-partially
-          try-complete-file-name
-          try-expand-dabbrev
-          try-expand-dabbrev-from-kill
-          try-expand-dabbrev-all-buffers
-          try-expand-list
-          try-expand-line
-          try-complete-lisp-symbol-partially
-          try-complete-lisp-symbol))
-;; Expand:3 ends here
+(setq hippie-expand-try-functions-list
+      '(yas-hippie-try-expand
+        try-expand-all-abbrevs
+        try-complete-file-name-partially
+        try-complete-file-name
+        try-expand-dabbrev
+        try-expand-dabbrev-from-kill
+        try-expand-dabbrev-all-buffers
+        try-expand-list
+        try-expand-line
+        try-complete-lisp-symbol-partially
+        try-complete-lisp-symbol))
 
-;; [[file:Sacha.org::#expand][Expand:5]]
-  (define-advice he-substitute-string (:filter-args (args) suffix-strip)
-    "Filter ARG list for `he-substitute-string', truncating duplicated suffix.
-  ARGS is the raw argument list (STRING &optional TRANS-CASE).
+(define-advice he-substitute-string (:filter-args (args) suffix-strip)
+  "Filter ARG list for `he-substitute-string', truncating duplicated suffix.
+ARGS is the raw argument list (STRING &optional TRANS-CASE).
 
-  From https://code.tecosaur.net/tec/emacs-config/commit/1e6e64991e"
-    (pcase-let* ((`(,ins &optional ,trans-case) args)
+From https://code.tecosaur.net/tec/emacs-config/commit/1e6e64991e"
+  (pcase-let* ((`(,ins &optional ,trans-case) args)
 		 (rem (save-excursion
 			(goto-char (marker-position he-string-end))
 			(buffer-substring-no-properties
 			 (point) (line-end-position))))
 		 (ov (sacha-he-subst-suffix-overlap ins rem)))
-      (when (>= ov 0)
+    (when (>= ov 0)
 	(setq ins (substring ins 0 (- (length ins) ov))))
-      (list ins trans-case)))
-;; Expand:5 ends here
+    (list ins trans-case)))
 
-;; [[file:Sacha.org::#speech-recognition][Speech recognition:1]]
 (use-package caser
   :bind
   ("M-D" . caser-dashcase-dwim))
-;; Speech recognition:1 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-save-frame-reference][Save frame reference:2]]
+(require 'sacha-misc)
 (add-function :after after-focus-change-function #'sacha-track-active-frame)
-;; Save frame reference:2 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-talon][Talon:1]]
 (defvar sacha-talon-repl-socket-path "~/.talon/.sys/repl.sock"
 "Path to socket.")
 
@@ -1836,9 +1527,7 @@ sacha-toggle-now
 "Tell Talon to start listening."
 (interactive)
 (sacha-talon-send-action "actions.speech.enable()"))
-;; Talon:1 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-pending-indicator][Pending indicator:1]]
 (use-package pending
 	:vc (:url "https://github.com/jwiegley/pending"))
 
@@ -1848,9 +1537,7 @@ sacha-toggle-now
 							(lambda (p reason)
 								(pending--resolve-internal
 								 p :cancelled (or reason :cancelled-by-user) "" t))))
-;; Pending indicator:1 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-pending-indicator][Pending indicator:2]]
 (defvar sacha-whisper-pending-overlay nil "Overlay that will have the pending indicator.")
 
 ;;;###autoload
@@ -1880,31 +1567,39 @@ sacha-toggle-now
 	(when sacha-whisper-pending-overlay
 		(pending-finish sacha-whisper-pending-overlay ""))
 	text)
-;; Pending indicator:2 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-emacslisten-numbers-in-french][Numbers in French:2]]
   (use-package simulacrum)
   (use-package phony
     :load-path "~/vendor/phony.el"
+		:commands (phony-mode)
     :init
     (server-mode 1)
-  	(setq phony-export-function #'ignore)  ; don't actually use Talon for the recognition
+    (setq phony-recognition-engine nil)
+    (phony-mode 1)
     :config
-    (phony-mode 1))
-  (with-eval-after-load 'phony
-    (require 'phony-experimental)
-    (phony-experimental-set-parser-literal-normalizer
-     #'sacha-phony-sanitize-literal))
-  (use-package phony-talon-community-bindings
-    :load-path "~/vendor/phony.el")
+		(require 'phony-experimental)
+		(phony-experimental-set-parser-literal-normalizer
+     #'sacha-phony-sanitize-literal)
+		(load-file "~/sync/emacs/lisp/sacha-phony.el")
+		(setq phony--debounce-export-requests nil)
+		(phony--export-all))
+
+(use-package phony-talon-community-bindings
+  :load-path "~/vendor/phony.el")
   (use-package cursorfree
   	:load-path "~/vendor/cursorfree.el"
   	:config
   	(cursorfree-phony-mode)
   	)
-;; Numbers in French:2 ends here
 
-;; [[file:Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:1]]
+(use-package speech-commands-phony
+	:load-path "~/proj/speech-commands-phony"
+	:init
+	(require 'sc-basic)  ; add require lines for the different modules you want
+	(require 'sc-subed)
+	(require 'sc-org)
+	)
+
 (use-package whisper
 :load-path "~/proj/whisper.el"
 :preface (load "~/proj/whisper.el/whisper-autoloads.el" nil t)
@@ -1928,14 +1623,10 @@ sacha-toggle-now
  ("C-<f9>" . whisper-run)
  ("S-<f2>" . sacha-whisper-run-with-pending-indicator)
  ("S-<f9>" . sacha-whisper-replay)))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:1 ends here
 
-;; [[file:Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:3]]
 (with-eval-after-load 'whisper
   (add-hook 'whisper-before-transcription-hook #'sacha-whisper-set-temp-filename))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:3 ends here
 
-;; [[file:Sacha.org::whisper-insert-text-at-point-functions][whisper-insert-text-at-point-functions]]
 
 
 ;; Only works with my tweaks to whisper.el
@@ -1961,52 +1652,35 @@ sacha-toggle-now
 				sacha-whisper-maybe-type-with-hints
 				sacha-whisper-insert
 				sacha-whisper-reset)))
-;; whisper-insert-text-at-point-functions ends here
 
-;; [[file:Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:7]]
-(with-eval-after-load 'sacha-whisper
-	(add-hook 'modus-themes-after-load-theme-hook #'sacha-whisper-custom-faces))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:7 ends here
+(add-hook 'modus-themes-after-load-theme-hook #'sacha-whisper-custom-faces)
 
-;; [[file:Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:10]]
 (defvar sacha-voice-mark-indicator "☝️" "Indicate where the voice mark is.")
 (with-eval-after-load 'sacha-phony
 	(add-to-list 'mode-line-front-space '(:eval sacha-whisper-mode-indicator)))
 	(add-to-list 'mode-line-front-space '(:eval sacha-voice-mark-indicator))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:10 ends here
 
-;; [[file:Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:13]]
 (keymap-global-set "<f9>" #'sacha-whisper-run-at-point)
 (keymap-global-set "<kp-1>" #'whisper-run)
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:13 ends here
 
-;; [[file:Sacha.org::#multimedia-whisper][Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:15]]
 (with-eval-after-load 'org
 (add-hook 'org-clock-in-hook #'sacha-whisper-org-clear-saved-annotation))
-;; Using whisper.el to convert speech to text and save it to the currently clocked task in Org Mode or elsewhere:15 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-emacs-and-whisper-el-trying-out-different-speech-to-text-backends-and-models][Emacs and whisper.el: Trying out different speech-to-text backends and models:2]]
 (with-eval-after-load 'whisper
 (advice-add 'whisper--transcribe-via-local-server :override #'sacha-whisper--transcribe-via-local-server)
 (advice-add 'whisper--check-model-consistency :override #'sacha-whisper--check-model-consistency)
 ;;(advice-add 'whisper--ensure-server :override #'speech-input-speaches-server-start)
 )
-;; Emacs and whisper.el: Trying out different speech-to-text backends and models:2 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-emacs-and-whisper-el-trying-out-different-speech-to-text-backends-and-models][Emacs and whisper.el: Trying out different speech-to-text backends and models:7]]
 (setq whisper-model "Systran/faster-whisper-small.en"
       sacha-whisper-url-format "http://%s:%d/v1/audio/transcriptions")
-;; Emacs and whisper.el: Trying out different speech-to-text backends and models:7 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-queue-multiple-transcriptions-with-whisper-el-speech-recognition][Queuing multiple transcriptions with whisper.el speech recognition:2]]
 (keymap-global-set "<kp-9>" #'sacha-whisper-continue)
 (keymap-global-set "<kp-8>" #'sacha-whisper-discard-and-continue)
 (keymap-global-set "C-<kp-9>" #'sacha-whisper-done)
 (with-eval-after-load 'sacha-whisper
 (define-key sacha-whisper-simulated-continuous-mode-map [remap whisper-run] #'sacha-whisper-continue))
-;; Queuing multiple transcriptions with whisper.el speech recognition:2 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-using-silero-voice-activity-detection-to-automatically-queue-multiple-transcriptions-with-natrys-whisper-el][Using Silero voice activity detection to automatically queue multiple transcriptions with natrys/whisper.el:1]]
 (use-package speech-input
 :load-path "~/proj/speech-input/"
 :preface (load "~/proj/speech-input/speech-input-autoloads.el" nil t)
@@ -2016,14 +1690,14 @@ sacha-toggle-now
 "/home/sacha/vendor/speaches/compose.yaml" "up"))
 
 )
-;; Using Silero voice activity detection to automatically queue multiple transcriptions with natrys/whisper.el:1 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-using-silero-voice-activity-detection-to-automatically-queue-multiple-transcriptions-with-natrys-whisper-el][Using Silero voice activity detection to automatically queue multiple transcriptions with natrys/whisper.el:2]]
 (with-eval-after-load 'speech-input-vad
 (add-hook 'speech-input-vad-on-end-functions #'sacha-whisper-maybe-continue))
-;; Using Silero voice activity detection to automatically queue multiple transcriptions with natrys/whisper.el:2 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-slowly-building-speech-based-commands-for-emacs][Slowly building speech-based commands for Emacs:2]]
+(require 'sacha-vad-asr)
+(sacha-vad-asr-start)
+
+(load-file "~/sync/emacs/lisp/sacha-speech-input.el")
 (setq speech-input-commands
   `(("inline \\(.+\\)" . sacha-whisper-inline)
 		("task note,? \\(.+\\)" . sacha-whisper-always-insert-at-current-task)
@@ -2063,7 +1737,6 @@ sacha-toggle-now
 		("what can I say" . sacha-whisper-what-can-i-say)
 		("toot" . sacha-whisper-draft-toot)
 		("open \\(.+\\)" . sacha-whisper-open-favorite)
-		("jump \\(.+\\)" . sacha-whisper-avy-jump)
 		("\\(?:delete\\|s?kill\\) \\(?:row\\|line\\|ligne\\)s? \\(.+\\)" . sacha-whisper-delete-line)
 		("\\(?:indent\\) \\(?:row\\|line\\|ligne\\)s? \\(.+\\)" . sacha-whisper-indent-lines)
 		("\\(?:simple\\|symbol\\) \\(.+\\)" . sacha-whisper-avy-insert-symbol)
@@ -2099,34 +1772,22 @@ sacha-toggle-now
 		,(sacha-whisper-track "track Emacs" "Emacs")
 		,(sacha-whisper-track "Sleep")
 		))
-;; Slowly building speech-based commands for Emacs:2 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-keep-track-of-files-and-stats][Keep track of files and stats:2]]
 (with-eval-after-load 'whisper
   (add-hook 'whisper-after-transcription-hook 'sacha-whisper-add-text-properties 100))
-;; Keep track of files and stats:2 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api][Streaming speech recognition into Emacs using Google Chrome Web Speech API:5]]
 (with-eval-after-load 'sacha-speech
 (add-to-list 'sacha-speech-functions #'sacha-speech-append-to-etherpad))
-;; Streaming speech recognition into Emacs using Google Chrome Web Speech API:5 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api][Streaming speech recognition into Emacs using Google Chrome Web Speech API:7]]
 (with-eval-after-load 'sacha-speech
   (add-to-list 'sacha-speech-functions #'sacha-speech-send-to-erc))
-;; Streaming speech recognition into Emacs using Google Chrome Web Speech API:7 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api][Streaming speech recognition into Emacs using Google Chrome Web Speech API:9]]
 (with-eval-after-load 'sacha-speech
   (add-hook 'sacha-speech-functions #'sacha-speech-fix-common-errors -100))
-;; Streaming speech recognition into Emacs using Google Chrome Web Speech API:9 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-streaming-speech-recognition-into-emacs-using-google-chrome-web-speech-api-speech-and-subed-record][speech and subed-record:2]]
 (with-eval-after-load 'sacha-speech
 (add-to-list 'sacha-speech-functions #'sacha-speech-subed-record))
-;; speech and subed-record:2 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-orukeet][Orukeet:2]]
 (defvar sacha-orukeet-process nil)
 (defvar sacha-orukeet-dir "~/vendor/orukeet")
 (defvar sacha-orukeet-command `(,(expand-file-name ".venv/bin/python" sacha-orukeet-dir)
@@ -2152,9 +1813,7 @@ sacha-toggle-now
 		(kill-process sacha-orukeet-process))
 	(sleep-for 0.1)
 	(sacha-orukeet-ensure))
-;; Orukeet:2 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-speech-recognition-orukeet][Orukeet:3]]
 (setq whisper-server-mode 'openai
     whisper-openai-api-baseurl "http://localhost:8003/"
     whisper-openai-api-key "not needed"
@@ -2162,22 +1821,16 @@ sacha-toggle-now
 		      whisper-server-port 8003)
 (when sacha-laptop-p
 	(sacha-orukeet-ensure))
-;; Orukeet:3 ends here
 
-;; [[file:Sacha.org::#utf-8][UTF-8:1]]
 (prefer-coding-system 'utf-8)
 (when (display-graphic-p)
 (setq x-select-request-type '(UTF8_STRING COMPOUND_TEXT TEXT STRING)))
-;; UTF-8:1 ends here
 
-;; [[file:Sacha.org::#writing-and-editing-denote][Denote:1]]
 (use-package denote
 	:config
 	(setopt denote-directory "~/sync/Notes")
 )
-;; Denote:1 ends here
 
-;; [[file:Sacha.org::org-package-setup][org-package-setup]]
 (defvar sacha-org-inbox-file "~/sync/orgzly/Inbox.org")
 (use-package org
 :load-path ("~/vendor/org-mode/lisp" "~/vendor/org-mode/contrib/lisp")
@@ -2192,9 +1845,7 @@ sacha-toggle-now
       (org-export-with-sub-superscripts nil)
       (org-footnote-section nil)
       (org-fold-catch-invisible-edits 'smart))
-;; org-package-setup ends here
 
-;; [[file:Sacha.org::#org-mode-store-all-matching-links][Store all matching links:1]]
 ;;;###autoload
 (defun sacha-org-all-links-from-context ()
   "Return all links that match at this point.
@@ -2220,38 +1871,34 @@ Based on `org-link--try-link-store-functions'."
 									(plist-get o :description))))
 			 results-alist
 			 "\n"))))
-;; Store all matching links:1 ends here
 
-;; [[file:Sacha.org::#org-mode-notifications][Notifications:1]]
-  (defvar sacha-libnotify-chime "/home/sacha/proj/french/chime.opus" "Path to chime.")
-  (defun sacha-persistent-libnotify (info)
-      "Send a persistent, non-expiring libnotify alert."
-      (let ((title (plist-get info :title))
-            (body (plist-get info :message))
-            (severity (plist-get info :severity)))
-  			(start-process "alert-sound" nil
-                       "paplay" sacha-libnotify-chime)
-        (start-process "persistent-alert" nil
-                       "notify-send"
-                       title body
-                       "-u" "critical"
-                       "-t" "0")))
-  (with-eval-after-load 'alert
-  	(alert-define-style 'sacha-libnotify-persistent
-                        :title "Persistent Libnotify"
-                        :notifier #'sacha-persistent-libnotify))
-  (use-package org-alert :ensure t
-    :commands (org-alert-enable)
-  	:init
-  	(setq alert-default-style 'sacha-libnotify-persistent)
-  	(setq org-alert-interval 60
-  				org-alert-notify-cutoff 1
-  				org-alert-notify-after-event-cutoff 1)
-  	(org-alert-enable)
-  )
-;; Notifications:1 ends here
+(defvar sacha-libnotify-chime "/home/sacha/proj/french/chime.opus" "Path to chime.")
+(defun sacha-persistent-libnotify (info)
+    "Send a persistent, non-expiring libnotify alert."
+    (let ((title (plist-get info :title))
+          (body (plist-get info :message))
+          (severity (plist-get info :severity)))
+			(start-process "alert-sound" nil
+                     "paplay" sacha-libnotify-chime)
+      (start-process "persistent-alert" nil
+                     "notify-send"
+                     title body
+                     "-u" "critical"
+                     "-t" "0")))
+(with-eval-after-load 'alert
+	(alert-define-style 'sacha-libnotify-persistent
+                      :title "Persistent Libnotify"
+                      :notifier #'sacha-persistent-libnotify))
+(use-package org-alert :ensure t
+  :commands (org-alert-enable)
+	:init
+	(setq alert-default-style 'sacha-libnotify-persistent)
+	(setq org-alert-interval 60
+				org-alert-notify-cutoff 1
+				org-alert-notify-after-event-cutoff 1)
+	(org-alert-enable)
+)
 
-;; [[file:Sacha.org::#org-mode-folding-list-items][Folding list items:1]]
 ;;;###autoload
 (defun  sacha-org-fold-top-item-list-level ()
 "Toggle showing only the top item list level."
@@ -2269,9 +1916,7 @@ Based on `org-link--try-link-store-functions'."
 					    (dolist (e (org-list-get-all-items (point) struct prevs))
 						    (org-list-set-item-visibility e struct 'folded))
 					    (goto-char (if (< end eos) end eos))))))))
-;; Folding list items:1 ends here
 
-;; [[file:Sacha.org::#org-mode-link-to-the-part-of-my-config-that-defines-a-function][Link to the part of my config that defines a function:2]]
 (with-eval-after-load 'org
 	(org-link-set-parameters "dotfun"
 													 :complete 'sacha-org-dotemacs-function-complete
@@ -2279,13 +1924,9 @@ Based on `org-link--try-link-store-functions'."
 													 :open 'sacha-org-dotemacs-function-open
 													 :insert-description #'sacha-org-dotemacs-function-insert-description))
 ;; (sacha-org-link-to-dotemacs-function 'sacha-learn-lang-write-journal-entries-for-subtree)
-;; Link to the part of my config that defines a function:2 ends here
 
-;; [[file:Sacha.org::#org-mode-time-zones][Time zones:2]]
 (setq sacha-time-zones '("US/Eastern" "US/Central" "US/Mountain" "US/Pacific" "UTC" "Europe/Paris" "Europe/Athens" "Asia/Kolkata" "Asia/Singapore" "Asia/Tokyo"))
-;; Time zones:2 ends here
 
-;; [[file:Sacha.org::#org-mode-set-file-property][Set file property:1]]
 ;;;###autoload
 (defun sacha-org-set-file-property (property value)
 	"Set PROPERTY to VALUE using #+keywords."
@@ -2328,39 +1969,27 @@ Based on `org-link--try-link-store-functions'."
 			(sacha-org-set-file-property "MODIFIED" "2026-01-01")
 			(buffer-substring-no-properties (point-min) (point-max)))
 		"#+OTHER: 1\n#+MODIFIED: 2026-01-01\n* This is a heading\n")))
-;; Set file property:1 ends here
 
-;; [[file:Sacha.org::#org-mode-automatically-continue-lists][Automatically continue lists:2]]
 (use-package org-autolist
   :hook
   ((org-mode . org-autolist-mode)
    (org-metareturn . sacha-org-autolist-allow-newlines)))
-;; Automatically continue lists:2 ends here
 
-;; [[file:Sacha.org::#org-mode-pdfs][PDFs:1]]
 (use-package org-pdftools
 :hook (org-mode . org-pdftools-setup-link))
-;; PDFs:1 ends here
 
-;; [[file:Sacha.org::#org-mode-after-i-jump-to-a-task-from-org-clock-goto-narrow-to-it-automatically][After I jump to a task from org-clock-goto, narrow to it automatically:1]]
 (with-eval-after-load 'org
 (add-hook 'org-clock-goto-hook #'org-narrow-to-subtree)
 (add-hook 'org-agenda-after-show-hook #'org-narrow-to-subtree))
-;; After I jump to a task from org-clock-goto, narrow to it automatically:1 ends here
 
-;; [[file:Sacha.org::#org-refile-insert-link][Insert a link to an Org Mode heading from an org-refile prompt:2]]
 (with-eval-after-load 'marginalia
 	(add-to-list 'marginalia-prompt-categories '("Goto\\|Refile" . sacha-org-path)))
 (with-eval-after-load 'embark
 	(add-to-list 'embark-keymap-alist '(sacha-org-path . sacha-org-path-map)))
-;; Insert a link to an Org Mode heading from an org-refile prompt:2 ends here
 
-;; [[file:Sacha.org::#org-refile-insert-link][Insert a link to an Org Mode heading from an org-refile prompt:3]]
 (with-eval-after-load 'consult-org
 	(keymap-set embark-org-heading-map "L" #'embark-org-insert-link-to))
-;; Insert a link to an Org Mode heading from an org-refile prompt:3 ends here
 
-;; [[file:Sacha.org::#modules][Modules:1]]
 (setq org-modules '(org-habit
 		  org-mouse
 		  org-protocol
@@ -2376,17 +2005,13 @@ Based on `org-link--try-link-store-functions'."
 '(org-load-modules-maybe t))
 ;; Prepare stuff for org-export-backends
 (setq org-export-backends '(org latex icalendar html ascii))
-;; Modules:1 ends here
 
-;; [[file:Sacha.org::#keyboard-shortcuts][Keyboard shortcuts:1]]
 (keymap-global-set "C-c r" 'org-capture)
 (keymap-global-set "C-c a" 'org-agenda)
 (keymap-global-set "C-c l" 'org-store-link)
 (keymap-global-set "C-c L" 'org-insert-link-global)
 (keymap-global-set "C-c O" 'org-open-at-point-global)
-;; Keyboard shortcuts:1 ends here
 
-;; [[file:Sacha.org::#keyboard-shortcuts][Keyboard shortcuts:2]]
 (with-eval-after-load 'org
 (keymap-set org-mode-map "C-M-w" 'append-next-kill)
 (keymap-set org-mode-map "C-TAB" 'org-cycle)
@@ -2399,34 +2024,22 @@ Based on `org-link--try-link-store-functions'."
 
 (keymap-set org-mode-map "C-c C-p C-p" 'sacha-org-publish-maybe)
 (keymap-set org-mode-map "C-c C-r" 'sacha-org-refile-and-jump))
-;; Keyboard shortcuts:2 ends here
 
-;; [[file:Sacha.org::#keyboard-shortcuts][Keyboard shortcuts:3]]
 (with-eval-after-load 'org-agenda
 (keymap-set org-agenda-mode-map "i" 'org-agenda-clock-in))
-;; Keyboard shortcuts:3 ends here
 
-;; [[file:Sacha.org::#org-mode-keyboard-shortcuts-speed-commands-org-mode-cutting-the-current-list-item-including-nested-lists-with-a-speed-command][Org Mode: Cutting the current list item (including nested lists) with a speed command:2]]
 (setq org-use-speed-commands 'sacha-org-use-speed-commands-for-headings-and-lists)
-;; Org Mode: Cutting the current list item (including nested lists) with a speed command:2 ends here
 
-;; [[file:Sacha.org::#org-mode-keyboard-shortcuts-speed-commands-org-mode-cutting-the-current-list-item-including-nested-lists-with-a-speed-command][Org Mode: Cutting the current list item (including nested lists) with a speed command:4]]
 (with-eval-after-load 'org
 	(setf (alist-get "k" org-speed-commands nil nil #'string=)
 				#'sacha-org-cut-subtree-or-list-item))
-;; Org Mode: Cutting the current list item (including nested lists) with a speed command:4 ends here
 
-;; [[file:Sacha.org::#org-mode-keyboard-shortcuts-other-speed-commands][Other speed commands:1]]
 (setq org-use-effective-time t)
-;; Other speed commands:1 ends here
 
-;; [[file:Sacha.org::#org-mode-keyboard-shortcuts-other-speed-commands][Other speed commands:4]]
 (with-eval-after-load 'embark-org
 	(bind-key "W" #'sacha-embark-org-copy-subtree-text 'embark-org-heading-map)
 	)
-;; Other speed commands:4 ends here
 
-;; [[file:Sacha.org::#org-mode-keyboard-shortcuts-other-speed-commands][Other speed commands:6]]
 (with-eval-after-load 'org
   (let ((listvar (if (boundp 'org-speed-commands) 'org-speed-commands
                    'org-speed-commands-user)))
@@ -2441,9 +2054,7 @@ Based on `org-link--try-link-store-functions'."
     (add-to-list listvar '("o" call-interactively 'org-clock-out))
     (add-to-list listvar '("$" call-interactively 'org-archive-subtree)))
   (keymap-set org-agenda-mode-map "!" 'sacha-org-clock-in-and-track))
-;; Other speed commands:6 ends here
 
-;; [[file:Sacha.org::#org-navigation][Org navigation:1]]
 (setq org-goto-interface 'outline-path-completion
     org-goto-max-level 10)
 (require 'imenu)
@@ -2454,27 +2065,19 @@ Based on `org-link--try-link-store-functions'."
 (keymap-global-set "C-c C-w" 'org-refile)
 (setq org-cycle-include-plain-lists 'integrate)
 (setq org-catch-invisible-edits 'show-and-error)
-;; Org navigation:1 ends here
 
-;; [[file:Sacha.org::#viewing-navigating-and-editing-the-org-tree][Viewing, navigating, and editing the Org tree:1]]
 (with-eval-after-load 'org
 (keymap-set org-mode-map "C-c k" 'org-cut-subtree)
 (setq org-yank-adjusted-subtrees t))
-;; Viewing, navigating, and editing the Org tree:1 ends here
 
-;; [[file:Sacha.org::#finding-sacha-place-on-a-small-mobile-screen-with-org-back-to-heading][Finding my place on a small mobile screen with org-back-to-heading:1]]
 (use-package org
 :bind (:map org-mode-map
 	    ("C-c b" . outline-previous-heading)
 	    ("C-c p" . org-display-outline-path)))
-;; Finding my place on a small mobile screen with org-back-to-heading:1 ends here
 
-;; [[file:Sacha.org::#taking-notes][Taking notes:1]]
 (setq org-directory "~/sync/orgzly/")
 (setq org-default-notes-file "~/sync/orgzly/organizer.org")
-;; Taking notes:1 ends here
 
-;; [[file:Sacha.org::#templates][Templates:2]]
 (defvar sacha-org-basic-task-template "* TODO %^{Task}
          :PROPERTIES:
          :Effort: %^{effort|1:00|0:05|0:15|0:30|2:00|4:00}
@@ -2495,7 +2098,8 @@ Based on `org-link--try-link-store-functions'."
 	(goto-char (org-capture-get :pos))
 	(when (and (eq (car sacha-org-inbox-target) 'file)
 						 (org-at-heading-p))
-		(open-line 1)))
+		(open-line 1))
+	(current-buffer))
 
 (with-eval-after-load 'org-capture
 	(defvar sacha-org-inbox-target
@@ -2681,23 +2285,15 @@ Based on `org-link--try-link-store-functions'."
 
 
 ;;(keymap-global-set (kbd "<f5>") 'org-capture)
-;; Templates:2 ends here
 
-;; [[file:Sacha.org::#allow-refiling-in-the-middle-ish-of-a-capture][Allow refiling in the middle(ish) of a capture:2]]
 (with-eval-after-load 'org-capture
   (keymap-set org-capture-mode-map "C-c C-r" 'sacha-org-refile-and-jump))
-;; Allow refiling in the middle(ish) of a capture:2 ends here
 
-;; [[file:Sacha.org::#try-out-this-capture-command][Try out this capture command:1]]
 (use-package git-link :defer t)
 (keymap-global-set "C-c c" 'jf/capture-region-contents-with-metadata)
-;; Try out this capture command:1 ends here
 
-;; [[file:Sacha.org::#org-mode-tasks-managing-tasks-get-things-to-be-set-to-todo-when-they-repeat][Get things to be set to TODO when they repeat:1]]
 (setq org-todo-repeat-to-state "TODO")
-;; Get things to be set to TODO when they repeat:1 ends here
 
-;; [[file:Sacha.org::#todo-keywords][Track TODO state:1]]
 (setq org-todo-keywords
     '((sequence
        "STARTED(s)"
@@ -2705,28 +2301,21 @@ Based on `org-link--try-link-store-functions'."
        "TOBLOG(b)"
        "WAITING(w@/!)"
        "READY(r)"
+			 "RUNNING"
        "SOMEDAY(.)" "BLOCKED(k@/!)" "|" "DONE(x!)" "CANCELLED(c)")
       (sequence "PROJECT" "|" "DONE(x)")
       (sequence "LEARN" "TRY" "TEACH" "|" "COMPLETE(x)")
       (sequence "TOSKETCH" "SKETCHED" "|" "POSTED")
       (sequence "TOBUY" "TOSHRINK" "TOCUT"  "TOSEW" "|" "DONE(x)")
       (sequence "TODELEGATE(-)" "DELEGATED(d)" "|" "COMPLETE(x)")))
-;; Track TODO state:1 ends here
 
-;; [[file:Sacha.org::#todo-keywords][Track TODO state:2]]
 (setq org-log-done 'time)
-;; Track TODO state:2 ends here
 
-;; [[file:Sacha.org::#sacha-org-todo-set-keyword-faces][Change Org Mode TODO keyword color based on the state and the current Modus theme:2]]
 (with-eval-after-load 'modus-themes
 	(add-hook 'modus-themes-after-load-theme-hook #'sacha-org-todo-set-keyword-faces))
-;; Change Org Mode TODO keyword color based on the state and the current Modus theme:2 ends here
 
-;; [[file:Sacha.org::#projects][Projects:1]]
-(setq org-tags-exclude-from-inheritance '("project" "inboxtarget"))
-;; Projects:1 ends here
+(setq org-tags-exclude-from-inheritance '("project" "inboxtarget" "topic"))
 
-;; [[file:Sacha.org::#projects][Projects:2]]
 (with-eval-after-load 'org
 (let ((listvar (if (boundp 'org-speed-commands) 'org-speed-commands
 		 'org-speed-commands-user)))
@@ -2735,16 +2324,12 @@ Based on `org-link--try-link-store-functions'."
   (add-to-list listvar '("T" sacha-org-agenda-for-subtree))
   (add-to-list listvar '("b" sacha-org-bounce-to-file))))
 
-;; Projects:2 ends here
 
-;; [[file:Sacha.org::#projects][Projects:4]]
 (with-eval-after-load 'org
 (let ((listvar (if (boundp 'org-speed-commands) 'org-speed-commands
 		 'org-speed-commands-user)))
   (add-to-list listvar '("S" call-interactively 'org-sort))))
-;; Projects:4 ends here
 
-;; [[file:Sacha.org::#tag-tasks-with-gtd-ish-contexts][Tag tasks with GTD-ish contexts:1]]
 (setq org-tag-alist '(("work" . ?b)
 		    ("home" . ?h)
 		    ("writing" . ?w)
@@ -2760,15 +2345,11 @@ Based on `org-link--try-link-store-functions'."
 		    ("quantified" . ?q)
 		    ("shopping" .?s)
 		    ("focus" . ?f)))
-;; Tag tasks with GTD-ish contexts:1 ends here
 
-;; [[file:Sacha.org::#enable-filtering-by-effort-estimates][Enable filtering by effort estimates:1]]
 (with-eval-after-load 'org
 	(add-to-list 'org-global-properties
 							 '("Effort_ALL". "0:05 0:15 0:30 1:00 2:00 3:00 4:00")))
-;; Enable filtering by effort estimates:1 ends here
 
-;; [[file:Sacha.org::#track-time][Track time:1]]
 (use-package org
 :init
 (progn
@@ -2784,40 +2365,26 @@ Based on `org-link--try-link-store-functions'."
   (setq org-clock-report-include-clocking-task t))
 :config
 (org-clock-persistence-insinuate))
-;; Track time:1 ends here
 
-;; [[file:Sacha.org::#track-time][Track time:2]]
 (setq org-log-into-drawer "LOGBOOK")
 (setq org-clock-into-drawer 1)
-;; Track time:2 ends here
 
-;; [[file:Sacha.org::#habits][Habits:1]]
 (setq org-habit-graph-column 80)
 (setq org-habit-show-habits-only-for-today nil)
-;; Habits:1 ends here
 
-;; [[file:Sacha.org::#subset][Estimating tasks:1]]
 (add-hook 'org-clock-in-prepare-hook
 	'sacha-org-mode-ask-effort)
-;; Estimating tasks:1 ends here
 
-;; [[file:Sacha.org::#flexible-scheduling-of-tasks][Flexible scheduling of tasks:1]]
 ;; Get this from https://raw.github.com/chenfengyuan/elisp/master/next-spec-day.el
 (load "~/elisp/next-spec-day.el" t)
-;; Flexible scheduling of tasks:1 ends here
 
-;; [[file:Sacha.org::#task-dependencies][Task dependencies:1]]
 (setq org-enforce-todo-dependencies t)
 (setq org-track-ordered-property-with-tag t)
 (setq org-agenda-dim-blocked-tasks t)
-;; Task dependencies:1 ends here
 
-;; [[file:Sacha.org::#org-mode-tasks-checklists][Checklists:1]]
 (with-eval-after-load 'org
 	(require 'org-checklist))
-;; Checklists:1 ends here
 
-;; [[file:Sacha.org::#structure-templates][Structure templates:1]]
 (setq org-structure-template-alist
     '(("a" . "export ascii")
       ("C" . "center")
@@ -2837,14 +2404,10 @@ Based on `org-link--try-link-store-functions'."
       ("S" . "src sh")
       ("u" . "update")
       ("v" . "verse")))
-;; Structure templates:1 ends here
 
-;; [[file:Sacha.org::#structure-templates][Structure templates:3]]
 (eval-after-load 'ox
   '(add-to-list 'org-export-filter-special-block-functions 'sacha-org-html-quote2))
-;; Structure templates:3 ends here
 
-;; [[file:Sacha.org::#project_subtasks][Basic configuration:1]]
 (defvar sacha-kid-org-file nil "Defined in secrets")
 (setq sacha-org-agenda-files
     (delq nil
@@ -2879,9 +2442,7 @@ Based on `org-link--try-link-store-functions'."
 (setq org-agenda-files sacha-org-agenda-files)
 (setq org-agenda-dim-blocked-tasks nil)
 (add-to-list 'auto-mode-alist '("\\.txt$" . org-mode))
-;; Basic configuration:1 ends here
 
-;; [[file:Sacha.org::#project_subtasks][Basic configuration:2]]
 (setq org-agenda-span 2)
 (setq org-agenda-tags-column -100) ; take advantage of the screen width
 (setq org-agenda-sticky nil)
@@ -2896,18 +2457,12 @@ Based on `org-link--try-link-store-functions'."
         (800 1000 1200 1400 1600 1800 2000)
         "......" "----------------"))
 (setq org-columns-default-format "%14SCHEDULED %Effort{:} %1PRIORITY %TODO %50ITEM %TAGS")
-;; Basic configuration:2 ends here
 
-;; [[file:Sacha.org::#project_subtasks][Basic configuration:3]]
 (with-eval-after-load 'org
 	(keymap-set org-agenda-mode-map "Y" 'org-agenda-todo-yesterday))
-;; Basic configuration:3 ends here
 
-;; [[file:Sacha.org::#starting-sacha-weeks-on-saturday][Starting my weeks on Saturday:1]]
 (setq org-agenda-start-on-weekday 6)
-;; Starting my weeks on Saturday:1 ends here
 
-;; [[file:Sacha.org::#org-agenda-custom-commands][Org agenda custom commands:1]]
 (keymap-global-set "<apps> a" 'org-agenda)
 (setq sacha-org-agenda-contexts
       '((tags-todo "phone")
@@ -2918,9 +2473,7 @@ Based on `org-link--try-link-store-functions'."
       (tags-todo "computer")
       (tags-todo "home")
       (tags-todo "errands")))
-;; Org agenda custom commands:1 ends here
 
-;; [[file:Sacha.org::#org-agenda-custom-commands][Org agenda custom commands:3]]
 (use-package org-super-agenda
 	:init
 	(org-super-agenda-mode 1))
@@ -3116,30 +2669,20 @@ Based on `org-link--try-link-store-functions'."
         ("8" "List projects with tasks" sacha-org-agenda-projects-and-tasks
          "+PROJECT"
          ((org-agenda-max-entries 3)))))
-;; Org agenda custom commands:3 ends here
 
-;; [[file:Sacha.org::#making-it-easier-to-tag-inbox-items][Making it easier to tag inbox items:1]]
 (setq org-complete-tags-always-offer-all-agenda-tags t)
 (setq org-use-fast-tag-selection nil)
-;; Making it easier to tag inbox items:1 ends here
 
-;; [[file:Sacha.org::#make-it-easy-to-mark-a-task-as-done][Make it easy to mark a task as done:2]]
 ;; Override the key definition for org-exit
 (define-key org-agenda-mode-map "x" 'sacha-org-agenda-done)
-;; Make it easy to mark a task as done:2 ends here
 
-;; [[file:Sacha.org::#make-it-easy-to-mark-a-task-as-done-and-create-a-follow-up-task][Make it easy to mark a task as done and create a follow-up task:2]]
 ;; Override the key definition
 (define-key org-agenda-mode-map "F" 'sacha-org-agenda-mark-done-and-add-followup)
-;; Make it easy to mark a task as done and create a follow-up task:2 ends here
 
-;; [[file:Sacha.org::#capture-something-based-on-the-agenda][Capture something based on the agenda:2]]
 
 ;; New key assignment
 (define-key org-agenda-mode-map "N" 'sacha-org-agenda-new)
-;; Capture something based on the agenda:2 ends here
 
-;; [[file:Sacha.org::#sorting-by-date-and-priority][Sorting by date and priority:1]]
 (setq org-agenda-sorting-strategy
     '((agenda time-up priority-down tag-up category-keep)
       ;; (todo user-defined-up todo-state-up priority-down effort-up)
@@ -3147,23 +2690,17 @@ Based on `org-link--try-link-store-functions'."
 ;        (tags user-defined-up)
       (search category-keep)))
 (setq org-agenda-cmp-user-defined 'sacha-org-sort-agenda-items-user-defined)
-;; Sorting by date and priority:1 ends here
 
-;; [[file:Sacha.org::#preventing-things-from-falling-through-the-cracks][Preventing things from falling through the cracks:2]]
 (setq org-stuck-projects
       '("+PROJECT-MAYBE-DONE"
         ("TODO")
         nil
         "\\<IGNORE\\>"))
-;; Preventing things from falling through the cracks:2 ends here
 
-;; [[file:Sacha.org::#weekly-review][Weekly review:1]]
 (use-package quantified :ensure nil :load-path "~/proj/quantified/lisp"
   :preface (load-file "~/proj/quantified/quantified-autoloads.el")
   :unless sacha-phone-p)
-;; Weekly review:1 ends here
 
-;; [[file:Sacha.org::#refiling][Basic refiling configuration:1]]
 (setq org-reverse-note-order t) ; I want new notes prepended
 (setq org-refile-use-outline-path 'title)  ; distinguish between files named the same
 (setq org-outline-path-complete-in-steps nil)
@@ -3195,28 +2732,20 @@ Based on `org-link--try-link-store-functions'."
 				(("~/sync/orgzly/news.org")
 				 . (:maxlevel . 1))
 				))
-;; Basic refiling configuration:1 ends here
 
-;; [[file:Sacha.org::#refile-inbox][Refile inbox entries to a smaller set of org-refile-targets:2]]
 (keymap-global-set "C-c w" 'sacha-org-refile-to-target-or-subset)
-;; Refile inbox entries to a smaller set of org-refile-targets:2 ends here
 
-;; [[file:Sacha.org::#refile-tags][Automatically refiling Org Mode headings based on tags:2]]
 (setq sacha-org-tag-target-files
 		  (append '("~/sync/orgzly/news.org"
 							  "~/sync/orgzly/resources.org"
 							  "~/proj/stream/index.org")
 						  org-agenda-files))
-;; Automatically refiling Org Mode headings based on tags:2 ends here
 
-;; [[file:Sacha.org::#quickly-refiling-org-mode-notes-to-headings-in-the-same-file][Refiling Org Mode notes to headings in the same file:2]]
 (with-eval-after-load 'org
 (push '("w" call-interactively 'org-refile) org-speed-commands)
 (push '("W" call-interactively 'sacha-org-refile-in-file) org-speed-commands)
 (push '("." call-interactively 'sacha-org-refile-to-previous) org-speed-commands))
-;; Refiling Org Mode notes to headings in the same file:2 ends here
 
-;; [[file:Sacha.org::#org-contacts][Contacts:1]]
 (use-package org-contacts
 	:commands org-contacts-filter
 	:hook
@@ -3224,18 +2753,14 @@ Based on `org-link--try-link-store-functions'."
 (with-eval-after-load 'emacsconf-mail
 	(advice-add #'emacsconf-mail-prepare :around #'sacha-message-greet-contacts-skip))
 (setq org-contacts-files '("~/sync/orgzly/people.org" "~/proj/emacsconf/2026/private/conf.org"))
-;; Contacts:1 ends here
 
-;; [[file:Sacha.org::#inserting-code][Inserting code:2]]
 (use-package org
   :hook (org-mode . org-indent-mode)
   :config
   (setq org-indent-indentation-per-level 2)
   (setq org-edit-src-content-indentation 0)
   (setq org-src-preserve-indentation t))
-;; Inserting code:2 ends here
 
-;; [[file:Sacha.org::#org-bookmarks][Favorites:2]]
 (with-eval-after-load
  'embark
  (keymap-set embark-org-link-map "s" #'sacha-org-favorite-save-link))
@@ -3245,13 +2770,9 @@ Based on `org-link--try-link-store-functions'."
 	 "favorite"
 	 :complete #'sacha-org-favorite-complete
 	 :insert-description #'sacha-org-link-insert-description))
-;; Favorites:2 ends here
 
-;; [[file:Sacha.org::#org-babel][Org Babel:1]]
 (setq org-edit-src-auto-save-idle-delay 5)
-;; Org Babel:1 ends here
 
-;; [[file:Sacha.org::org-babel-default-header-args][org-babel-default-header-args]]
 (setq org-babel-default-header-args
     '((:session . "none")
       (:results . "drawer replace")
@@ -3261,92 +2782,65 @@ Based on `org-link--try-link-store-functions'."
       (:eval . "never-export") ;; explicitly evaluate blocks instead of evaluating them during export
       (:hlines . "no")
       (:tangle . "no"))) ;; I have to explicitly set up blocks for tangling
-;; org-babel-default-header-args ends here
 
-;; [[file:Sacha.org::#org-babel-comments][Linking to Org Babel source in a comment, and making that always use file links:2]]
 (advice-add #'org-babel-tangle--unbracketed-link
 						:around (lambda (old-fun &rest args)
 											(let (org-link-parameters)
 												(apply old-fun args))))
-;; Linking to Org Babel source in a comment, and making that always use file links:2 ends here
 
-;; [[file:Sacha.org::tangle-config][tangle-config]]
 (setq sacha-emacs-config-url "https://sachachua.com/dotemacs")
 (with-eval-after-load 'org
 (add-hook 'org-babel-pre-tangle-hook #'sacha-emacs-config-prepare-to-tangle)
 (add-hook 'org-babel-post-tangle-hook #'sacha-org-babel-post-tangle-insert-boilerplate-for-sacha-lisp))
-;; tangle-config ends here
 
-;; [[file:Sacha.org::#format-source][Format source:2]]
 (use-package format-all :if sacha-laptop-p :defer t)
 (with-eval-after-load 'org
   (advice-add #'org-edit-src-exit :before #'sacha-format-all-advice))
-;; Format source:2 ends here
 
-;; [[file:Sacha.org::#json][JSON:2]]
 (defalias 'org-babel-execute:json #'sacha-org-babel-execute:json)
-;; JSON:2 ends here
 
-;; [[file:Sacha.org::#jq][JQ:1]]
 (use-package jq-mode
 	:vc (:url "https://github.com/ljos/jq-mode")
 	:defer t
 	:config
 	(org-babel-do-load-languages 'org-babel-load-languages
 															 '((jq . t))))
-;; JQ:1 ends here
 
-;; [[file:Sacha.org::#let-s-try-literate-elisp][Let's try literate-elisp:1]]
 (use-package literate-elisp :if sacha-laptop-p :defer t)
-;; Let's try literate-elisp:1 ends here
 
-;; [[file:Sacha.org::#org-mode-publishing-warn-if-i-m-exporting-placeholders-or-private-information][Warn if I'm exporting placeholders or private information:2]]
 (with-eval-after-load 'ox
 	(add-hook 'org-export-before-processing-functions 'sacha-org-export-warn))
-;; Warn if I'm exporting placeholders or private information:2 ends here
 
-;; [[file:Sacha.org::#org-mode-publishing-exclude-heading-by-tag-based-on-backend][Exclude heading by tag based on backend:2]]
 (with-eval-after-load 'org
 	(add-hook 'org-export-before-parsing-hook #'sacha-org-export-exclude-by-backend)
 	(add-hook 'org-export-filter-parse-tree-functions #'sacha-org-export-hide-tags))
-;; Exclude heading by tag based on backend:2 ends here
 
-;; [[file:Sacha.org::#org-mode-publishing-html][HTML:1]]
 (setq org-icalendar-timezone "America/Toronto")
+(setq org-icalendar-date-time-format ":%Y%m%dT%H%M%SZ")  ; use UTC when exporting
 (setq org-html-datetime-formats '("%F" . "%FT%T%z"))
 (setq org-html-self-link-headlines t)
-;; HTML:1 ends here
 
-;; [[file:Sacha.org::#org-mode-publishing-changing-org-mode-underlines-to-the-html-mark-element][Changing Org Mode underlines to the HTML mark element:1]]
 (with-eval-after-load 'ox-html
 	(setf (alist-get 'underline org-html-text-markup-alist)
 				"<mark>%s</mark>"))
-;; Changing Org Mode underlines to the HTML mark element:1 ends here
 
-;; [[file:Sacha.org::#org-mode-publishing-changing-org-mode-underlines-to-the-html-mark-element][Changing Org Mode underlines to the HTML mark element:3]]
 (with-eval-after-load 'org
 	(org-link-set-parameters "hl" :export 'sacha-org-highlight-export))
-;; Changing Org Mode underlines to the HTML mark element:3 ends here
 
-;; [[file:Sacha.org::#org-mode-publishing-html-export-html-copy-files-and-serve-via-simple-httpd][Org Mode: Export HTML, copy files, and serve the results via simple-httpd so that media files work:1]]
 (use-package simple-httpd
 :config
 (setq httpd-root (make-temp-file "httpd" t))
 :hook
 (httpd-stop . sacha-simple-httpd-remove-temporary-root)
 (kill-emacs . httpd-stop))
-;; Org Mode: Export HTML, copy files, and serve the results via simple-httpd so that media files work:1 ends here
 
-;; [[file:Sacha.org::#org-mode-publishing-html-export-html-copy-files-and-serve-via-simple-httpd][Org Mode: Export HTML, copy files, and serve the results via simple-httpd so that media files work:3]]
 (with-eval-after-load 'ox
 (org-export-define-derived-backend 'sacha-html-served 'html
   :menu-entry
   '(?s "Export to HTML and Serve"
        ((?b "Buffer"  sacha-org-serve-buffer)
 	(?s "Subtree" sacha-org-serve-subtree)))))
-;; Org Mode: Export HTML, copy files, and serve the results via simple-httpd so that media files work:3 ends here
 
-;; [[file:Sacha.org::#11ty][11ty static site generation:1]]
 (use-package ox-11ty
 :if sacha-laptop-p
 :load-path "~/proj/ox-11ty"
@@ -3355,14 +2849,10 @@ Based on `org-link--try-link-store-functions'."
       (setq org-html-toplevel-hlevel 3)
       (setq org-11ty-skip-private-files-regexp "\\(Inbox\\|organizer\\|business\\)\.org\\|gpg$\\|sacha-private\\|sacha-secret\\|\\.emacs\\.secrets\\|\\.env")
       (advice-add 'org-11ty--front-matter :filter-return #'sacha-org-11ty-rewrite-tags))
-;; 11ty static site generation:1 ends here
 
-;; [[file:Sacha.org::#org-mode-publishing-11ty-static-site-generation-making-podcasts-easier-to-publish][Making podcasts easier to publish:2]]
 (with-eval-after-load 'ox-11ty
 	(add-to-list 'org-11ty-front-matter-functions #'sacha-org-11ty-add-podcast-frontmatter))
-;; Making podcasts easier to publish:2 ends here
 
-;; [[file:Sacha.org::#org-mode-publishing-11ty-static-site-generation-linking-to-blog-topics][Linking to blog topics:2]]
 (with-eval-after-load 'org
 (org-link-set-parameters
        "topic"
@@ -3371,9 +2861,7 @@ Based on `org-link--try-link-store-functions'."
        :insert-description #'sacha-org-link-insert-description
        :export #'sacha-org-topic-export
        :complete #'sacha-org-topic-complete))
-;; Linking to blog topics:2 ends here
 
-;; [[file:Sacha.org::#linking-to-blog-posts][Linking to blog posts:2]]
 (with-eval-after-load 'org
 	(org-link-set-parameters
 	 "blog"
@@ -3382,9 +2870,7 @@ Based on `org-link--try-link-store-functions'."
 	 :insert-description #'sacha-org-link-insert-description
 	 :export #'sacha-org-blog-export
 	 :complete #'sacha-org-blog-complete))
-;; Linking to blog posts:2 ends here
 
-;; [[file:Sacha.org::#org-mode-publishing-11ty-static-site-generation-linking-to-blog-posts-making-it-easier-to-add-a-category-to-a-blog-post][Making it easier to add a category to a blog post:3]]
 (with-eval-after-load 'embark
   (add-to-list 'embark-target-finders #'sacha-embark-org-blog-target)
   (defvar-keymap embark-sacha-blog-actions
@@ -3398,20 +2884,14 @@ Based on `org-link--try-link-store-functions'."
     "i" #'sacha-embark-blog-insert-link
 	      "b" #'sacha-embark-org-blog-open-in-browser)
   (add-to-list 'embark-keymap-alist '(sacha-blog . embark-sacha-blog-actions)))
-;; Making it easier to add a category to a blog post:3 ends here
 
-;; [[file:Sacha.org::#embark-11ty][embark-11ty:2]]
 (with-eval-after-load 'embark
 	(define-key embark-url-map "v" #'sacha-blog-find-org)
 	(define-key embark-org-link-map "v" #'sacha-blog-find-org))
-;; embark-11ty:2 ends here
 
-;; [[file:Sacha.org::#moving-sacha-org-post-subtree-to-the-11ty-directory][Moving my Org post subtree to the 11ty directory:3]]
 (with-eval-after-load 'ox-11ty
 (add-to-list 'org-11ty-process-export-functions #'sacha-org-export-filter-body-add-index-link))
-;; Moving my Org post subtree to the 11ty directory:3 ends here
 
-;; [[file:Sacha.org::#moving-sacha-org-post-subtree-to-the-11ty-directory][Moving my Org post subtree to the 11ty directory:5]]
 (with-eval-after-load 'ox-11ty
 ;; Only on my computer
       (map-put (caddr (org-export-backend-menu (org-export-get-backend '11ty)))
@@ -3419,9 +2899,7 @@ Based on `org-link--try-link-store-functions'."
 (map-put (caddr (org-export-backend-menu (org-export-get-backend '11ty)))
 				       ?1 (list "...and copy to site" 'sacha-org-11ty-export-copy-browse))
 )
-;; Moving my Org post subtree to the 11ty directory:5 ends here
 
-;; [[file:Sacha.org::#org-mode-publishing-11ty-static-site-generation-include-mastodon-field-in-front-matter][Include Mastodon, HN, Reddit fields in front matter:2]]
 (with-eval-after-load 'ox-11ty
 	(cl-pushnew
 	 '(:mastodon "MASTODON" nil nil)
@@ -3433,9 +2911,7 @@ Based on `org-link--try-link-store-functions'."
 	 '(:reddit "REDDIT" nil nil)
 	 (org-export-backend-options (org-export-get-backend '11ty)))
 	(add-hook 'org-11ty-front-matter-functions #'sacha-org-11ty-add-mastodon-to-front-matter))
-;; Include Mastodon, HN, Reddit fields in front matter:2 ends here
 
-;; [[file:Sacha.org::#org-mode-publishing-latex][LaTeX:1]]
 (setq org-latex-listings 'minted)
 (setq org-safe-remote-resources '("\\`https://sachachua\\.com\\(?:/\\|\\'\\)"))
 (setq org-export-with-tags 'not-in-toc)
@@ -3452,9 +2928,7 @@ Based on `org-link--try-link-store-functions'."
       "xelatex -shell-escape -interaction nonstopmode -output-directory %o %f"
       "xelatex -shell-escape -interaction nonstopmode -output-directory %o %f"))
 (setq org-latex-prefer-user-labels t)
-;; LaTeX:1 ends here
 
-;; [[file:Sacha.org::#org-mode-publishing-rewrite-file-links-if-there-s-a-permalink][Rewrite file links if there's a permalink:1]]
 (defun sacha-org-latex-filter-add-permalink (link backend info)
 "Prepend the inherited EXPORT_ELEVENTY_PERMALINK to file links in LaTeX export."
 (when (org-export-derived-backend-p backend 'latex)
@@ -3484,18 +2958,14 @@ Based on `org-link--try-link-store-functions'."
 						       )
 
       )
-;; Rewrite file links if there's a permalink:1 ends here
 
-;; [[file:Sacha.org::org-sacha-include-link][org-sacha-include-link]]
 (org-link-set-parameters
  "sacha-include"
  :follow #'sacha-include-open
  :store #'sacha-include-store
  :export #'sacha-include-export
  :complete #'sacha-include-complete)
-;; org-sacha-include-link ends here
 
-;; [[file:Sacha.org::#ox-epub][ox-epub:1]]
 (use-package ox-epub
 :if sacha-laptop-p
       :defer t
@@ -3503,23 +2973,15 @@ Based on `org-link--try-link-store-functions'."
       (setq org-epub-style-default
       (concat org-epub-style-default "\n  p.sacha-verse { white-space: pre }\n")))
 
-;; ox-epub:1 ends here
 
-;; [[file:Sacha.org::#config-footer][Add a note to the bottom of blog posts exported from my config file:2]]
 (with-eval-after-load 'ox
 (add-to-list 'org-export-filter-body-functions #'sacha-org-export-filter-body-add-emacs-configuration-link))
-;; Add a note to the bottom of blog posts exported from my config file:2 ends here
 
-;; [[file:Sacha.org::#copy-linked-file-and-change-link][Copy linked file and change link:2]]
 (with-eval-after-load 'embark-org
 	(keymap-set embark-org-link-map "r l" #'sacha-embark-org-copy-linked-file-and-change-link))
-;; Copy linked file and change link:2 ends here
 
-;; [[file:Sacha.org::#cleaning-up-export][Cleaning up export:2]]
 (advice-add 'org-export-resolve-id-link :override #'sacha-org-export-resolve-id-link)
-;; Cleaning up export:2 ends here
 
-;; [[file:Sacha.org::org-clean-up-export][org-clean-up-export]]
 (setq org-html-doctype "html5")
 (setq org-html-html5-fancy t)
 (setq org-export-with-section-numbers nil)
@@ -3548,13 +3010,9 @@ Based on `org-link--try-link-store-functions'."
 				 :base-directory "~/sync/topics"
 				 :publishing-directory "/tmp/topics"
 				 :publishing-function sacha-org-11ty-publish-from-project)))
-;; org-clean-up-export ends here
 
-;; [[file:Sacha.org::#cleaning-up-export][Cleaning up export:7]]
 (keymap-global-set "<apps> b" 'sacha-org-publish-and-browse)
-;; Cleaning up export:7 ends here
 
-;; [[file:Sacha.org::org-special-blocks][org-special-blocks]]
 (use-package org-special-block-extras
 :if sacha-laptop-p
 :hook (org-mode . org-special-block-extras-mode)
@@ -3640,9 +3098,7 @@ Based on `org-link--try-link-store-functions'."
 							      (if (eq backend '11ty)
 									      (concat "{% gallerylist %}\n" contents "\n{% endgallerylist %}\n")
 								      (concat "<div class=\"gallerylist\">" contents "</div>"))))
-;; org-special-blocks ends here
 
-;; [[file:Sacha.org::#adding-a-custom-header-argument-to-org-mode-source-blocks-and-using-that-argument-during-export][Adding a custom header argument to Org Mode source blocks and using that argument during export:2]]
 (setq org-babel-exp-code-template "#+begin_src %lang%switches%flags :summary %summary\n%body\n#+end_src")
 (with-eval-after-load 'ox-html
 	(map-put!
@@ -3652,18 +3108,14 @@ Based on `org-link--try-link-store-functions'."
 	(map-put!
 	 (org-export-backend-transcoders (org-export-get-backend '11ty))
 	 'src-block 'sacha-org-11ty-src-block))
-;; Adding a custom header argument to Org Mode source blocks and using that argument during export:2 ends here
 
-;; [[file:Sacha.org::org-styles][org-styles]]
 (setq org-html-head "
      <link rel=\"stylesheet\" type=\"text/css\" href=\"https://sachachua.com/assets/css/style.css\"></link>
      <link rel=\"stylesheet\" type=\"text/css\" href=\"https://sachachua.com/assets/css/org-export.css\"></link>
      <script src=\"https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js\"></script>")
 (setq org-html-htmlize-output-type 'css)
 (setq org-src-fontify-natively t)
-;; org-styles ends here
 
-;; [[file:Sacha.org::#footer][Footer:1]]
 (setq org-html-preamble "<a name=\"top\" id=\"top\"></a>")
 (setq org-html-postamble "
      <div class=\"back-to-top\">
@@ -3682,17 +3134,13 @@ Based on `org-link--try-link-store-functions'."
 	 });
      </script>
      <script src=\"https://sachachua.com/assets/js/misc.js\"></script>")
-;; Footer:1 ends here
 
-;; [[file:Sacha.org::#utf-8-checkboxes][UTF-8 checkboxes:1]]
 (setq org-html-checkbox-type 'unicode)
 (setq org-html-checkbox-types
     '((unicode (on . "<span class=\"task-done\">&#x2611;</span>")
 	       (off . "<span class=\"task-todo\">&#x2610;</span>")
 	       (trans . "<span class=\"task-in-progress\">[-]</span>"))))
-;; UTF-8 checkboxes:1 ends here
 
-;; [[file:Sacha.org::#beamer][Beamer:1]]
 (with-eval-after-load 'org
 (require 'ox-latex)
 (add-to-list 'org-latex-classes
@@ -3707,26 +3155,18 @@ Based on `org-link--try-link-store-functions'."
 	       ("\\section\{%s\}" . "\\section*\{%s\}")
 	       ("\\subsection\{%s\}" . "\\subsection*\{%s\}")
 	       ("\\subsubsection\{%s\}" . "\\subsubsection*\{%s\}"))))
-;; Beamer:1 ends here
 
-;; [[file:Sacha.org::#plantuml][PlantUML:1]]
    (setq org-plantuml-jar-path (expand-file-name "/usr/share/plantuml/plantuml.jar"))
 (add-to-list 'org-src-lang-modes '("plantuml" . plantuml))
-;; PlantUML:1 ends here
 
-;; [[file:Sacha.org::#ox-hugo][ox-hugo:1]]
 (use-package ox-hugo
 :ensure t            ;Auto-install the package from Melpa (optional)
       :defer t
 :after ox)
-;; ox-hugo:1 ends here
 
-;; [[file:Sacha.org::org-async-variables][org-async-variables]]
 (setq org-export-async-init-file "~/.config/emacs/org-async-export-config.el")
 (setq org-export-async-debug t)
-;; org-async-variables ends here
 
-;; [[file:Sacha.org::#org-mode-publishing-plain-text][Plain text:2]]
 (with-eval-after-load 'org
   (org-export-define-derived-backend 'sacha-plain-text 'ascii
     :translate-alist '((link . sacha-plain-text-link)
@@ -3737,9 +3177,7 @@ Based on `org-link--try-link-store-functions'."
                       (?P "As plain text file" sacha-plain-text-export-to-file))))
   (add-to-list 'org-export-backends 'sacha-plain-text)
   (provide 'ox-sacha-plain-text))
-;; Plain text:2 ends here
 
-;; [[file:Sacha.org::#pdf][PDF:1]]
 (setq org-latex-compiler "xelatex")
 (setq org-latex-default-packages-alist
     '(("" "graphicx" t)
@@ -3848,43 +3286,32 @@ citecolor=DarkRed,colorlinks=true}
 ("\\section{%s}" . "\\section*{%s}")
 ("\\subsection{%s}" . "\\subsection*{%s}")
 ("\\subsubsection{%s}" . "\\subsubsection*{%s}"))))
-;; PDF:1 ends here
 
-;; [[file:Sacha.org::#sacha-org-insert-link-dwim][Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim:2]]
 (dolist (group '((org . org-mode-map)
-							       (markdown-mode . markdown-mode-map)
-							       (web-mode . web-mode-map)
-							       (oddmuse-mode . oddmuse-mode-map)
-	       (notmuch . notmuch-message-mode-map)
-							       (text-mode . text-mode-map)
-							       (html-mode . html-mode-map)))
-      (with-eval-after-load (car group)
-	      (keymap-set (symbol-value (cdr group))  "C-c C-l" #'sacha-org-insert-link-dwim)))
-;; Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim:2 ends here
+								 (markdown-mode . markdown-mode-map)
+								 (web-mode . web-mode-map)
+								 (oddmuse-mode . oddmuse-mode-map)
+								 (notmuch . notmuch-message-mode-map)
+								 (text-mode . text-mode-map)
+								 (html-mode . html-mode-map)
+								 (message . message-mode-map)))
+	(with-eval-after-load (car group)
+		(keymap-set (symbol-value (cdr group)) "C-c C-l" #'sacha-org-insert-link-dwim)))
 
-;; [[file:Sacha.org::#sacha-org-insert-link-dwim][Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim:3]]
 (with-eval-after-load 'mastodon-toot
 	(bind-key  "C-c C-l" #'sacha-org-insert-link-dwim mastodon-toot-mode-map))
-;; Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim:3 ends here
 
-;; [[file:Sacha.org::#sacha-org-insert-link-dwim][Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim:6]]
 (with-eval-after-load 'org
 	(org-link-set-parameters "https" :insert-description #'sacha-org-link-https-insert-description))
-;; Adding Org Mode link awesomeness elsewhere: sacha-org-insert-link-dwim:6 ends here
 
-;; [[file:Sacha.org::#ids][IDs:1]]
 (setq org-id-method 'ts)
 (setq org-id-link-to-org-use-id 'create-if-interactive-and-no-custom-id)
-;; IDs:1 ends here
 
-;; [[file:Sacha.org::#quick-links][Quick links:1]]
 (setq org-link-abbrev-alist
     '(("google" . "http://www.google.com/search?q=")
       ("gmap" . "http://maps.google.com/maps?q=%s")
       ))
-;; Quick links:1 ends here
 
-;; [[file:Sacha.org::org-link-dotemacs][org-link-dotemacs]]
 (with-eval-after-load 'org
 	(org-link-set-parameters
 	 "dotemacs"
@@ -3893,9 +3320,7 @@ citecolor=DarkRed,colorlinks=true}
 	 :insert-description #'sacha-org-dotemacs-insert-description
 	 :export #'sacha-org-dotemacs-export
 	 :follow #'sacha-org-dotemacs-open))
-;; org-link-dotemacs ends here
 
-;; [[file:Sacha.org::org-config-link][org-config-link]]
 (use-package org
 :config
 (org-link-set-parameters
@@ -3904,37 +3329,27 @@ citecolor=DarkRed,colorlinks=true}
 :export (lambda (link description format)
 	 (format "<a href=\"https://sachachua.com/dotemacs#%s\">%s</a>" link description))))
 
-;; org-config-link ends here
 
-;; [[file:Sacha.org::#youtube][YouTube:3]]
 (org-link-set-parameters "yt" :complete #'sacha-org-yt-complete
 												 :insert-description #'sacha-org-yt-insert-description
 												 :export #'sacha-org-yt-export
 												 :follow #'sacha-org-yt-open)
-;; YouTube:3 ends here
 
-;; [[file:Sacha.org::#videos][Videos:1]]
 (org-link-set-parameters
  "video"
  :export #'sacha-org-video-export
  :follow #'sacha-org-video-follow
  :complete #'sacha-org-video-complete)
-;; Videos:1 ends here
 
-;; [[file:Sacha.org::#org-mode-links-linking-to-a-specific-time-in-a-video][Linking to a specific time in a video:1]]
 (org-link-set-parameters
  "vtime"
  :export #'sacha-org-video-time-export
  :complete #'sacha-org-video-time-complete
  :follow #'sacha-org-video-time-follow)
-;; Linking to a specific time in a video:1 ends here
 
-;; [[file:Sacha.org::#org-mode-links-linking-to-a-specific-time-in-a-video][Linking to a specific time in a video:4]]
 (with-eval-after-load 'org
   (advice-add 'org-insert-item :around 'sacha-org-vtime-insert-item-advice))
-;; Linking to a specific time in a video:4 ends here
 
-;; [[file:Sacha.org::org-audio-link][org-audio-link]]
 (with-eval-after-load 'org
 	(org-link-set-parameters
 	 "audio"
@@ -3947,14 +3362,10 @@ citecolor=DarkRed,colorlinks=true}
 	 :export #'sacha-org-audio-export
 	 :follow #'sacha-org-audio-follow
 	 :complete #'sacha-org-audio-icon-complete))
-;; org-audio-link ends here
 
-;; [[file:Sacha.org::#org-mode-links-audio-record-and-replay][Record and replay:2]]
 (bind-key "s-a" #'sacha-org-subed-record-audio-insert-link-and-replay)
 (bind-key "<kp-minus>" #'sacha-org-subed-record-audio-insert-link-and-replay)
-;; Record and replay:2 ends here
 
-;; [[file:Sacha.org::org-captions-link][org-captions-link]]
 (with-eval-after-load 'org
 	(org-link-set-parameters
 	 "captions"
@@ -3966,16 +3377,14 @@ citecolor=DarkRed,colorlinks=true}
 	 :export #'sacha-org-chapters-export
 	 :follow #'find-file
 	 :complete #'sacha-org-captions-complete))
-;; org-captions-link ends here
 
-;; [[file:Sacha.org::#org-mode-links-format-nicks-in-chats][Format nicks in chats:2]]
 (with-eval-after-load 'org
 	(org-link-set-parameters "nick"
 													 :export #'sacha-org-nick-export))
-;; Format nicks in chats:2 ends here
 
-;; [[file:Sacha.org::#git-projects][Using an Emacs Lisp macro to define quick custom Org Mode links to project files; plus URLs and search:2]]
 (with-eval-after-load 'org
+	(eval-when-compile (load-file "~/sync/emacs/lisp/sacha-org-project.el"))
+	(load-file "~/sync/emacs/lisp/sacha-org-project.el")
   (sacha-org-project-link
    "subed"
    "~/proj/subed/subed/"
@@ -4034,15 +3443,11 @@ citecolor=DarkRed,colorlinks=true}
    "emacs"
    "~/vendor/emacs/"
    "https://github.com/emacs-mirror/emacs/tree/master/"))
-;; Using an Emacs Lisp macro to define quick custom Org Mode links to project files; plus URLs and search:2 ends here
 
-;; [[file:Sacha.org::#git-projects][Using an Emacs Lisp macro to define quick custom Org Mode links to project files; plus URLs and search:3]]
 (cl-pushnew (cons (expand-file-name "~/sync/sketches/") "https://sketches.sachachua.com/filename/")
 						sacha-project-web-base-list
 						:test 'equal)
-;; Using an Emacs Lisp macro to define quick custom Org Mode links to project files; plus URLs and search:3 ends here
 
-;; [[file:Sacha.org::#org-mode-links-using-an-emacs-lisp-macro-to-define-quick-custom-org-mode-links-to-project-files-plus-urls-and-search-quickly-search-sacha-code][Quickly search my code:2]]
 (cl-pushnew (cons (expand-file-name "~/sync/emacs/Sacha.org") nil)
 						sacha-project-web-base-list
 						:test 'equal)
@@ -4052,54 +3457,36 @@ citecolor=DarkRed,colorlinks=true}
 (cl-pushnew (cons (expand-file-name "~/bin") nil)
 						sacha-project-web-base-list
 						:test 'equal)
-;; Quickly search my code:2 ends here
 
-;; [[file:Sacha.org::#org-mode-links-using-an-emacs-lisp-macro-to-define-quick-custom-org-mode-links-to-project-files-plus-urls-and-search-quickly-search-sacha-code][Quickly search my code:3]]
 (cl-pushnew (cons (expand-file-name "~/proj/static-blog/blog/") "https://sachachua.com/blog/")
 						sacha-project-web-base-list
 						:test 'equal)
 (cl-pushnew (cons (expand-file-name "~/sync/orgzly") nil)
 						sacha-project-web-base-list
 						:test 'equal)
-;; Quickly search my code:3 ends here
 
-;; [[file:Sacha.org::#org-mode-links-using-an-emacs-lisp-macro-to-define-quick-custom-org-mode-links-to-project-files-plus-urls-and-search-quickly-search-sacha-code][Quickly search my code:4]]
 (keymap-global-set "M-s c" #'sacha-consult-ripgrep-code)
-;; Quickly search my code:4 ends here
 
-;; [[file:Sacha.org::#org-mode-links-using-an-emacs-lisp-macro-to-define-quick-custom-org-mode-links-to-project-files-plus-urls-and-search-quickly-search-sacha-code-tip-from-omar-embark-around-action-hooks][Tip from Omar: embark-around-action-hooks:2]]
 (cl-pushnew #'embark-consult--at-location (alist-get 'org-store-link embark-around-action-hooks))
-;; Tip from Omar: embark-around-action-hooks:2 ends here
 
-;; [[file:Sacha.org::#links-from-org-protocol][Links from org-protocol:3]]
 (use-package org-protocol-capture-html
 	:vc (:url "https://github.com/alphapapa/org-protocol-capture-html"))
 
-;; Links from org-protocol:3 ends here
 
-;; [[file:Sacha.org::#fix-elisp-links][Fix elisp links:2]]
 (org-link-set-parameters
  "elisp"
  :export 'sacha-org-elisp-link-export)
-;; Fix elisp links:2 ends here
 
-;; [[file:Sacha.org::org-irc-link][org-irc-link]]
 (org-link-set-parameters
  "ircs"
  :export #'sacha-org-irc-export)
-;; org-irc-link ends here
 
-;; [[file:Sacha.org::#org-dired][Dired:1]]
 (setq dired-dwim-target t)
-;; Dired:1 ends here
 
-;; [[file:Sacha.org::#org-protocol-open][Org protocol: following Org links from outside Emacs:2]]
 (with-eval-after-load 'org-protocol
 	(add-to-list 'org-protocol-protocol-alist
 							 '("org-open" :protocol "open" :function org-protocol-open-link)))
-;; Org protocol: following Org links from outside Emacs:2 ends here
 
-;; [[file:Sacha.org::#add-custom-id][Speed command for adding a custom ID to Org Mode posts:2]]
 
 (with-eval-after-load 'hydra
   (define-key hydra-base-map (kbd "<down>") 'sacha-hydra-pop)
@@ -4152,36 +3539,26 @@ citecolor=DarkRed,colorlinks=true}
            ((eq (org-element-type context) 'link) (sacha-hydra/org-link/body))
            (t (sacha-hydra/org-mode/body))))
       (sacha-shortcuts/body))))
-;; Speed command for adding a custom ID to Org Mode posts:2 ends here
 
-;; [[file:Sacha.org::#journal][Journal:5]]
 (with-eval-after-load 'org
   (org-link-set-parameters
    "journal"
    :follow 'sacha-org-journal-open
    :export 'sacha-org-journal-export
    :complete 'sacha-org-journal-complete))
-;; Journal:5 ends here
 
-;; [[file:Sacha.org::#journal][Journal:8]]
 (use-package csv
   :commands csv--read-line)
-;; Journal:8 ends here
 
-;; [[file:Sacha.org::#attachments][Attachments:1]]
 (use-package org-attach
   :ensure nil
   :config
   (setq org-attach-store-link-p 'attached)
   (setq org-attach-auto-tag nil))
 
-;; Attachments:1 ends here
 
-;; [[file:Sacha.org::#http][HTTP:1]]
 (use-package ob-http :defer t)
-;; HTTP:1 ends here
 
-;; [[file:Sacha.org::#lilypond][Lilypond:1]]
 (use-package lilypond-init
   :if sacha-laptop-p
   :load-path "~/vendor/lilypond/elisp"
@@ -4191,17 +3568,13 @@ citecolor=DarkRed,colorlinks=true}
         org-babel-lilypond-gen-pdf nil
         org-babel-lilypond-display-pdf-post-tangle nil)
   :mode ("\\.ly\\'" . LilyPond-mode))
-;; Lilypond:1 ends here
 
-;; [[file:Sacha.org::#diagrams-and-graphics][Diagrams and graphics:1]]
 ;also includes Org Babel support
 (use-package pikchr-mode
 	:defer t
 	:config
 	(setq pikchr-executable "/home/sacha/vendor/pikchr/pikchr"))
-;; Diagrams and graphics:1 ends here
 
-;; [[file:Sacha.org::#diagrams-and-graphics][Diagrams and graphics:2]]
 (setq org-ditaa-jar-path "c:/sacha/Dropbox/bin/ditaa.jar")
 (use-package org-contrib)
 (use-package org
@@ -4244,24 +3617,16 @@ citecolor=DarkRed,colorlinks=true}
   (setq python-shell-interpreter "python3")
 	(add-to-list 'org-src-lang-modes '("html" . web))
   (add-to-list 'org-src-lang-modes '("dot" . graphviz-dot)))
-;; Diagrams and graphics:2 ends here
 
-;; [[file:Sacha.org::#mermaid][Org Babel, Mermaid JS, and fixing "Failed to launch the browser process" on Ubuntu 24:1]]
 (use-package ob-mermaid
 	:load-path "~/vendor/ob-mermaid")
 ;; I need to override this so that the executable isn't quoted
 (setq ob-mermaid-cli-path "aa-exec --profile chrome mmdc -c ~/.config/mermaid/config.json")
-;; Org Babel, Mermaid JS, and fixing "Failed to launch the browser process" on Ubuntu 24:1 ends here
 
-;; [[file:Sacha.org::#editing-source-code][Editing source code:1]]
 (setq org-src-window-setup 'current-window)
-;; Editing source code:1 ends here
 
-;; [[file:Sacha.org::#invoices][Invoices:1]]
 (setq calendar-week-start-day 6) ;; My weeks start on Saturday
-;; Invoices:1 ends here
 
-;; [[file:Sacha.org::#presentations][Presentations:1]]
 (use-package org-re-reveal
 	:config
 	(setq org-re-reveal-revealjs-version "4")
@@ -4273,46 +3638,30 @@ citecolor=DarkRed,colorlinks=true}
 	(setq oer-reveal-plugin-4-config
 				"audioslideshow RevealAudioSlideshow plugin/audio-slideshow/plugin.js
 anything RevealAnything https://cdn.jsdelivr.net/npm/reveal.js-plugins@latest/anything/plugin.js"))
-;; Presentations:1 ends here
 
-;; [[file:Sacha.org::#allow-dashes-in-tags][Allow dashes in tags:2]]
 (use-package org :hook (org-mode . sacha-org-add-dashes-to-tag-regexps))
-;; Allow dashes in tags:2 ends here
 
-;; [[file:Sacha.org::#ascii-export][ASCII export:1]]
 (setq org-ascii-links-to-notes nil)
-;; ASCII export:1 ends here
 
-;; [[file:Sacha.org::#reddit][Reddit:2]]
 (use-package reddigg :vc (:url "https://github.com/thanhvg/emacs-reddigg") :commands reddigg)
-;; Reddit:2 ends here
 
-;; [[file:Sacha.org::#package-links][Package links:2]]
 (with-eval-after-load 'org
   (org-link-set-parameters
    "package"
    :follow 'sacha-org-package-open :export 'sacha-org-package-export :complete 'sacha-org-package-complete
    :insert-description #'sacha-org-package-link-description))
-;; Package links:2 ends here
 
-;; [[file:Sacha.org::#save-when-emacs-loses-focus][Save when Emacs loses focus:2]]
 (use-package org
   :config
   (add-function :after after-focus-change-function 'sacha-org-save-all-org-buffers))
-;; Save when Emacs loses focus:2 ends here
 
-;; [[file:Sacha.org::#setting-properties][Setting properties:2]]
 (use-package org
   :bind (:map org-mode-map
               ("C-c C-x p" . sacha-org-set-property)))
-;; Setting properties:2 ends here
 
-;; [[file:Sacha.org::#org-mode-linking-to-and-exporting-function-definitions-in-org-mode-still-allow-linking-to-the-file][Still allow linking to the file:2]]
 (with-eval-after-load 'org
 	(org-link-set-parameters "_file" :store #'sacha-org-defun-store-file-link))
-;; Still allow linking to the file:2 ends here
 
-;; [[file:Sacha.org::#org-mode-sorting-completion-candidates-such-as-sorting-org-headings-by-level][Sorting completion candidates, such as sorting Org headings by level:1]]
 (with-eval-after-load 'consult-org
   (advice-add
    #'consult-org--headings
@@ -4320,9 +3669,7 @@ anything RevealAnything https://cdn.jsdelivr.net/npm/reveal.js-plugins@latest/an
    (lambda (candidates)
      (sort candidates
            :key (lambda (o) (car (get-text-property 0 'consult-org--heading o)))))))
-;; Sorting completion candidates, such as sorting Org headings by level:1 ends here
 
-;; [[file:Sacha.org::#org-mode-sorting-completion-candidates-such-as-sorting-org-headings-by-level][Sorting completion candidates, such as sorting Org headings by level:3]]
 (with-eval-after-load 'org
   (advice-add
    'org-refile-get-location
@@ -4334,21 +3681,15 @@ anything RevealAnything https://cdn.jsdelivr.net/npm/reveal.js-plugins@latest/an
                 (sort candidates
                       :key (lambda (s) (length (split-string s "/"))))))))
        (apply fn args)))))
-;; Sorting completion candidates, such as sorting Org headings by level:3 ends here
 
-;; [[file:Sacha.org::org-db-v3][org-db-v3]]
 (use-package org-db-v3
   :load-path "~/vendor/org-db-v3/elisp"
   :init
   (setq org-db-v3-auto-enable nil))
-;; org-db-v3 ends here
 
-;; [[file:Sacha.org::#org-mode-vector-search-consult-based-interface-for-searching-blog-posts][Consult-based interface for searching blog posts:2]]
 (with-eval-after-load 'embark
   (add-to-list 'embark-target-injection-hooks '(sacha-blog-similar-link sacha-embark-blog--inject-target-url)))
-;; Consult-based interface for searching blog posts:2 ends here
 
-;; [[file:Sacha.org::#org-mode-vector-search-consult-based-interface-for-searching-blog-posts-multiple-sources][Multiple sources:1]]
 (with-eval-after-load 'consult
   (defvar sacha-consult-source-similar-blog-posts
     (list :name "Blog posts"
@@ -4361,9 +3702,7 @@ anything RevealAnything https://cdn.jsdelivr.net/npm/reveal.js-plugins@latest/an
                         (sacha-org-db-v3-blog-post--collection input)
                         5)))
           :action #'sacha-embark-blog-insert-link)))
-;; Multiple sources:1 ends here
 
-;; [[file:Sacha.org::emacs-rag-search][emacs-rag-search]]
 (use-package emacs-rag
   :load-path "~/vendor/emacs-rag-libsql/emacs-rag"
   :commands (emacs-rag-menu emacs-rag--request)
@@ -4372,19 +3711,13 @@ anything RevealAnything https://cdn.jsdelivr.net/npm/reveal.js-plugins@latest/an
   (setq emacs-rag-server-command '("~/.local/bin/uv" "run" "emacs-rag-server" "serve"))
   (setq emacs-rag-indexed-extensions '("org" "txt" "md"))
   (setq emacs-rag-auto-index-on-save nil))
-;; emacs-rag-search ends here
 
-;; [[file:Sacha.org::#multimedia][Multimedia:1]]
 (setq visible-bell t)
 (use-package epwgraph :load-path "~/proj/epwgraph")
-;; Multimedia:1 ends here
 
-;; [[file:Sacha.org::#multimedia-emacs-tv][Emacs.tv:1]]
 (use-package emacstv
 	:load-path "~/proj/emacstv.github.io")
-;; Emacs.tv:1 ends here
 
-;; [[file:Sacha.org::#multimedia-images-copy-coordinates-for-an-image][Copy coordinates for an image:2]]
 (with-eval-after-load 'image
 	(keymap-set image-map "M-<mouse-1>" 'sacha-image-copy-coordinates)
 	(keymap-set image-map "M-S-<mouse-1>" 'sacha-image-insert-coordinates)
@@ -4393,22 +3726,14 @@ anything RevealAnything https://cdn.jsdelivr.net/npm/reveal.js-plugins@latest/an
 	(bind-key "M-<down-mouse-1>" 'ignore image-mode-map)
 	(bind-key "C-<mouse-1>" 'sacha-image-copy-coordinates  'image-mode-map)
 	)
-;; Copy coordinates for an image:2 ends here
 
-;; [[file:Sacha.org::#imagemagick][Imagemagick:1]]
 (setq image-use-external-converter t)
-;; Imagemagick:1 ends here
 
-;; [[file:Sacha.org::#sacha-image-write-region][Emacs: Extract part of an image to another file:3]]
 (with-eval-after-load 'image
 	(keymap-set image-map "i w" #'sacha-image-write-region))
-;; Emacs: Extract part of an image to another file:3 ends here
 
-;; [[file:Sacha.org::#svg][SVG:1]]
 (auto-image-file-mode -1)
-;; SVG:1 ends here
 
-;; [[file:Sacha.org::#multimedia-images-svg-animating-svgs-reorder-svg-groups-using-org-mode][Reorder SVG groups using Org Mode:1]]
 (defun sacha-org-svg-prepare-groups (filename)
 	"Insert the groups, links, and alt text for the given SVG."
 	(interactive (list (read-file-name "SVG: ")))
@@ -4449,15 +3774,11 @@ Each list item should be a group ID."
 						(dom-by-tag svg 'g))
 		(with-temp-file filename
 			(svg-print svg))))
-;; Reorder SVG groups using Org Mode:1 ends here
 
-;; [[file:Sacha.org::#finding-sketches][Finding sketches:1]]
 (setq sacha-sketch-directories
   '("~/sync/sketches"
     "~/sync/private-sketches"))
-;; Finding sketches:1 ends here
 
-;; [[file:Sacha.org::#org-mode-sketch-links][Org Mode sketch: links:2]]
 (use-package org
   :config
   (setq org-image-actual-width 600)
@@ -4490,46 +3811,34 @@ Each list item should be a group ID."
    :follow 'sacha-org-image-open
    :export 'sacha-org-image-export
    :complete 'sacha-org-image-complete))
-;; Org Mode sketch: links:2 ends here
 
-;; [[file:Sacha.org::#org-mode-copy][Org Mode custom link: copy to clipboard:2]]
 (use-package org
   :config
   (org-link-set-parameters
    "copy"
    :follow (lambda (link) (kill-new link))
 	 :export #'sacha-org-copy-export))
-;; Org Mode custom link: copy to clipboard:2 ends here
 
-;; [[file:Sacha.org::#org-mode-copy][Org Mode custom link: copy to clipboard:3]]
 (let* ((box-10 1234) ; fake number for demo
        (box-11 (* 1.15 box-10))
        (box-12 (* 0.090301 box-11)))
   `((box-10 ,(format "[[copy:%.2f][%.2f]]" box-10 box-10))
     (box-11 ,(format "[[copy:%.2f][%.2f]]" box-11 box-11))
     (box-12 ,(format "[[copy:%.2f][%.2f]]" box-12 box-12))))
-;; Org Mode custom link: copy to clipboard:3 ends here
 
-;; [[file:Sacha.org::#button-based-interface][Button-based interface:2]]
 (setq sacha-sketch-executable "krita"
       sacha-sketch-inbox-directory "~/Dropbox/Inbox"
       sacha-index-card-template-file "~/Dropbox/drawings/templates/0 - index.psd"
       sacha-sketch-large-template-file "/home/sacha/Dropbox/drawings/templates/0 - base.psd")
-;; Button-based interface:2 ends here
 
-;; [[file:Sacha.org::#rename-scanned-index-cards][Rename scanned index cards:1]]
 (use-package s)
-;; Rename scanned index cards:1 ends here
 
-;; [[file:Sacha.org::#automatically-resize-images][Automatically resize images:1]]
 (use-package image+
   :if sacha-laptop-p
   ;;    :load-path "~/elisp/Emacs-imagex"
   :commands (imagex-global-sticky-mode imagex-auto-adjust-mode)
   :init (progn (imagex-global-sticky-mode) (imagex-auto-adjust-mode)))
-;; Automatically resize images:1 ends here
 
-;; [[file:Sacha.org::#xournalpp-and-krita][Xournalpp and Krita:1]]
 (use-package org-krita
   :ensure t
   :vc (:url "https://github.com/lepisma/org-krita")
@@ -4538,29 +3847,19 @@ Each list item should be a group ID."
   :disabled t
   :vc (:url "https://github.com/vherrmann/org-xournalpp" :files ("*.el" "resources"))
   :hook (org-mode . org-xournalpp-mode))
-;; Xournalpp and Krita:1 ends here
 
-;; [[file:Sacha.org::#insert-point][Sketched books:1]]
 (setq yas-indent-line 'fixed)
-;; Sketched books:1 ends here
 
-;; [[file:Sacha.org::#other-sketch-related-functions][Other sketch-related functions:2]]
 (with-eval-after-load 'org
   (let ((listvar (if (boundp 'org-speed-commands) 'org-speed-commands
                    'org-speed-commands-user)))
     (add-to-list listvar '("d" call-interactively 'sacha-prepare-index-card-for-subtree))))
-;; Other sketch-related functions:2 ends here
 
-;; [[file:Sacha.org::#supernote][Supernote:9]]
 (setq htmlize-css-name-prefix "org-")
 (setq htmlize-head-tags "<link rel=\"stylesheet\" href=\"https://sachachua.com/assets/css/style.css\" />")
-;; Supernote:9 ends here
 
-;; [[file:Sacha.org::#supernote-browse][org-attaching the latest image from my Supernote via Browse and Access:1]]
 (setq sacha-supernote-ip-address "192.168.1.221")
-;; org-attaching the latest image from my Supernote via Browse and Access:1 ends here
 
-;; [[file:Sacha.org::#multimedia-subtitles-with-subed-subed-record-quick-title-cards][Quick title cards:1]]
 ;;;###autoload
 (defun sacha-subed-record-title-card (text)
   "Make a PNG for TEXT and insert a blank subtitle for it."
@@ -4738,9 +4037,7 @@ Each list item should be a group ID."
 	 nil 0 (compile-media-get-file-duration-ms whisper--temp-file)
 	 sacha-whisper-last-transcript
 	 (concat "#+AUDIO: " whisper--temp-file)))
-;; Quick title cards:1 ends here
 
-;; [[file:Sacha.org::#multimedia-subtitles-with-subed-see-if-i-can-use-the-word-data-to-do-intra-subtitle-trimming][See if I can use the word data to do intra-subtitle trimming:1]]
 ;; I could use object-intervals or I can get it from (subed-word-data-subtitle-entries). Maybe we need both so that we can determine what's been omitted.
 
 ;; Can I manually do it first?
@@ -4802,9 +4099,7 @@ Each list item should be a group ID."
 				(delete-region (point-min) (point-max)))
 			(when (looking-at " +")
 					(replace-match "")))))
-;; See if I can use the word data to do intra-subtitle trimming:1 ends here
 
-;; [[file:Sacha.org::#other-subtitle-code][Other subtitle code:2]]
 (defhydra sacha-subed ()
   "Make it easier to split and merge"
   ("e" subed-jump-to-subtitle-end "End")
@@ -4835,9 +4130,7 @@ Each list item should be a group ID."
   ("x" kill-word "Kill word")
   ("S" save-buffer "Save")
   ("o" (insert "\n") (let ((fill-column (point-max))) (fill-paragraph))))
-;; Other subtitle code:2 ends here
 
-;; [[file:Sacha.org::#other-subtitle-code][Other subtitle code:3]]
 (use-package subed
   :if sacha-laptop-p
   :load-path "~/proj/subed/subed"
@@ -4894,38 +4187,29 @@ Each list item should be a group ID."
 	(setq subed-record-ffmpeg-args (split-string "-y -f pulse -i StereoInputMic.monitor -r 48000"))
   :bind
   (:map subed-mode-map ("C-c C-c" . subed-record-compile-video)))
-;; Other subtitle code:3 ends here
 
-;; [[file:Sacha.org::#multimedia-subtitles-with-subed-edit-text-fixing-commonly-misrecognized-words-in-dictation-voice-commands-and-regular-text-making-changes-with-substitute-el][Making changes with substitute.el:2]]
 (use-package substitute
 :bind ("C-;" . substitute-target-in-buffer)
       :config
       (setq substitute-fixed-letter-case t)
       (add-hook 'substitute-post-replace-functions #'substitute-report-operation)
       (add-hook 'substitute-post-replace-functions #'sacha-substitute-save-common-edits))
-;; Making changes with substitute.el:2 ends here
 
-;; [[file:Sacha.org::#working-with-media][Working with media:1]]
 (use-package waveform :load-path "~/proj/waveform-el" :if sacha-laptop-p :defer t)
 (use-package compile-media :load-path "~/proj/compile-media" :if sacha-laptop-p :defer t
 	:autoload compile-media-timestamp-to-msecs
+	:config (setq compile-media-ffmpeg-executable "/usr/bin/ffmpeg")
 	)
-;; Working with media:1 ends here
 
-;; [[file:Sacha.org::#split-up-oops-better][Split up oops better:2]]
 (setq subed-align-options "task_adjust_boundary_offset_percent=0.5")
-;; Split up oops better:2 ends here
 
-;; [[file:Sacha.org::#multimedia-subtitles-with-subed-using-scripts-to-correct-transcripts][Using scripts to correct transcripts:1]]
 
 
 
 ;;  (sacha-combine-script-and-transcript '("I have a script" "that's broken up" "into phrases.") (split-string "I have, oops, I have a script oops. I have a script that's broken up in to faces." " ") "\\<oops\\>")
 ;;  (sacha-combine-script-and-transcript '("I already talk quickly," "so I'm not going to speed that up" "into phrases.") (split-string "I already talk pretty quickly. Oops. I already talk quickly, so I'm not going to speed that up, but I can trim the pauses in between phrases,"))
 ;; (subed-word-data-find-approximate-match "I already talk quickly" (split-string "I already talk pretty quickly oops I already talk quickly" " "))
-;; Using scripts to correct transcripts:1 ends here
 
-;; [[file:Sacha.org::#multimedia-elfeed][Elfeed:1]]
 (use-package elfeed :defer t)
 (use-package elfeed-protocol
 	:after elfeed
@@ -4941,9 +4225,7 @@ Each list item should be a group ID."
 	(elfeed-log-level 'debug)
 	:config
 	(elfeed-protocol-enable))
-;; Elfeed:1 ends here
 
-;; [[file:Sacha.org::#multimedia-elfeed][Elfeed:2]]
 (use-package elfeed-tube
 	:defer t
   :vc (:url "https://github.com/karthink/elfeed-tube")
@@ -4965,9 +4247,7 @@ Each list item should be a group ID."
   :bind (:map elfeed-show-mode-map
               ("C-c C-f" . elfeed-tube-mpv-follow-mode)
               ("C-c C-w" . elfeed-tube-mpv-where)))
-;; Elfeed:2 ends here
 
-;; [[file:Sacha.org::#multimedia-elfeed][Elfeed:3]]
 (use-package emms
 	:defer t
 	:config
@@ -4982,16 +4262,12 @@ Each list item should be a group ID."
   (add-to-list 'emms-info-functions 'emms-info-exiftool)
 
   (setq emms-player-list '(emms-player-mpv)))
-;; Elfeed:3 ends here
 
-;; [[file:Sacha.org::#coding][Coding:1]]
 (editorconfig-mode 1)
 (add-to-list 'exec-path "~/.local/bin")
 (setq which-func-modes '(prog-mode org-mode))
 (setopt show-paren-context-when-offscreen t)
-;; Coding:1 ends here
 
-;; [[file:Sacha.org::#coding][Coding:3]]
 (use-package string-inflection
 	:load-path "~/vendor/string-inflection"
 	:vc (:url "https://github.com/sachac/string-inflection"))
@@ -5016,37 +4292,27 @@ Each list item should be a group ID."
 	(add-to-list
 	 'avy-dispatch-alist
 	 '(?` . sacha-wrap-symbol-at-point)))
-;; Coding:3 ends here
 
-;; [[file:Sacha.org::#coding][Coding:4]]
 (setq vc-handled-backends '(Git))
-;; Coding:4 ends here
 
-;; [[file:Sacha.org::#coding-comments][Comments:1]]
 (use-package prot-comment
   :load-path "~/vendor/prot-dotfiles/emacs/.emacs.d/prot-lisp"
 	:commands (prot-comment-timestamp-keyword)
 	:bind
 	(:map prog-mode-map
 				("C-x M-;" . prot-comment-timestamp-keyword)))
-;; Comments:1 ends here
 
-;; [[file:Sacha.org::#scan-bin-and-turn-the-scripts-into-interactive-commands][Scan ~/bin and turn the scripts into interactive commands:2]]
+(advice-add 'delete-indentation :override #'sacha-delete-indentation)
+
 (use-package dash
 	:config
   (sacha-convert-shell-scripts-to-interactive-commands "~/bin"))
-;; Scan ~/bin and turn the scripts into interactive commands:2 ends here
 
-;; [[file:Sacha.org::#csvs][CSVs:1]]
 (use-package pcsv :defer t)
-;; CSVs:1 ends here
 
-;; [[file:Sacha.org::#whitespace][Whitespace:1]]
 (use-package ws-butler
 	:config (ws-butler-global-mode))
-;; Whitespace:1 ends here
 
-;; [[file:Sacha.org::#python][Python:1]]
 (use-package elpy
 	:defer t
 	:config
@@ -5068,14 +4334,10 @@ Each list item should be a group ID."
 ;;                           (lsp))))
 (require 'ansi-color)
 (add-hook 'compilation-filter-hook 'colorize-compilation-buffer)
-;; Python:1 ends here
 
-;; [[file:Sacha.org::#web-development][Web development:1]]
 (use-package tide :defer t)
 (use-package css-eldoc :defer t)
-;; Web development:1 ends here
 
-;; [[file:Sacha.org::#web-development][Web development:6]]
 ;; Avoid lockfiles because they mess up React projects
 (when sacha-laptop-p
   (setq create-lockfiles nil))
@@ -5097,9 +4359,7 @@ Each list item should be a group ID."
 	:bind
   ("C-c RET" . themkat/complete-web-mode)
 	("C-c C-r" . sacha-copy-and-append))
-;; Web development:6 ends here
 
-;; [[file:Sacha.org::#lsp][LSP:2]]
 (use-package lsp-mode
   :if sacha-laptop-p
   :config
@@ -5130,9 +4390,7 @@ Each list item should be a group ID."
 (use-package dap-mode
   :if sacha-laptop-p
   :after lsp-mode)
-;; LSP:2 ends here
 
-;; [[file:Sacha.org::#turbo-log][Turbo log:1]]
 (use-package tree-sitter-langs
   :ensure t
   :defer t)
@@ -5155,23 +4413,15 @@ Each list item should be a group ID."
   :config
   (setq turbo-log-msg-format-template "\"🚀: %s\"")
   (setq turbo-log-allow-insert-without-tree-sitter-p t))
-;; Turbo log:1 ends here
 
-;; [[file:Sacha.org::#tab-width-of-2-is-compact-and-readable][Tab width of 2 is compact and readable:1]]
 (setq-default tab-width 2)
-;; Tab width of 2 is compact and readable:1 ends here
 
-;; [[file:Sacha.org::#more-indentation-things][More indentation things:2]]
 (keymap-global-set "C-M-<backspace>" 'sanityinc/kill-back-to-indentation)
-;; More indentation things:2 ends here
 
-;; [[file:Sacha.org::#yaml][YAML:1]]
 (use-package yaml-mode
   :if sacha-laptop-p
   :mode "\\.yml\\'")
-;; YAML:1 ends here
 
-;; [[file:Sacha.org::#expreg][Expand region with expreg:1]]
 (defvar-keymap sacha-expreg-expand-keymap
 	:prefix t
 	"y" #'expreg-expand
@@ -5188,48 +4438,43 @@ Each list item should be a group ID."
 	("C-c y" . sacha-expreg-expand-keymap)
   ("C-<prior>" . expreg-expand)
   ("C-<next>" . expreg-contract))
-;; Expand region with expreg:1 ends here
 
-;; [[file:Sacha.org::#compilation][Compilation:1]]
 (eval-after-load 'python-mode
   '(keymap-set python-mode-map "C-c C-c" 'compile))
-;; Compilation:1 ends here
 
-;; [[file:Sacha.org::#emacs-lisp][Emacs Lisp:1]]
 (bind-key "C-c C-c" #'eval-defun emacs-lisp-mode-map)
 (setq debugger-stack-frame-as-list t)
-;; Emacs Lisp:1 ends here
 
-;; [[file:Sacha.org::#emacs-lisp][Emacs Lisp:2]]
-  (use-package auto-compile
-    :if sacha-laptop-p
-    :config (auto-compile-on-load-mode)
+(use-package auto-compile
+  :if sacha-laptop-p
+  :config (auto-compile-on-load-mode)
 		:defer t)
-  (setq native-comp-async-report-warnings-errors 'silent)
-;; Emacs Lisp:2 ends here
+(setq native-comp-async-report-warnings-errors 'silent)
 
-;; [[file:Sacha.org::#emacs-lisp][Emacs Lisp:4]]
 (setq eval-expression-print-length nil)
 (setq print-length nil)
 (setq edebug-print-length nil)
 (add-hook 'emacs-lisp-mode-hook
 					'sacha-set-sentence-end-double-space)
-;; Emacs Lisp:4 ends here
 
-;; [[file:Sacha.org::#emacs-lisp][Emacs Lisp:5]]
 (setq reb-re-syntax 'string)
-;; Emacs Lisp:5 ends here
 
-;; [[file:Sacha.org::#emacs-lisp][Emacs Lisp:6]]
 (use-package which-func)
-;; Emacs Lisp:6 ends here
 
-;; [[file:Sacha.org::#emacs-lisp][Emacs Lisp:7]]
 (use-package let-completion :vc (:url "https://github.com/gggion/let-completion.el")
   :hook (emacs-lisp-mode . let-completion-mode))
-;; Emacs Lisp:7 ends here
 
-;; [[file:Sacha.org::#coding-emacs-lisp-parse-page-ranges][Emacs Lisp: Parse page ranges, insert issue references:1]]
+(defun sacha-async-wait-for-process (after-fn)
+  "Wait for current async process and then run AFTER-FN."
+	(let ((current-sentinel (process-sentinel async--procvar)))
+		(set-process-sentinel
+		 async--procvar
+		 (lambda (process event)
+			 (funcall current-sentinel process event)
+			 (funcall after-fn process event)))))
+
+;; (sacha-async-wait-for-process (lambda (&rest) (notifications-notify :title "Media file done.")))
+
 (defun sacha-parse-page-range (s)
 	"Parse a page range string and return a list of numbers.
 Ex: 1-5
@@ -5263,17 +4508,14 @@ Ex: 1-5
 		(when (called-interactively-p 'any)
 		 	(insert s))
 		s))
-;; Emacs Lisp: Parse page ranges, insert issue references:1 ends here
 
-;; [[file:Sacha.org::#coding-emacs-lisp-prefix-for-writing-functions][Prefix for writing functions:2]]
 (setq sacha-function-prefix "sacha")
-;; Prefix for writing functions:2 ends here
 
-;; [[file:Sacha.org::#lispy][Lispy:1]]
-(use-package lispy :hook (emacs-lisp-mode . lispy-mode))
-;; Lispy:1 ends here
+(use-package lispy
+	:hook (emacs-lisp-mode . lispy-mode)
+	:bind (:map lispy-mode-map
+							("M-o" . join-line)))
 
-;; [[file:Sacha.org::#lispy][Lispy:2]]
 (with-eval-after-load 'lispy
   (advice-add
    'lispy-tab
@@ -5282,9 +4524,7 @@ Ex: 1-5
      (let ((print-length nil)
            (print-level nil))
        (apply fn args)))))
-;; Lispy:2 ends here
 
-;; [[file:Sacha.org::#smartparens-mode][Smartparens mode:1]]
 (use-package smartparens
   :if sacha-laptop-p
   :config
@@ -5369,22 +4609,16 @@ Ex: 1-5
       ;;; lisp modes
     (sp-with-modes sp--lisp-modes
       (sp-local-pair "(" nil :bind "C-("))))
-;; Smartparens mode:1 ends here
 
-;; [[file:Sacha.org::#edit-list][Edit list:1]]
 (use-package edit-list
 	:commands edit-list
 	:config
 	(with-eval-after-load 'embark
 	  (define-key embark-variable-map "l" 'edit-list)))
-;; Edit list:1 ends here
 
-;; [[file:Sacha.org::#libraries][General-purpose Emacs Lisp libraries:1]]
 (use-package dash :ensure t)
 (use-package s :ensure t)
-;; General-purpose Emacs Lisp libraries:1 ends here
 
-;; [[file:Sacha.org::#let-s-try-this-setup][Let's try this setup:1]]
 (with-eval-after-load 'elisp-mode
 	(define-key emacs-lisp-mode-map (kbd "C-c C-d C-d") 'describe-function)
 	(define-key emacs-lisp-mode-map (kbd "C-c C-d d") 'describe-function)
@@ -5434,18 +4668,14 @@ Ex: 1-5
 (use-package elsa
   :defer t
   :ensure t)
-;; Let's try this setup:1 ends here
 
-;; [[file:Sacha.org::#edebug][Edebug:2]]
 (advice-add #'edebug-previous-result
             :around
             #'adviced:edebug-previous-result)
 (advice-add #'edebug-compute-previous-result
             :around
             #'adviced:edebug-compute-previous-result)
-;; Edebug:2 ends here
 
-;; [[file:Sacha.org::#testing][Testing:1]]
 (use-package buttercup
 	:hook '(buttercup-minor-mode . sacha-buttercup-set-up-imenu))
 (use-package bug-hunter
@@ -5457,9 +4687,7 @@ Ex: 1-5
          (prepare-user-lisp)))
 )
 (use-package package-lint :defer t)
-;; Testing:1 ends here
 
-;; [[file:Sacha.org::#ert][ERT:2]]
 (use-package ert
 	:defer t
 	:commands ert
@@ -5470,17 +4698,13 @@ Ex: 1-5
 	:bind
 	(:map
 	 emacs-lisp-mode-map ("C-c C-t" . #'sacha-eval-buf-and-run-ert-test-at-point)))
-;; ERT:2 ends here
 
-;; [[file:Sacha.org::#undercover][Undercover:1]]
 (use-package undercover
 	:vc (:url "https://github.com/undercover-el/undercover.el")
 	:defer t
 	)
 (use-package coverage :defer t)
-;; Undercover:1 ends here
 
-;; [[file:Sacha.org::#eldoc][Eldoc:1]]
 (use-package eldoc
   :if sacha-laptop-p
   :diminish eldoc-mode
@@ -5494,18 +4718,14 @@ Ex: 1-5
 	:config
 	(eldoc-add-command-completions "paredit-")
 	(eldoc-add-command-completions "lispy-"))
-;; Eldoc:1 ends here
 
-;; [[file:Sacha.org::#eldoc][Eldoc:2]]
 (add-to-list 'display-buffer-alist
              `(,(rx bos "*Flycheck errors*" eos)
                (display-buffer-in-side-window)
                (side . bottom)
                (reusable-frames . visible)
                (window-height . 0.33)))
-;; Eldoc:2 ends here
 
-;; [[file:Sacha.org::#eldoc][Eldoc:4]]
 (use-package flycheck
 	:if sacha-laptop-p
   :hook (flycheck-mode . mp-flycheck-prefer-eldoc)
@@ -5517,9 +4737,7 @@ Ex: 1-5
   :preface
 ;;;###autoload
   :hook ((eglot-managed-mode . mp-eglot-eldoc)))
-;; Eldoc:4 ends here
 
-;; [[file:Sacha.org::#refactoring][Refactoring:1]]
 ;; C-c C-v l : elint current buffer in clean environment.
 ;; C-c C-v L : elint current buffer by multiple emacs binaries.
 ;;             See `erefactor-lint-emacsen'
@@ -5544,23 +4762,15 @@ Ex: 1-5
   :defer t
   :init (add-hook 'emacs-lisp-mode-hook 'redshank-mode))
 
-;; Refactoring:1 ends here
 
-;; [[file:Sacha.org::#jumping-to-code][Jumping to code:1]]
 (define-key emacs-lisp-mode-map (kbd "C-c .") 'find-function-at-point)
-;; Jumping to code:1 ends here
 
-;; [[file:Sacha.org::#org-mode-org-babel-fix-find-function-when-i-ve-evaluated-something-from-org-babel][YE11: Fix find-function for Emacs Lisp from org-babel or scratch:3]]
 (setq sacha-elisp-find-function-search-extra '("~/sync/emacs/Sacha.org"))
 (advice-add 'find-function-search-for-symbol :around #'sacha-elisp-find-function-search-for-symbol)
-;; YE11: Fix find-function for Emacs Lisp from org-babel or scratch:3 ends here
 
-;; [[file:Sacha.org::#evaluation][Evaluation:2]]
 (keymap-global-set "M-:" 'pp-eval-expression)
 (keymap-set emacs-lisp-mode-map "C-x C-e" 'sanityinc/eval-last-sexp-or-region)
-;; Evaluation:2 ends here
 
-;; [[file:Sacha.org::#auto-insert][Auto insert:1]]
 (auto-insert-mode)
 (with-eval-after-load 'auto-insert
 	(add-to-list 'auto-insert-alist
@@ -5619,36 +4829,24 @@ Ex: 1-5
        (file-name-base (buffer-file-name))
        ")
 \;;; " (file-name-nondirectory (buffer-file-name)) " ends here\n")))
-;; Auto insert:1 ends here
 
-;; [[file:Sacha.org::#stubbing][Stubbing:2]]
 (keymap-set emacs-lisp-mode-map "C-:" #'sacha-stub-elisp-defun)
-;; Stubbing:2 ends here
 
-;; [[file:Sacha.org::#coding-emacs-lisp-keybindings][Keybindings:1]]
 (setq describe-bindings-outline-rules '((match-regexp . "Key translations\\|Minor Mode Bindings")))
-;; Keybindings:1 ends here
 
-;; [[file:Sacha.org::#helpful][Helpful:1]]
 (use-package helpful
   :bind
   ([remap describe-key] . helpful-key)
   ([remap describe-command] . helpful-command)
   ([remap describe-variable] . helpful-variable)
   ([remap describe-function] . helpful-callable))
-;; Helpful:1 ends here
 
-;; [[file:Sacha.org::#coding-emacs-lisp-looking-up-help][Looking up help:1]]
 (keymap-global-set "C-h K" #'describe-keymap)
 (keymap-global-set "C-h c" #'describe-char)
-;; Looking up help:1 ends here
 
-;; [[file:Sacha.org::#coding-emacs-lisp-looking-up-help][Looking up help:2]]
 (setq help-window-select t)
 (setq help-window-keep-selected t)
-;; Looking up help:2 ends here
 
-;; [[file:Sacha.org::#elisp-demos][elisp-demos:1]]
 (use-package elisp-demos
 	:load-path "~/vendor/elisp-demos"
 	:commands
@@ -5659,9 +4857,7 @@ Ex: 1-5
 		(advice-add 'helpful-update :after #'elisp-demos-advice-helpful-update))
 	:custom
 	elisp-demos-user-files '("~/sync/orgzly/elisp-demos.org"))
-;; elisp-demos:1 ends here
 
-;; [[file:Sacha.org::#coding-emacs-lisp-democratize][Democratize:1]]
 (use-package xht
 	:vc (:url "https://git.sr.ht/~flandrew/xht"))
 (use-package democratize
@@ -5669,19 +4865,13 @@ Ex: 1-5
   :config
   (democratize-enable-examples-in-helpful)
   (democratize-enable-examples-in-help))
-;; Democratize:1 ends here
 
-;; [[file:Sacha.org::#coding-emacs-lisp-json][JSON:1]]
 (setq json-object-type 'alist
 			json-array-type 'list)
-;; JSON:1 ends here
 
-;; [[file:Sacha.org::#coding-emacs-lisp-useful-libraries][Useful libraries:1]]
 (use-package plz)
 (use-package tzc)
-;; Useful libraries:1 ends here
 
-;; [[file:Sacha.org::#snippets][Snippets:2]]
 
 (use-package yasnippet
   :diminish yas-minor-mode
@@ -5707,47 +4897,31 @@ Ex: 1-5
   )
 ;;        (global-set-key (kbd "C-c y") (lambda () (interactive)
 ;;                                         (yas/load-directory "~/elisp/snippets")))
-;; Snippets:2 ends here
 
-;; [[file:Sacha.org::#snippets][Snippets:4]]
 (setq default-cursor-color "gray")
 (setq yasnippet-can-fire-cursor-color "purple")
-;; Snippets:4 ends here
 
-;; [[file:Sacha.org::#snippets][Snippets:6]]
 ;; As pointed out by Dmitri, this will make sure it will update color when needed.
 (remove-hook 'post-command-hook 'sacha-change-cursor-color-when-can-expand)
-;; Snippets:6 ends here
 
-;; [[file:Sacha.org::#show-column-number][Show column number:1]]
 (column-number-mode 1)
-;; Show column number:1 ends here
 
-;; [[file:Sacha.org::#don-t-show-whitespace-in-diff-but-show-context][Don't show whitespace in diff, but show context:1]]
 (setq vc-diff-switches '("-b" "-B" "-u"))
 (setq vc-git-diff-switches nil)
-;; Don't show whitespace in diff, but show context:1 ends here
 
-;; [[file:Sacha.org::#javascript][Javascript:1]]
 (add-to-list 'auto-mode-alist '("\\.c?js\\'" . js-mode))
-;; Javascript:1 ends here
 
-;; [[file:Sacha.org::#javascript][Javascript:2]]
 (use-package coffee-mode
   :if sacha-laptop-p
   :mode "\\.coffee\\'"
   :bind (:map coffee-mode-map ("C-c C-c" . compile)))
-;; Javascript:2 ends here
 
-;; [[file:Sacha.org::#javascript][Javascript:3]]
 (use-package jasminejs-mode
   :if sacha-laptop-p
   :after js2-mode
   :hook ((js2-mode . jasminejs-mode)
          (jasminejs-mode-hook . jasminejs-add-snippets-to-yas-snippet-dirs)))
-;; Javascript:3 ends here
 
-;; [[file:Sacha.org::#javascript][Javascript:6]]
 (use-package js2-mode
   :if sacha-laptop-p
   :commands js2-mode
@@ -5762,51 +4936,35 @@ Ex: 1-5
               ("C-c C-b" . js-send-buffer-and-go)
               ("C-c w" . sacha-copy-javascript-region-or-buffer))
   :config (js2-imenu-extras-setup))
-;; Javascript:6 ends here
 
-;; [[file:Sacha.org::#javascript][Javascript:7]]
 (use-package coffee-mode
   :if sacha-laptop-p
   :defer t
   :config (setq-default coffee-js-mode 'js2-mode coffee-tab-width 2))
-;; Javascript:7 ends here
 
-;; [[file:Sacha.org::#coding-javascript-node][Node:1]]
 (with-eval-after-load 'compile
   (add-to-list 'compilation-error-regexp-alist 'node)
   (add-to-list 'compilation-error-regexp-alist-alist
                '(node "^[[:blank:]]*at \\(?:.* (\\|\\)\\(.+?\\):\\([0-9]+\\):\\([0-9]+\\))?$" 1 2 3)))
-;; Node:1 ends here
 
-;; [[file:Sacha.org::#indium][Indium:1]]
 (use-package indium
 :hook ((js2-mode . indium-interaction-mode)))
-;; Indium:1 ends here
 
-;; [[file:Sacha.org::#react][React:1]]
 (use-package rjsx-mode
 	:defer t
   :if sacha-laptop-p)
-;; React:1 ends here
 
-;; [[file:Sacha.org::#coding-typescript][Typescript:1]]
 (use-package typescript-mode
 	:mode "\\.ts\\'")
-;; Typescript:1 ends here
 
-;; [[file:Sacha.org::#shell][Shell:1]]
 (add-hook 'after-save-hook
           'executable-make-buffer-file-executable-if-script-p)
-;; Shell:1 ends here
 
-;; [[file:Sacha.org::#shell][Shell:2]]
 (setq comint-prompt-read-only t)
 (setq comint-completion-autolist t)
 (setq comint-input-ignoredups t)
 
-;; Shell:2 ends here
 
-;; [[file:Sacha.org::#shellcheck][Shellcheck:2]]
 (use-package flymake
   :bind (("S-e" . flymake-show-project-diagnostics)))
 
@@ -5827,9 +4985,7 @@ Ex: 1-5
     "Mode line flymake warnings")
   (put 'flymake-error 'mode-line-face 'sacha-flymake-modeline-error-echo)
   (put 'flymake-warning 'mode-line-face 'sacha-flymake-modeline-warning-echo))
-;; Shellcheck:2 ends here
 
-;; [[file:Sacha.org::#dwim-shell-command][dwim-shell-command:2]]
 (use-package dwim-shell-command
   :if sacha-laptop-p
   :bind (([remap shell-command] . sacha-dwim-shell-command)
@@ -5838,9 +4994,7 @@ Ex: 1-5
          ([remap dired-do-shell-command] . sacha-dwim-shell-command)
          ([remap dired-smart-shell-command] . sacha-dwim-shell-command))
   )
-;; dwim-shell-command:2 ends here
 
-;; [[file:Sacha.org::#coding-shell-exec-path-from-shell][Exec path from shell:1]]
 (use-package exec-path-from-shell
   :init
   (exec-path-from-shell-initialize)
@@ -5859,9 +5013,7 @@ Ex: 1-5
      "GEMINI_PAID_API_KEY"
      "MISTRAL_API_KEY")
   ))
-;; Exec path from shell:1 ends here
 
-;; [[file:Sacha.org::#coding-highlight-git-changes-in-the-buffer][Highlight git changes in the buffer:1]]
 (use-package diff-hl
 	:hook (dired-mode . diff-hl-dired-mode)
 	:config
@@ -5869,9 +5021,7 @@ Ex: 1-5
   (diff-hl-flydiff-mode 1)
   (unless (display-graphic-p)
     (diff-hl-margin-mode 1)))
-;; Highlight git changes in the buffer:1 ends here
 
-;; [[file:Sacha.org::#magit][Magit - nice git interface:2]]
 (defvar sacha-magit-limit-to-directory)
 (use-package magit
   :config
@@ -5939,32 +5089,22 @@ Ex: 1-5
          ("C-x g" . magit-status)
          ("C-x v p" . magit-push)
          ("C-x v c" . sacha-magit-stage-all-and-commit)))
-;; Magit - nice git interface:2 ends here
 
-;; [[file:Sacha.org::#magit][Magit - nice git interface:3]]
 (with-eval-after-load 'magit
 	(add-to-list 'magit-repository-directories
 							 (cons "~/proj/subed" 0)))
-;; Magit - nice git interface:3 ends here
 
-;; [[file:Sacha.org::#coding-magit-nice-git-interface-use-difftastic][Use difftastic:2]]
 (with-eval-after-load 'magit
 	(transient-append-suffix 'magit-dispatch "!"
 		'("#" "My Magit Cmds" th/magit-aux-commands))
 	(define-key magit-status-mode-map (kbd "#") #'th/magit-aux-commands))
-;; Use difftastic:2 ends here
 
-;; [[file:Sacha.org::#git-messenger-shows-commit-message][git-messenger - shows commit message:1]]
 (use-package git-messenger
   :bind (("C-x v m" . git-messenger:popup-message)))
-;; git-messenger - shows commit message:1 ends here
 
-;; [[file:Sacha.org::#tag-files][Tag files:2]]
 (with-eval-after-load 'drupal-mode
   (add-hook 'drupal-mode-hook 'sacha-find-tags))
-;; Tag files:2 ends here
 
-;; [[file:Sacha.org::#projects-and-projectile][Projects and projectile:2]]
 (use-package projectile
   :diminish projectile-mode
   :config
@@ -5984,9 +5124,7 @@ Ex: 1-5
   :defer t
   :config
   (add-hook 'makefile-mode-hook 'makefile-executor-mode))
-;; Projects and projectile:2 ends here
 
-;; [[file:Sacha.org::#coding-projects-and-projectile-capturing-notes-to-per-project-files][Capturing notes to per-project files:1]]
 (use-package org-project-capture :defer t)
 (use-package org-projectile
 	:after org-project-capture
@@ -5999,13 +5137,9 @@ Ex: 1-5
 	;; (setq org-agenda-files (append org-agenda-files (org-projectile-todo-files)))
 	:bind
 	(("C-c p n" . org-projectile-capture-for-current-project)))
-;; Capturing notes to per-project files:1 ends here
 
-;; [[file:Sacha.org::#exploring-melpa-recipes][Exploring MELPA recipes:1]]
 
-;; Exploring MELPA recipes:1 ends here
 
-;; [[file:Sacha.org::#ruby][Ruby:5]]
 (use-package inf-ruby
 	:defer t
 	:config
@@ -6029,18 +5163,14 @@ Ex: 1-5
 			(format inf-ruby-prompt-format ">" ">" ">")
 			inf-ruby-prompt-pattern
 			(format inf-ruby-prompt-format "[?>]" "*>" "[\]>*\"'/`]")))
-;; Ruby:5 ends here
 
-;; [[file:Sacha.org::#skewer][Skewer:1]]
 (use-package skewer-mode
   :if sacha-laptop-p
   :hook
   ((js2-mode-hook . skewer-mode)
    (css-mode-hook . skewer-css-mode)
    (html-mode-hook . skewer-html-mode)))
-;; Skewer:1 ends here
 
-;; [[file:Sacha.org::#autocomplete][Autocomplete:1]]
 (with-eval-after-load 'company
 	(define-key company-mode-map (kbd "<tab>") 'company-indent-or-complete-common))
 (use-package company
@@ -6048,14 +5178,10 @@ Ex: 1-5
   ;:init (add-hook 'prog-mode-hook 'company-mode)
   )
 (use-package company-posframe :if sacha-laptop-p :init (company-posframe-mode 1) :diminish)
-;; Autocomplete:1 ends here
 
-;; [[file:Sacha.org::#docker][Docker:1]]
 (use-package dockerfile-mode
   :mode ("Dockerfile\\'" . dockerfile-mode))
-;; Docker:1 ends here
 
-;; [[file:Sacha.org::#multiple-cursors-mode][Multiple cursors mode:1]]
 (use-package multiple-cursors
   :bind
   (("C-c m t" . mc/mark-all-like-this)
@@ -6070,9 +5196,7 @@ Ex: 1-5
 (use-package phi-search :defer t)
 (use-package phi-search-mc :config (phi-search-mc/setup-keys) :defer t)
 (use-package mc-extras :config (define-key mc/keymap (kbd "C-. =") 'mc/compare-chars) :defer t)
-;; Multiple cursors mode:1 ends here
 
-;; [[file:Sacha.org::#eshell][Eshell:1]]
 (use-package xterm-color
   :commands (xterm-color-filter))
 (use-package eshell
@@ -6089,22 +5213,16 @@ Ex: 1-5
   (setq eshell-output-filter-functions
         (remove 'eshell-handle-ansi-color eshell-output-filter-functions)))
 
-;; Eshell:1 ends here
 
-;; [[file:Sacha.org::#coding-eshell-eshell-completion][Eshell completion:1]]
 (use-package capf-autosuggest
    :hook
    (eshell-mode . capf-autosuggest-mode))
-;; Eshell completion:1 ends here
 
-;; [[file:Sacha.org::#coding-sqlite][SQLite:2]]
 (use-package sqlite-mode
 	:commands sqlite-mode-open-file
   :config
   (add-to-list 'magic-mode-alist '("SQLite format 3\x00" . ct/sqlite-view-file-magically)))
-;; SQLite:2 ends here
 
-;; [[file:Sacha.org::#internet-relay-chat][Internet Relay Chat:1]]
 (use-package erc
 	:defer t
 	:commands erc-select
@@ -6124,9 +5242,7 @@ Ex: 1-5
         erc-server "irc.freenode.net"
         erc-nick "sachac"
         erc-track '("NICK" "333" "353" "JOIN" "PART" "AWAY")))
-;; Internet Relay Chat:1 ends here
 
-;; [[file:Sacha.org::#mastodon][Mastodon:1]]
 (use-package tp
 	:vc (:url "https://codeberg.org/martianh/tp.el")
 	)
@@ -6151,14 +5267,10 @@ Ex: 1-5
 	(mastodon-instance-url "https://social.sachachua.com")
   (mastodon-active-user "sacha")
 	(mastodon-group-notifications nil))
-;; Mastodon:1 ends here
 
-;; [[file:Sacha.org::#mastodon][Mastodon:3]]
 (autoload 'mastodon-url-lookup "mastodon")
 (add-to-list 'browse-url-handlers '("https?://[^/]+/@[^/]+/.*" . sacha-mastodon-browse-url))
-;; Mastodon:3 ends here
 
-;; [[file:Sacha.org::#mastodon-mastodon-el-copy-toot-url-after-posting-also-copying-just-this-post-with-11ty][mastodon.el: Copy toot URL after posting; also, copying just this post with 11ty:2]]
 (with-eval-after-load 'mastodon-toot
 	(when (functionp 'mastodon-toot-send)
 		(advice-add
@@ -6172,9 +5284,7 @@ Ex: 1-5
 		 :after
 		 (lambda (&rest _)
 			 (run-hook-with-args 'sacha-mastodon-toot-posted-hook (sacha-mastodon-latest-toot))))))
-;; mastodon.el: Copy toot URL after posting; also, copying just this post with 11ty:2 ends here
 
-;; [[file:Sacha.org::#storing-mastodon-links-in-org-mode][Storing Mastodon links in Org mode:2]]
 (use-package org
   :config
   (org-link-set-parameters
@@ -6186,9 +5296,7 @@ Ex: 1-5
 									 (function sacha-org-goto-inbox-target)
 									 "* %?\n\n#+begin_quote\n%:text\n#+end_quote\n\n# %a"
 									 :prepend t))))
-;; Storing Mastodon links in Org mode:2 ends here
 
-;; [[file:Sacha.org::#mastodon-news][Collecting Emacs News from Mastodon:2]]
 (with-eval-after-load 'org-capture
 	(add-to-list
 	 'org-capture-templates
@@ -6204,22 +5312,17 @@ Ex: 1-5
 
 (use-package mastodon
 	:bind (:map mastodon-mode-map ("w" . sacha-mastodon-save-toot-for-emacs-news)))
-;; Collecting Emacs News from Mastodon:2 ends here
 
-;; [[file:Sacha.org::#mastodon-combined-timeline][Combining Mastodon timelines using mastodon.el:2]]
-(when (functionp 'memoize)
-	(unless (get #'sacha-mastodon-fetch-posts-after :memoize-original-function)
-		(memoize #'sacha-mastodon-fetch-posts-after)))
-;; Combining Mastodon timelines using mastodon.el:2 ends here
+(with-eval-after-load 'sacha-mastodon
+	(when (functionp 'memoize)
+		(unless (get #'sacha-mastodon-fetch-posts-after :memoize-original-function)
+			(memoize #'sacha-mastodon-fetch-posts-after))))
 
-;; [[file:Sacha.org::#mastodon-combined-timeline][Combining Mastodon timelines using mastodon.el:6]]
 (with-eval-after-load 'mastodon-tl
 	(advice-add #'mastodon-toot--action :before #'sacha-mastodon-update-external-item-id)
 	(advice-add #'mastodon-toot--reply :before #'sacha-mastodon-update-external-item-id)
 	(advice-add #'mastodon-tl--thread :before #'sacha-mastodon-update-external-item-id))
-;; Combining Mastodon timelines using mastodon.el:6 ends here
 
-;; [[file:Sacha.org::#mastodon-keyboard-shortcuts-via-hydra][Mastodon keyboard shortcuts via Hydra:1]]
  ;; Not in the following hydra, but mentioned in "M-x describe-mode". Also, the README.org
   ;; contains several functions that aren't in my hydra.
   ;;
@@ -6303,30 +5406,22 @@ _u_pdate      _w_rite Emacs news  _o_rg  _s_creenshot
   )
 (use-package mastodon
  :bind ("s-m" . sacha-mastodon-help/body))
-;; Mastodon keyboard shortcuts via Hydra:1 ends here
 
-;; [[file:Sacha.org::#mastodon-org-contacts-complete][Completion:2]]
 (with-eval-after-load 'mastodon-toot
 	(with-eval-after-load 'org-contacts
 		(add-hook 'mastodon-toot-mode-hook
 							(lambda ()
 								(add-hook 'completion-at-point-functions
 													#'sacha-mastodon-complete-contact nil t)))))
-;; Completion:2 ends here
 
-;; [[file:Sacha.org::#mastodon-org-feed][Collect my recent toots in an Org file so that I can refile them:1]]
 (use-package pandoc :defer t)
 (advice-add #'org-feed-add-items :after #'sacha-org-feed-sort)
 (setq org-feed-alist '(("Mastodon" "https://emacs.ch/@sachac/with_replies.rss"
 												"~/sync/orgzly/toots.org" "Toots"
 												:formatter sacha-mastodon-org-feed-formatter)))
-;; Collect my recent toots in an Org file so that I can refile them:1 ends here
 
-;; [[file:Sacha.org::#web][Web:1]]
 (setq browse-url-firefox-program "firefox")
-;; Web:1 ends here
 
-;; [[file:Sacha.org::#web-etherpad][Etherpad:1]]
 (use-package etherpad
 	:load-path "~/vendor/ethermacs"
 	:commands (etherpad-connect)
@@ -6334,9 +5429,7 @@ _u_pdate      _w_rite Emacs news  _o_rg  _s_creenshot
                 etherpad-author-name "Sacha Chua"
                 etherpad-author-colors t
                 etherpad-debug nil))
-;; Etherpad:1 ends here
 
-;; [[file:Sacha.org::#web-open-link-in-buffer][Open link in buffer:1]]
 (defvar sacha-search-url-regexp "\\(news\\(post\\)?:\\|mailto:\\|file:\\|\\(ftp\\|https?\\|telnet\\|gopher\\|gemini\\|www\\|wais\\)://\\)")
 
 ;;;###autoload
@@ -6396,17 +5489,11 @@ Based on https://karthinks.com/software/even-more-batteries-included-with-emacs/
       (if use-generic-p
           (browse-url-generic url)
         (browse-url url)))))
-;; Open link in buffer:1 ends here
 
-;; [[file:Sacha.org::#web-emacs-open-urls-or-search-the-web-plus-browse-url-handlers][Emacs: Open URLs or search the web, plus browse-url-handlers:2]]
 (setopt sacha-search-web-handler #'consult-omni)
-;; Emacs: Open URLs or search the web, plus browse-url-handlers:2 ends here
 
-;; [[file:Sacha.org::#web-emacs-open-urls-or-search-the-web-plus-browse-url-handlers][Emacs: Open URLs or search the web, plus browse-url-handlers:3]]
 (keymap-global-set "C-c o" #'sacha-open-url-or-search-web)
-;; Emacs: Open URLs or search the web, plus browse-url-handlers:3 ends here
 
-;; [[file:Sacha.org::#web-emacs-open-urls-or-search-the-web-plus-browse-url-handlers][Emacs: Open URLs or search the web, plus browse-url-handlers:4]]
 (setq browse-url-handlers
       (seq-union
        browse-url-handlers
@@ -6416,9 +5503,7 @@ Based on https://karthinks.com/software/even-more-batteries-included-with-emacs/
 				 ("https?://bbb\\.emacsverse\\.org" . browse-url-chrome)
 				 ("https?://emacswiki\\.org/emacs/\\(.+\\)" . 'sacha-emacswiki-open))))
 (setopt browse-url-browser-function 'browse-url-firefox)
-;; Emacs: Open URLs or search the web, plus browse-url-handlers:4 ends here
 
-;; [[file:Sacha.org::#search][Search:1]]
 (use-package engine-mode
 	:defer t
   :config
@@ -6435,49 +5520,38 @@ Based on https://karthinks.com/software/even-more-batteries-included-with-emacs/
    ("m" engine/search-mail "mail")
    ("g" engine/search-google "google")
    ("e" engine/search-emacswiki "emacswiki")))
-;; Search:1 ends here
 
-;; [[file:Sacha.org::#web-spookfox-link-to-current-webpage-from-spookfox][Link to current webpage from Spookfox:2]]
 (with-eval-after-load 'org
 	(org-link-set-parameters
 	 "spookfox"
 	 :complete #'sacha-org-spookfox-complete
 	 :insert-description #'sacha-org-link-insert-description))
-;; Link to current webpage from Spookfox:2 ends here
 
-;; [[file:Sacha.org::#spookfox-babel][Running the current Org Mode Babel Javascript block from Emacs using Spookfox:5]]
+
 (with-eval-after-load 'ob-js
 	(advice-add 'org-babel-execute:js :around #'sacha-org-babel-execute:js-spookfox))
-;; Running the current Org Mode Babel Javascript block from Emacs using Spookfox:5 ends here
 
-;; [[file:Sacha.org::#spookfox-babel][Running the current Org Mode Babel Javascript block from Emacs using Spookfox:7]]
 (with-eval-after-load 'embark-org
 	(define-key embark-org-src-block-map "f" #'sacha-spookfox-eval-org-block))
-;; Running the current Org Mode Babel Javascript block from Emacs using Spookfox:7 ends here
 
-;; [[file:Sacha.org::#spookfox-scroll][Using Spookfox to scroll Firefox up and down from Emacs:1]]
-  (use-package spookfox
-    ; :files ("lisp/*.el" "lisp/apps/*.el"))
-    :load-path ("~/vendor/spookfox/lisp" "~/vendor/spookfox/lisp/apps")
-    :when sacha-laptop-p
-    :init
-    (require 'spookfox)
-    (spookfox-init)
-    :config
-    (require 'spookfox-tabs)
-    ;;(require 'spookfox-org-tabs)
-    (require 'spookfox-js-injection)
-    (add-to-list 'spookfox-enabled-apps 'spookfox-tabs)
-    (with-eval-after-load 'spookfox-org-tabs (add-to-list 'spookfox-enabled-apps 'spookfox-org-tabs))
-    (add-to-list 'spookfox-enabled-apps 'spookfox-js-injection))
-;; Using Spookfox to scroll Firefox up and down from Emacs:1 ends here
+(use-package spookfox
+  ; :files ("lisp/*.el" "lisp/apps/*.el"))
+  :load-path ("~/vendor/spookfox/lisp" "~/vendor/spookfox/lisp/apps")
+  :when sacha-laptop-p
+  :init
+  (require 'spookfox)
+  (spookfox-init)
+  :config
+  (require 'spookfox-tabs)
+  ;;(require 'spookfox-org-tabs)
+  (require 'spookfox-js-injection)
+  (add-to-list 'spookfox-enabled-apps 'spookfox-tabs)
+  (with-eval-after-load 'spookfox-org-tabs (add-to-list 'spookfox-enabled-apps 'spookfox-org-tabs))
+  (add-to-list 'spookfox-enabled-apps 'spookfox-js-injection))
 
-;; [[file:Sacha.org::#spookfox-scroll][Using Spookfox to scroll Firefox up and down from Emacs:3]]
 (keymap-global-set "C-s-v" 'sacha-spookfox-scroll-down)
 (keymap-global-set "S-s-v" 'sacha-spookfox-scroll-up)
-;; Using Spookfox to scroll Firefox up and down from Emacs:3 ends here
 
-;; [[file:Sacha.org::#spookfox-insert-url][Emacs and Spookfox: org-capture the current tab from Firefox or a link from the page:2]]
 (with-eval-after-load 'org-capture
 	(cl-pushnew
 	 `("f" "Firefox" entry
@@ -6491,26 +5565,18 @@ Based on https://karthinks.com/software/even-more-batteries-included-with-emacs/
 			"* %^{Note}\n:PROPERTIES:\n:CREATED: %U\n:END:\n\n%(org-link-make-string
 (sacha-spookfox-complete-link))")
 	 org-capture-templates))
-;; Emacs and Spookfox: org-capture the current tab from Firefox or a link from the page:2 ends here
 
-;; [[file:Sacha.org::#clock-in][Quantified Awesome:2]]
 (keymap-global-set "C-c q" 'sacha-org-quick-clock-in-task)
 (with-eval-after-load 'org
 	(keymap-set org-agenda-mode-map "!" 'sacha-org-clock-in-and-track))
-;; Quantified Awesome:2 ends here
 
-;; [[file:Sacha.org::#using-the-calendar-date-echo-text-variable-to-help-plot-a-heatmap-on-a-year-long-calendar-in-emacs][Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:1]]
 ;; This seems to be the only way we can hack the date in for now
 (setq calendar-date-echo-text '(apply #'format (list "%04d-%02d-%02d" year month day)))
-;; Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:1 ends here
 
-;; [[file:Sacha.org::#using-the-calendar-date-echo-text-variable-to-help-plot-a-heatmap-on-a-year-long-calendar-in-emacs][Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:3]]
 (advice-add #'calendar :after #'sacha-calendar-heat-map-using-echo-text)
 (advice-add #'calendar-redraw :after #'sacha-calendar-heat-map-using-echo-text)
 (advice-add #'year-calendar :after #'sacha-calendar-heat-map-using-echo-text)
-;; Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:3 ends here
 
-;; [[file:Sacha.org::#using-the-calendar-date-echo-text-variable-to-help-plot-a-heatmap-on-a-year-long-calendar-in-emacs][Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:7]]
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;                                                                            ;;;
 ;;; Scroll a yearly calendar by month -- in a forwards or backwards direction. ;;;
@@ -6528,9 +5594,7 @@ Based on https://karthinks.com/software/even-more-batteries-included-with-emacs/
 (eval-after-load "calendar" '(progn
   (define-key calendar-mode-map "<" 'lawlist-scroll-year-calendar-backward)
   (define-key calendar-mode-map ">" 'lawlist-scroll-year-calendar-forward) ))
-;; Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:7 ends here
 
-;; [[file:Sacha.org::#on-sacha-phone][Emacs and my phone:1]]
 (setq browse-url-browser-function 'browse-url-firefox)
 (unless window-system
   (xterm-mouse-mode 1)
@@ -6547,31 +5611,21 @@ Based on https://karthinks.com/software/even-more-batteries-included-with-emacs/
     (add-to-list 'org-file-apps '("\\.jpg\\'" . default))
     (add-to-list 'org-file-apps '("\\.jpeg\\'" . default)))
   )
-;; Emacs and my phone:1 ends here
 
-;; [[file:Sacha.org::#syncthing][Syncthing:1]]
 (setq ediff-toggle-skip-similar t
       ediff-diff-options "-w"
       ediff-window-setup-function 'ediff-setup-windows-plain
       ediff-split-window-function 'split-window-horizontally)
-;; Syncthing:1 ends here
 
-;; [[file:Sacha.org::#clipboard][Clipboard:1]]
 (use-package clipmon
   :disabled t
   :init (progn (setq clipmon-action 'kill-new clipmon-timeout nil clipmon-sound nil clipmon-cursor-color nil clipmon-suffix nil) (clipmon-mode)))
-;; Clipboard:1 ends here
 
-;; [[file:Sacha.org::#clipboard][Clipboard:2]]
 (use-package xclip :if sacha-phone-p) ; Turn on with xclip-mode
-;; Clipboard:2 ends here
 
-;; [[file:Sacha.org::#async-smtpmail][Send mail asynchronously:2]]
 (setq send-mail-function 'sacha-async-smtpmail-send-it
       message-send-mail-function 'sacha-async-smtpmail-send-it)
-;; Send mail asynchronously:2 ends here
 
-;; [[file:Sacha.org::#notmuch][Notmuch:1]]
 (setq notmuch-message-headers '("Subject" "To" "Cc" "Date" "Reply-To"))
 (use-package notmuch
   :if sacha-laptop-p
@@ -6580,9 +5634,7 @@ Based on https://karthinks.com/software/even-more-batteries-included-with-emacs/
   (setq notmuch-archive-tags '("-inbox" "-flagged" "-unread" "-new")))
 (use-package ol-notmuch
   :if sacha-laptop-p)
-;; Notmuch:1 ends here
 
-;; [[file:Sacha.org::#mail-and-news-notmuch-allow-web-search-via-gmail][Allow web search via Gmail:1]]
 (defun sacha-notmuch-gmail-org-store-link ()
 	"Store a web link to this message."
 	(when (memq major-mode '(notmuch-show-mode notmuch-tree-mode))
@@ -6598,23 +5650,17 @@ Based on https://karthinks.com/software/even-more-batteries-included-with-emacs/
 		 :to (notmuch-show-get-to)
 		 :date (org-trim (notmuch-show-get-date))
 		 :description (concat "Gmail: " (notmuch-show-get-subject)))))
-;; Allow web search via Gmail:1 ends here
 
-;; [[file:Sacha.org::#mail-and-news-notmuch-allow-web-search-via-gmail][Allow web search via Gmail:2]]
 (with-eval-after-load 'org
 	(with-eval-after-load 'notmuch
 		(org-link-set-parameters "notmuch-gmail"
 														 :store #'sacha-notmuch-gmail-org-store-link)))
-;; Allow web search via Gmail:2 ends here
 
-;; [[file:Sacha.org::#act-on-current-message-with-embark][Act on current message with Embark:2]]
 (with-eval-after-load 'embark
 	(add-to-list 'embark-target-finders 'sacha-embark-mail-finder)
 	)
 
-;; Act on current message with Embark:2 ends here
 
-;; [[file:Sacha.org::#gnus][Gnus:1]]
 (setq mml-secure-openpgp-encrypt-to-self t)
 (setq gnus-select-method '(nnnil ""))
 (setq gnus-secondary-select-methods
@@ -6643,9 +5689,7 @@ Based on https://karthinks.com/software/even-more-batteries-included-with-emacs/
     gnus-check-new-newsgroups nil
     gnus-activate-level 2
     gnus-ignored-newsgroups "^to\\.\\|^[0-9. ]+\\( \\|$\\)\\|^[\"]\"[#'()]")
-;; Gnus:1 ends here
 
-;; [[file:Sacha.org::#gnus][Gnus:2]]
 (use-package gnus
       :defer t
       :commands gnus
@@ -6655,46 +5699,34 @@ Based on https://karthinks.com/software/even-more-batteries-included-with-emacs/
       '("text/html" "text/richtext")
       mm-automatic-display
       (-difference mm-automatic-display '("text/html" "text/enriched" "text/richtext"))))
-;; Gnus:2 ends here
 
-;; [[file:Sacha.org::#gnus][Gnus:3]]
 (setq gnus-treat-hide-citation t)
-;; Gnus:3 ends here
 
-;; [[file:Sacha.org::#gnus][Gnus:4]]
 (setq gnus-use-adaptive-scoring t)
 (setq gnus-default-adaptive-score-alist
     '((gnus-unread-mark)
       (gnus-ticked-mark (subject 10))
       (gnus-killed-mark (subject -5))
       (gnus-catchup-mark (subject -1))))
-;; Gnus:4 ends here
 
-;; [[file:Sacha.org::#collaboration][Collaboration:1]]
 (use-package crdt
 :commands (crdt-share-buffer crdt-connect)
 :if sacha-laptop-p)
 
-;; Collaboration:1 ends here
 
-;; [[file:Sacha.org::#collaboration-bike-brigade-working-with-mailchimp-images][Bike Brigade: working with Mailchimp images:1]]
 (use-package mailchimp :load-path "~/proj/mailchimp-el" :vc (:url "https://github.com/sachac/mailchimp-el"))
-;; Bike Brigade: working with Mailchimp images:1 ends here
 
-;; [[file:Sacha.org::#streaming-mode-for-streaming][Mode for streaming:1]]
-  (setq sacha-stream-inbox-file "~/sync/topics/live.org")
-  (with-eval-after-load 'org-capture
-    (add-to-list 'org-capture-templates
-  	       `("u" "Update" item  ; Update for the livestream
-  		 (file+headline ,sacha-stream-inbox-file "Updates")
-  		 "- %U %?"))
-    (add-to-list 'org-capture-templates
-  	       `("l" "Timestamp" item
-  		 (file+headline ,sacha-stream-inbox-file "Timestamps")
-  		 "- %U %i%?")))
-;; Mode for streaming:1 ends here
+(setq sacha-stream-inbox-file "~/sync/topics/live.org")
+(with-eval-after-load 'org-capture
+  (add-to-list 'org-capture-templates
+	       `("u" "Update" item  ; Update for the livestream
+		 (file+headline ,sacha-stream-inbox-file "Updates")
+		 "- %U %?"))
+  (add-to-list 'org-capture-templates
+	       `("l" "Timestamp" item
+		 (file+headline ,sacha-stream-inbox-file "Timestamps")
+		 "- %U %i%?")))
 
-;; [[file:Sacha.org::#streaming-mode-for-streaming][Mode for streaming:3]]
 (use-package fontaine
   :config
   (setq fontaine-presets
@@ -6704,15 +5736,7 @@ Based on https://karthinks.com/software/even-more-batteries-included-with-emacs/
           (720p-small :default-height 80)
 					(short :default-height 300)
 					)))
-;; Mode for streaming:3 ends here
 
-;; [[file:Sacha.org::*Setting up a demo system][Setting up a demo system:1]]
-
-(defun sacha-demo-emacs ()
-	"Start an Emacs with my demo config.")
-;; Setting up a demo system:1 ends here
-
-;; [[file:Sacha.org::#streaming-display-large-text-and-maybe-qr-code][Display large text (and maybe QR code?):1]]
 (defun sacha-stream-calculate-fit-to-width-height (str &optional face)
   (let* ((window-width (window-body-width nil t))
          (current-height 100)
@@ -6812,9 +5836,7 @@ Otherwise, if QR is non-nil, display a QR code for TEXT."
       ;;  (1+ (line-end-position))
       ;;  'line-height (+ above-space (/ char-height 2)))
 			)))
-;; Display large text (and maybe QR code?):1 ends here
 
-;; [[file:Sacha.org::#streaming-display-large-text-and-maybe-qr-code][Display large text (and maybe QR code?):2]]
 
 ;; Let's add a show: org link type
 
@@ -6846,18 +5868,14 @@ Otherwise, if QR is non-nil, display a QR code for TEXT."
 
 (defun sacha-stream-org-open (path)
   (sacha-stream-show-string path t))
-;; Display large text (and maybe QR code?):2 ends here
 
-;; [[file:Sacha.org::#streaming-display-large-text-and-maybe-qr-code][Display large text (and maybe QR code?):3]]
 (with-eval-after-load 'org
   (org-link-set-parameters "stream"
                            :complete #'sacha-stream-org-complete
 												   :insert-description #'sacha-stream-org-insert-description
 												   :export #'sacha-stream-org-export
 												   :follow #'sacha-stream-org-open))
-;; Display large text (and maybe QR code?):3 ends here
 
-;; [[file:Sacha.org::#streaming-display-large-text-and-maybe-qr-code][Display large text (and maybe QR code?):4]]
 (with-eval-after-load 'embark
   (keymap-set embark-general-map "Z" 'sacha-stream-show-string))
 (with-eval-after-load 'sacha-stream
@@ -6874,9 +5892,7 @@ Otherwise, if QR is non-nil, display a QR code for TEXT."
 				(lambda (text)
 					(org-capture-string (replace-regexp-in-string "[ \n]+" " " text) "l")
 					(org-capture-finalize))))
-;; Display large text (and maybe QR code?):4 ends here
 
-;; [[file:Sacha.org::#streaming-obs-websockets][OBS websockets:1]]
 (with-eval-after-load 'transient
   (transient-define-prefix sacha-stream-transient ()
     ["Browse"
@@ -6943,9 +5959,7 @@ Otherwise, if QR is non-nil, display a QR code for TEXT."
 	 ("s-v" . sacha-stream-transient)
 	 ("C-h h" . obs-websocket-stop-streaming) ; panic button; Help help!
 	 ))
-;; OBS websockets:1 ends here
 
-;; [[file:Sacha.org::#streaming-obs-websockets][OBS websockets:2]]
 (defvar sacha-obs-websocket-transforms
   `((webcam-big . (:scene-item "Webcam" :positionX 0.0 :positionY 0.0 :scaleX 2.05 :scaleY 2.05))
     (webcam-small . (:scene-item "Webcam" :positionX 1313.0 :positionY 842.0 :scaleX 0.495 :scaleY 0.495))))
@@ -6965,14 +5979,10 @@ Otherwise, if QR is non-nil, display a QR code for TEXT."
     (obs-websocket-set-scene-item-transform
      (plist-get transform :scene-item)
      transform)))
-;; OBS websockets:2 ends here
 
-;; [[file:Sacha.org::#streaming-obs-a-dump-button-for-dropping-the-last-10-seconds-before-it-hits-the-stream][OBS: A dump button for dropping the last ~10 seconds before it hits the stream:5]]
 ;; hmm, what's the right way to bind this
 (bind-key "<kp-return>" (lambda () (interactive) (sacha-whisper-audio-feeback "Yay")))
-;; OBS: A dump button for dropping the last ~10 seconds before it hits the stream:5 ends here
 
-;; [[file:Sacha.org::#streaming-obs-a-dump-button-for-dropping-the-last-10-seconds-before-it-hits-the-stream][OBS: A dump button for dropping the last ~10 seconds before it hits the stream:6]]
 (easy-menu-define sacha-stream-menu global-map
 	"Menu for streaming-related commands."
 	'("Stream"
@@ -6981,9 +5991,7 @@ Otherwise, if QR is non-nil, display a QR code for TEXT."
 		["Start recording" obs-websocket-start-recording]
 		["Stop streaming" obs-websocket-stop-streaming]
 		["Stop recording" obs-websocket-stop-recording]))
-;; OBS: A dump button for dropping the last ~10 seconds before it hits the stream:6 ends here
 
-;; [[file:Sacha.org::#streaming-custom-org-link-type-for-hints-and-sound-effects][Custom Org link type for hints (and sound effects):2]]
 (with-eval-after-load 'org
   (setq sacha-org-hint-sound-alist
         '(("yup" . "~/proj/stream/correct.mp3")
@@ -6992,20 +6000,14 @@ Otherwise, if QR is non-nil, display a QR code for TEXT."
   (org-link-set-parameters "hint"
 												 :export #'sacha-org-hint-export
 												 :follow #'sacha-org-hint-open))
-;; Custom Org link type for hints (and sound effects):2 ends here
 
-;; [[file:Sacha.org::#streaming-chat][Chat:2]]
 ;(keymap-global-set "s-c" #'sacha-stream-chat-start)
-;; Chat:2 ends here
 
-;; [[file:Sacha.org::#streaming-send-currently-clocked-task-title-to-file-include-in-stream][Send currently-clocked task title to file, include in stream:2]]
 (setq sacha-stream-display-file "~/proj/stream/current-task.txt")
 (with-eval-after-load 'org-clock
   (add-hook 'org-clock-in-hook #'sacha-stream-obs-org-display-current-task)
   (add-hook 'org-clock-out-hook #'sacha-org-clear-streaming-task))
-;; Send currently-clocked task title to file, include in stream:2 ends here
 
-;; [[file:Sacha.org::#controlling-sacha-stream-audio-from-emacs-background-music-typing-sounds-and-push-to-talk][Controlling my stream audio from Emacs: background music, typing sounds, and push to talk:4]]
 (use-package selectric-mode
   :if sacha-laptop-p
   :diminish ""
@@ -7013,18 +6015,12 @@ Otherwise, if QR is non-nil, display a QR code for TEXT."
 	:commands selectric-mode
   :config
   (fset #'selectric-type-sound #'sacha-selectric-type-sound))
-;; Controlling my stream audio from Emacs: background music, typing sounds, and push to talk:4 ends here
 
-;; [[file:Sacha.org::#controlling-sacha-stream-audio-from-emacs-background-music-typing-sounds-and-push-to-talk][Controlling my stream audio from Emacs: background music, typing sounds, and push to talk:6]]
 (defvar sacha-mic-p)
 (add-to-list 'mode-line-front-space '(:eval (if sacha-mic-p "*MIC*" "")))
-;; Controlling my stream audio from Emacs: background music, typing sounds, and push to talk:6 ends here
 
-;; [[file:Sacha.org::#playing-recordings][Playing recordings:1]]
 (use-package mpv :if sacha-laptop-p :defer t :commands mpv)
-;; Playing recordings:1 ends here
 
-;; [[file:Sacha.org::#stream-notes][Stream notes:2]]
 (with-eval-after-load 'org
 	(add-hook 'org-mode-hook 'sacha-org-save-and-tangle-stream-notes))
 ;; based on https://www.reddit.com/r/emacs/comments/57nps0/comment/d8umsr4/?context=3
@@ -7032,25 +6028,17 @@ Otherwise, if QR is non-nil, display a QR code for TEXT."
                                  (mhtml-mode . nil)
                                  (html-mode . nil)
                                  (web-mode  . nil)))
-;; Stream notes:2 ends here
 
-;; [[file:Sacha.org::#stream-notes][Stream notes:4]]
 (use-package impatient-mode
   :config
 	(setq impatient-mode-delay 1)
 	(setq httpd-port 8085)
 	(imp-set-user-filter 'my/impatient-org-export-as-html-filter))
-;; Stream notes:4 ends here
 
-;; [[file:Sacha.org::#speech-to-text][Try continuous streaming and the Google Speech Recognition API:2]]
 (keymap-global-set  "<f11>" 'sacha-stream-captions-edit-last)
-;; Try continuous streaming and the Google Speech Recognition API:2 ends here
 
-;; [[file:Sacha.org::#streaming-create-a-google-calendar-event-from-an-org-mode-timestamp][Create a Google Calendar event from an Org Mode timestamp:1]]
 (setq sacha-time-zone "America/Toronto")
-;; Create a Google Calendar event from an Org Mode timestamp:1 ends here
 
-;; [[file:Sacha.org::#streaming-insert-an-org-mode-link-to-an-upcoming-youtube-broadcast][Insert an Org Mode link to an upcoming YouTube broadcast:1]]
 (defvar sacha-time-zone)
 
 (defun sacha-google-youtube-complete-broadcast (&optional prompt)
@@ -7180,9 +6168,7 @@ When called interactively, insert at point."
 			(when (called-interactively-p 'any)
 				(insert text))
 			text)))
-;; Insert an Org Mode link to an upcoming YouTube broadcast:1 ends here
 
-;; [[file:Sacha.org::#large-language-models-and-ai][Large language models and AI:1]]
 (require 'llm)
 (require 'llm-ollama)
 ;;;###autoload
@@ -7201,43 +6187,32 @@ When called interactively, insert at point."
 		(setq functions (sort functions :key 'car :lessp #'string<))
 		;; someday: RAG to figure out which function I might be talking about?
 		functions))
-;; Large language models and AI:1 ends here
 
-;; [[file:Sacha.org::#ledger-personal-finance-in-sacha-config][Ledger:1]]
 (use-package ledger-mode
   :mode "\\.ledger$"
   :bind (:map ledger-mode-map
               ("C-c C-n" . sacha-ledger-change-account)
               ("C-c a" . sacha-ledger-set-unknown-account)
               ("C-c f" . (lambda () (interactive) (find-file (sacha-latest-file "~/Downloads"))))))
-;; Ledger:1 ends here
 
-;; [[file:Sacha.org::#ledger-personal-finance-in-sacha-config][Ledger:2]]
 (use-package flycheck-ledger
   :after (flycheck ledger-mode)
 	:hook (ledger-mode . flycheck-mode)
   :demand t)
-;; Ledger:2 ends here
 
-;; [[file:Sacha.org::#ledger-personal-finance-in-sacha-config][Ledger:3]]
 (with-eval-after-load 'ledger
   (defadvice ledger-accounts-list (around sacha activate)
     "Cache"
     (setq ad-return-value (or sacha-ledger-account-list-cache
                               (setq sacha-ledger-account-list-cache ad-do-it)))))
-;; Ledger:3 ends here
 
-;; [[file:Sacha.org::#ssh-and-daemon][SSH and --daemon:2]]
+(load-file "~/sync/emacs/lisp/sacha-net.el")
 (sacha-ssh-refresh)
-;; SSH and --daemon:2 ends here
 
-;; [[file:Sacha.org::#encryption][Encryption:1]]
 (setq epa-file-encrypt-to '("sacha@sachachua.com"))
 (setq epa-pinentry-mode 'loopback)
 (setq epg-pinentry-mode 'loopback)
-;; Encryption:1 ends here
 
-;; [[file:Sacha.org::#animation-for-emacs-chats][Animation for Emacs chats:2]]
 (defun sacha-animate-prepare-words-as-frames (text output-dir)
 	"Run through TEXT in this frame."
 	(seq-map-indexed
@@ -7251,9 +6226,7 @@ When called interactively, insert at point."
 	 (if (stringp text)
 			 (split-string text)
 		 text)))
-;; Animation for Emacs chats:2 ends here
 
-;; [[file:Sacha.org::#oddmuse][Oddmuse:1]]
 (use-package oddmuse
   :if sacha-laptop-p
   :load-path "~/vendor/oddmuse-el"
@@ -7267,9 +6240,7 @@ When called interactively, insert at point."
                             (setq oddmuse-post (concat "uihnscuskc=1;" oddmuse-post)))
                           (when (string-match "OddmuseWiki" oddmuse-wiki)
                             (setq oddmuse-post (concat "ham=1;" oddmuse-post)))))))
-;; Oddmuse:1 ends here
 
-;; [[file:Sacha.org::#oddmuse][Oddmuse:3]]
 (with-eval-after-load 'org
 	(org-link-set-parameters "ew" :complete #'sacha-org-emacswiki-complete
 													 :insert-description #'sacha-org-emacswiki-insert-description))
@@ -7278,14 +6249,10 @@ When called interactively, insert at point."
 		(unless (get #'oddmuse-compute-pagename-completion-table :memoize-original-function)
 			(memoize #'oddmuse-compute-pagename-completion-table
 							 "1 hour"))))
-;; Oddmuse:3 ends here
 
-;; [[file:Sacha.org::#oddmuse][Oddmuse:4]]
 (use-package ox-oddmuse
 	:vc (:url "https://github.com/mbork/ox-oddmuse/"))
-;; Oddmuse:4 ends here
 
-;; [[file:Sacha.org::#plover][Plover:1]]
 (use-package plover-websocket
   :load-path "~/proj/plover-websocket-el"
   :after websocket
@@ -7305,82 +6272,66 @@ When called interactively, insert at point."
   :bind
   ("<f6>" . #'sacha-plover/body))
 
-;; Plover:1 ends here
 
-;; [[file:Sacha.org::#making-it-easier-to-execute-commands][Making it easier to execute commands:1]]
 (setq enable-recursive-minibuffers t)
-;; Making it easier to execute commands:1 ends here
 
-;; [[file:Sacha.org::#stenoing-interface][Stenoing interface:2]]
 (setq plover-websocket-stroke-buffer-name "*Stroke log*")
-;; Stenoing interface:2 ends here
 
-;; [[file:Sacha.org::#key-chord][Key chords:2]]
-  (fset 'key-chord-define 'sacha-key-chord-define)
-;; Key chords:2 ends here
+(fset 'key-chord-define 'sacha-key-chord-define)
 
-;; [[file:Sacha.org::#key-chord][Key chords:3]]
-  (use-package key-chord
-    :if sacha-laptop-p
-    :hydra (sacha-key-chord-commands
-            ()
-            "Main"
-            ("k" kill-sexp)
-            ("h" sacha-org-jump :color blue)
-            ("x" sacha-org-finish-previous-task-and-clock-in-new-one "Finish and clock in" :color blue)
-            ("b" helm-buffers-list :color blue)
-            ("f" find-file :color blue)
-            ("a" sacha-org-check-agenda :color blue)
-            ("c" (call-interactively 'org-capture) "capture" :color blue)
-            ("t" (org-capture nil "T") "Capture task")
-            ("." repeat)
-            ("C-t" transpose-chars)
-            ("o" sacha-org-off-sacha-computer :color blue)
-            ("w" sacha-engine-mode-hydra/body "web" :exit t)
-            ("m" imenu :color blue)
-            ("i" sacha-capture-timestamped-note-with-screenshot :exit t)
-            ("n" sacha-capture-timestamped-note "Timestamped note" :exit t)
-            ("q" quantified-track :color blue)
-            ("r" sacha-describe-random-interactive-function)
-            ("l" org-insert-last-stored-link)
-            ("L" sacha-org-insert-link))
-    :init
-    (setq key-chord-one-key-delay 0.16)
-    (setq key-chord-two-keys-delay 0.002)
-    (key-chord-define-global "uu" 'undo)
-    (key-chord-define-global "jr" 'sacha-goto-random-char-hydra/sacha-goto-random-char)
-    (key-chord-define-global "kk" 'kill-whole-line)
-    (key-chord-define-global "et" 'sacha-stream-message)
-    (key-chord-define-global "em" 'embark-act)
-    (key-chord-define-global ".t" 'sacha-stream/body)
-    (key-chord-define-global "jj" 'avy-goto-word-1)
-    (key-chord-define-global "yy" 'sacha-window-movement/body)
-    (key-chord-define-global "jw" 'switch-window)
-    (key-chord-define-global "jl" 'avy-goto-line)
-    (key-chord-define-global "j." 'join-lines/body)
-    (key-chord-define-global "FF" 'find-file)
-    (key-chord-define-global "qq" 'sacha-quantified-hydra/body)
-    (key-chord-define-global "hh" 'sacha-key-chord-commands/body)
-    (key-chord-define-global "xx" 'er/expand-region)
-    (key-chord-define-global "  " 'sacha-insert-space-or-expand)
-    (key-chord-define-global "vv" 'god-mode-all)
-    (key-chord-define-global "JJ" 'sacha-switch-to-previous-buffer)
-    (key-chord-mode -1)) ;; disable for now
-;; Key chords:3 ends here
+(use-package key-chord
+  :if sacha-laptop-p
+  :hydra (sacha-key-chord-commands
+          ()
+          "Main"
+          ("k" kill-sexp)
+          ("h" sacha-org-jump :color blue)
+          ("x" sacha-org-finish-previous-task-and-clock-in-new-one "Finish and clock in" :color blue)
+          ("b" helm-buffers-list :color blue)
+          ("f" find-file :color blue)
+          ("a" sacha-org-check-agenda :color blue)
+          ("c" (call-interactively 'org-capture) "capture" :color blue)
+          ("t" (org-capture nil "T") "Capture task")
+          ("." repeat)
+          ("C-t" transpose-chars)
+          ("o" sacha-org-off-sacha-computer :color blue)
+          ("w" sacha-engine-mode-hydra/body "web" :exit t)
+          ("m" imenu :color blue)
+          ("i" sacha-capture-timestamped-note-with-screenshot :exit t)
+          ("n" sacha-capture-timestamped-note "Timestamped note" :exit t)
+          ("q" quantified-track :color blue)
+          ("r" sacha-describe-random-interactive-function)
+          ("l" org-insert-last-stored-link)
+          ("L" sacha-org-insert-link))
+  :init
+  (setq key-chord-one-key-delay 0.16)
+  (setq key-chord-two-keys-delay 0.002)
+  (key-chord-define-global "uu" 'undo)
+  (key-chord-define-global "jr" 'sacha-goto-random-char-hydra/sacha-goto-random-char)
+  (key-chord-define-global "kk" 'kill-whole-line)
+  (key-chord-define-global "et" 'sacha-stream-message)
+  (key-chord-define-global "em" 'embark-act)
+  (key-chord-define-global ".t" 'sacha-stream/body)
+  (key-chord-define-global "jj" 'avy-goto-word-1)
+  (key-chord-define-global "yy" 'sacha-window-movement/body)
+  (key-chord-define-global "jw" 'switch-window)
+  (key-chord-define-global "jl" 'avy-goto-line)
+  (key-chord-define-global "j." 'join-lines/body)
+  (key-chord-define-global "FF" 'find-file)
+  (key-chord-define-global "qq" 'sacha-quantified-hydra/body)
+  (key-chord-define-global "hh" 'sacha-key-chord-commands/body)
+  (key-chord-define-global "xx" 'er/expand-region)
+  (key-chord-define-global "  " 'sacha-insert-space-or-expand)
+  (key-chord-define-global "vv" 'god-mode-all)
+  (key-chord-define-global "JJ" 'sacha-switch-to-previous-buffer)
+  (key-chord-mode -1)) ;; disable for now
 
-;; [[file:Sacha.org::#key-chord][Key chords:4]]
-  (keymap-global-set "C-t" 'sacha-key-chord-commands/body)
-;; Key chords:4 ends here
+(keymap-global-set "C-t" 'sacha-key-chord-commands/body)
 
-;; [[file:Sacha.org::#emacspeak][Emacspeak:1]]
 (setq emacspeak-prefix (kbd "s-e"))
-;; Emacspeak:1 ends here
 
-;; [[file:Sacha.org::#manage-photos-with-geeqie][Manage photos with geeqie:4]]
 (use-package ewmctrl :defer t)
-;; Manage photos with geeqie:4 ends here
 
-;; [[file:Sacha.org::#manage-photos-with-geeqie][Manage photos with geeqie:6]]
 
 (use-package pretty-hydra
   :config
@@ -7421,9 +6372,7 @@ When called interactively, insert at point."
 			 "Insert filename")
 			("v" (sacha-geeqie-view (string-trim (thing-at-point 'line))) "View")
 			("il" (insert "- " (sacha-geeqie-filename) "\n") "Insert filename as list item")))))
-;; Manage photos with geeqie:6 ends here
 
-;; [[file:Sacha.org::#emacsconf][EmacsConf:2]]
 (use-package emacsconf
   :after hydra
   :bind (("C-c e" . emacsconf/body)
@@ -7462,9 +6411,7 @@ When called interactively, insert at point."
 		("U" emacsconf-res-upload-dired "upload"))
   :load-path "~/proj/emacsconf/lisp")
 (bind-key "t" 'emacsconf-go-to-talk goto-map)
-;; EmacsConf:2 ends here
 
-;; [[file:Sacha.org::#chatgpt-ai][ChatGPT, AI, and large-language models:1]]
 (use-package chat
   :disabled t
 	:vc (:url "https://github.com/iwahbe/chat.el"))
@@ -7476,74 +6423,68 @@ When called interactively, insert at point."
 	:disabled t
   :quelpa (khoj :fetcher github :repo "debanjum/khoj" :files (:defaults "src/interface/emacs/khoj.el"))
   :bind ("C-c s" . 'khoj))
-;; ChatGPT, AI, and large-language models:1 ends here
 
-;; [[file:Sacha.org::#chatgpt-ai][ChatGPT, AI, and large-language models:3]]
-  (use-package gptel
-    :ensure nil
-    :load-path "~/vendor/gptel"
-    :init (load-file "~/vendor/gptel/gptel-autoloads.el")
-  	:commands (gptel gptel-send gptel-set-topic gptel-menu)
-  	:defer t
-  	:config
-  	(setq sacha-gptel-openrouter
-  				(gptel-make-openai "OpenRouter"               ;Any name you want
-  					:host "openrouter.ai"
-  					:endpoint "/api/v1/chat/completions"
-  					:stream t
-  					:key (gptel-api-key-from-environment "OPENROUTER_API_KEY")
-  					:models '(nvidia/nemotron-3-ultra-550b-a55b:free nvidia/nemotron-3.5-lightning:free inclusionai/ling-3.1-flash thinkingmachines/inkling-small:free inception/mercury-decide:free nvidia/nemotron-3.5-lightning:free nvidia/nemotron-3-super-120b-a12b:free)))
-    (setq sacha-gptel-groq
-          (gptel-make-openai "Groq"
-            :host "api.groq.com"
-            :endpoint "/openai/v1/chat/completions"
-            :stream t
-            :key (lambda () (getenv "GROQ_API_KEY"))
-            :models '(llama-3.3-70b-versatile
-                      llama-3.1-8b-instant
-                      openai/gpt-oss-20b
+(use-package gptel
+  :ensure nil
+  :load-path "~/vendor/gptel"
+  :init (load-file "~/vendor/gptel/gptel-autoloads.el")
+	:commands (gptel gptel-send gptel-set-topic gptel-menu)
+	:defer t
+	:config
+	(setq sacha-gptel-openrouter
+				(gptel-make-openai "OpenRouter"               ;Any name you want
+					:host "openrouter.ai"
+					:endpoint "/api/v1/chat/completions"
+					:stream t
+					:key (gptel-api-key-from-environment "OPENROUTER_API_KEY")
+					:models '(nvidia/nemotron-3-ultra-550b-a55b:free nvidia/nemotron-3.5-lightning:free inclusionai/ling-3.1-flash thinkingmachines/inkling-small:free inception/mercury-decide:free nvidia/nemotron-3.5-lightning:free nvidia/nemotron-3-super-120b-a12b:free)))
+  (setq sacha-gptel-groq
+        (gptel-make-openai "Groq"
+          :host "api.groq.com"
+          :endpoint "/openai/v1/chat/completions"
+          :stream t
+          :key (lambda () (getenv "GROQ_API_KEY"))
+          :models '(llama-3.3-70b-versatile
+                    llama-3.1-8b-instant
+                    openai/gpt-oss-20b
 											qwen/qwen3.8-27b
-                      openai/gpt-oss-120b)))
-    (setq sacha-gptel-gemini
-          (gptel-make-gemini "Gemini"
-            :key (gptel-api-key-from-environment "GEMINI_API_KEY")
-            :stream t
-            :models '(gemini-3.8-flash
+                    openai/gpt-oss-120b)))
+  (setq sacha-gptel-gemini
+        (gptel-make-gemini "Gemini"
+          :key (gptel-api-key-from-environment "GEMINI_API_KEY")
+          :stream t
+          :models '(gemini-3.8-flash
 											gemini-3.6-flash
 											gemini-3.5-flash-lite)))
-    (setq sacha-gptel-gemini-paid
-          (gptel-make-gemini "Gemini - paid"
-            :key (gptel-api-key-from-environment "GEMINI_PAID_API_KEY")
-            :stream t
-            :models '(gemini-3.8-flash
+  (setq sacha-gptel-gemini-paid
+        (gptel-make-gemini "Gemini - paid"
+          :key (gptel-api-key-from-environment "GEMINI_PAID_API_KEY")
+          :stream t
+          :models '(gemini-3.8-flash
 											gemini-3.6-flash
 											gemini-3.5-flash-lite)))
-    (setq sacha-gptel-mistral
-          (gptel-make-openai "Mistral"
-            :key (gptel-api-key-from-environment "MISTRAL_API_KEY")
-            :host "api.mistral.ai"
-            :endpoint "/v1/chat/completions"
-            :stream t
-            :models '(mistral-medium
-                      mistral-large-2411)))
-  	(setq gptel-model 'gemini-3-flash-preview
-  				gptel-backend sacha-gptel-gemini
-          gptel-log-level 'info)
-  	:hook
-  	(gptel-post-stream . gptel-auto-scroll)
-  	(gptel-post-response . gptel-end-of-response))
-;; ChatGPT, AI, and large-language models:3 ends here
+  (setq sacha-gptel-mistral
+        (gptel-make-openai "Mistral"
+          :key (gptel-api-key-from-environment "MISTRAL_API_KEY")
+          :host "api.mistral.ai"
+          :endpoint "/v1/chat/completions"
+          :stream t
+          :models '(mistral-medium
+                    mistral-large-2411)))
+	(setq gptel-model 'gemini-3-flash-preview
+				gptel-backend sacha-gptel-gemini
+        gptel-log-level 'info)
+	:hook
+	(gptel-post-stream . gptel-auto-scroll)
+	(gptel-post-response . gptel-end-of-response))
 
-;; [[file:Sacha.org::#inactive-infrequent-things-chatgpt-ai-and-large-language-models-agent-shell][agent-shell:2]]
 (use-package agent-shell
   :config
   (setopt agent-shell-preferred-agent-config (agent-shell-anthropic-make-claude-code-config))
   (setopt agent-shell-session-strategy 'prompt)
   (setopt agent-shell-dot-subdir-function #'sacha-agent-shell-dot-subdir)
 )
-;; agent-shell:2 ends here
 
-;; [[file:Sacha.org::#completion-at-point][Completion at point?:1]]
 (use-package corfu :init (global-corfu-mode)
   :bind (:map corfu-map ("<tab>" . corfu-complete))
   :config
@@ -7570,9 +6511,7 @@ When called interactively, insert at point."
 	(add-to-list 'completion-at-point-functions #'cape-line)
 
 	)
-;; Completion at point?:1 ends here
 
-;; [[file:Sacha.org::#inactive-infrequent-things-fun-and-games-make-memes-from-emacs][Make memes from Emacs:1]]
 (use-package meme
 	:load-path "~/vendor/meme"
 	:init (provide 'imgur)  ; fake this
@@ -7581,9 +6520,7 @@ When called interactively, insert at point."
 	:config
 	(setq meme-dir "~/vendor/meme/images")
 	(setq meme-font "Roboto"))
-;; Make memes from Emacs:1 ends here
 
-;; [[file:Sacha.org::#rubik-s-cube][Rubik's Cube:1]]
 (use-package eagle
   :disabled t
 	:vc (:url "https://codeberg.org/akib/emacs-eagle.git")
@@ -7591,18 +6528,14 @@ When called interactively, insert at point."
 (use-package cube
 	:vc (:url "https://codeberg.org/akib/emacs-cube.git")
 	:defer t)
-;; Rubik's Cube:1 ends here
 
-;; [[file:Sacha.org::#minecraft][Minecraft:1]]
 (use-package mcf
 	:load-path "~/vendor/mcf"
 	:mode ("\\.mcfunction\\'" . mcf-mode)
 	;; rcon settings are in my .emacs.secrets file
 	:commands (mcf-rcon mcf-mode)
 	)
-;; Minecraft:1 ends here
 
-;; [[file:Sacha.org::#speech-synthesis-experimental][Speech synthesis (experimental):1]]
 (use-package speechd-el)
 (with-eval-after-load 'speechd-speak
   (setq speechd-speak-ignore-command-keys
@@ -7611,4 +6544,3 @@ When called interactively, insert at point."
            lispy-delete
            python-indent-dedent-line-backspace)
          speechd-speak-ignore-command-keys)))
-;; Speech synthesis (experimental):1 ends here

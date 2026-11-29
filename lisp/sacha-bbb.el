@@ -1,6 +1,6 @@
 ;;; sacha-bbb.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Write a function to help with crontab entries
-;;   https://sachachua.com/dotemacs#coding-write-a-function-to-help-with-crontab-entries
+;;   <dotemacs:coding-write-a-function-to-help-with-crontab-entries>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#coding-write-a-function-to-help-with-crontab-entries][Write a function to help with crontab entries:1]]
 ;;;###autoload
 (defun sacha-bbb-insert-translated-crontab-entries (time-zone start-time end-time)
   "Insert crontab entries.
@@ -72,7 +71,6 @@ and end."
                     "2025-11-12T10:30:00")
                    "0 1 12 11 *
 30 4 12 11 * ")))
-;; Write a function to help with crontab entries:1 ends here
 
 (provide 'sacha-bbb)
 ;;; sacha-bbb.el ends here

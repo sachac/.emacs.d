@@ -1,6 +1,6 @@
 ;;; sacha-shell.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,19 +27,18 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Scan ~/bin and turn the scripts into interactive commands
-;;   https://sachachua.com/dotemacs#scan-bin-and-turn-the-scripts-into-interactive-commands
+;;   <dotemacs:scan-bin-and-turn-the-scripts-into-interactive-commands>
 ;;
 ;; - dwim-shell-command
-;;   https://sachachua.com/dotemacs#dwim-shell-command
+;;   <dotemacs:dwim-shell-command>
 ;;
 ;; - Automation
-;;   https://sachachua.com/dotemacs#automation
+;;   <dotemacs:automation>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#scan-bin-and-turn-the-scripts-into-interactive-commands][Scan ~/bin and turn the scripts into interactive commands:1]]
 (require 'dash)
 ;;;###autoload
 (defmacro sacha-convert-shell-scripts-to-interactive-commands (directory)
@@ -59,9 +58,7 @@
                   (apply 'call-process ,filename nil (if current-prefix-arg t nil) nil args))))))
          (-filter (-not #'file-directory-p)
                   (-filter #'file-executable-p (directory-files directory t))))))
-;; Scan ~/bin and turn the scripts into interactive commands:1 ends here
 
-;; [[file:../Sacha.org::#dwim-shell-command][dwim-shell-command:1]]
 ;;;###autoload
 (defun sacha-dwim-shell-command (prefix)
   "Execute DWIM shell command asynchronously using noweb templates.
@@ -147,15 +144,12 @@ Prefix
      :silent-success (string-prefix-p " " script)
      :error-autofocus (not dwim-shell-command-prompt-on-error))))
 
-;; dwim-shell-command:1 ends here
 
-;; [[file:../Sacha.org::#automation][Automation:1]]
 ;;;###autoload
 (defun sacha-insert-xdotool-click-as-shell-command ()
   (interactive)
   (insert
    (shell-command-to-string "xdotool getmouselocation | sed -E 's/x:([0-9]+) y:([0-9]+) .*/xdotool mousemove \\1 \\2 click 1/'")))
-;; Automation:1 ends here
 
 (provide 'sacha-shell)
 ;;; sacha-shell.el ends here

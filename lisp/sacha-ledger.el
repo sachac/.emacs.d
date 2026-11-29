@@ -1,6 +1,6 @@
 ;;; sacha-ledger.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Ledger
-;;   https://sachachua.com/dotemacs#ledger-personal-finance-in-sacha-config
+;;   <dotemacs:ledger-personal-finance-in-sacha-config>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#ledger-personal-finance-in-sacha-config][Ledger:4]]
 (defvar-local sacha-ledger-account-list-cache nil)
 
 ;;;###autoload
@@ -118,7 +117,6 @@
     (sacha-ledger-change-account (ledger-read-account-with-prompt
                                (format "%s %s: " (s-trim (save-match-data (ledger-xact-payee)))
                                        (match-string 1))))))
-;; Ledger:4 ends here
 
 (provide 'sacha-ledger)
 ;;; sacha-ledger.el ends here

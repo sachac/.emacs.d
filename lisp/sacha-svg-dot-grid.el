@@ -1,6 +1,6 @@
 ;;; sacha-svg-dot-grid.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Dot-grid box templates
-;;   https://sachachua.com/dotemacs#multimedia-images-dot-grid-box-templates
+;;   <dotemacs:multimedia-images-dot-grid-box-templates>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::sacha-dot-grid-boxes-template][sacha-dot-grid-boxes-template]]
 (require 'svg)
 (defvar sacha-dot-grid-boxes-params
 	'(:num-rows 5
@@ -95,9 +94,7 @@ The rest of the image's background is white."
 									:stroke-color grid-color
 									:stroke-width line-width)))
 		svg))
-;; sacha-dot-grid-boxes-template ends here
 
-;; [[file:../Sacha.org::sacha-dot-grid-boxes-extract][sacha-dot-grid-boxes-extract]]
 ;;;###autoload
 (cl-defun sacha-dot-grid-boxes-list (&key (num-rows 5)
 																			 (num-cols 7)
@@ -181,9 +178,7 @@ The rest of the image's background is white."
 		(goto-char (point-min))
 		(re-search-forward "^ *$")
 		(split-string (string-trim (buffer-substring (point) (point-max))) "\n")))
-;; sacha-dot-grid-boxes-extract ends here
 
-;; [[file:../Sacha.org::sacha-dot-grid-boxes-process][sacha-dot-grid-boxes-process]]
 ;;;###autoload
 (defun sacha-sketch-icon-update-index (list)
 	(let (data
@@ -230,7 +225,6 @@ The rest of the image's background is white."
 (defun sacha-dot-grid-boxes-process-all-icons ()
 	(interactive)
 	(dolist (source (sacha-sketches "icons")) (sacha-dot-grid-boxes-process source)))
-;; sacha-dot-grid-boxes-process ends here
 
 (provide 'sacha-svg-dot-grid)
 ;;; sacha-svg-dot-grid.el ends here

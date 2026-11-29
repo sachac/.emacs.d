@@ -1,6 +1,6 @@
 ;;; sacha-org-validate.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,19 +27,18 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Validation
-;;   https://sachachua.com/dotemacs#org-mode-validation
+;;   <dotemacs:org-mode-validation>
 ;;
 ;; - Keep only unique headings
-;;   https://sachachua.com/dotemacs#org-mode-validation-keep-only-unique-headings
+;;   <dotemacs:org-mode-validation-keep-only-unique-headings>
 ;;
 ;; - No blank titles, no duplicate paths
-;;   https://sachachua.com/dotemacs#org-mode-validation-no-blank-titles-no-duplicate-paths
+;;   <dotemacs:org-mode-validation-no-blank-titles-no-duplicate-paths>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#org-mode-validation][Validation:1]]
 (defvar sacha-org-validate-functions
 	'(sacha-org-validate-no-blank-titles
 		sacha-org-validate-unique-outline-paths
@@ -49,9 +48,7 @@
 	(interactive)
 	(unless (string-match "_archive\\'" (buffer-file-name))
 		(run-hooks 'sacha-org-validate-functions)))
-;; Validation:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-validation-keep-only-unique-headings][Keep only unique headings:1]]
 ;;;###autoload
 (defun sacha-compare-org-headings (file)
 	(interactive "FOther file: ")
@@ -65,9 +62,7 @@
 						(throw 'done (point))))
 				"LEVEL=1" 'file)))))
 
-;; Keep only unique headings:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-validation-no-blank-titles-no-duplicate-paths][No blank titles, no duplicate paths:1]]
 ;;;###autoload
 (defun sacha-org-validate-no-blank-titles ()
 	(interactive)
@@ -119,7 +114,6 @@
 (defun sacha-org-validate-no-syncthing-conflicts ()
 	(when (directory-files default-directory nil "sync-conflict.*\\.org")
 		(message "Syncthing conflicts exist.")))
-;; No blank titles, no duplicate paths:1 ends here
 
 (provide 'sacha-org-validate)
 ;;; sacha-org-validate.el ends here

@@ -1,6 +1,6 @@
 ;;; sacha-org-sketch.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Save edited text for sketch post
-;;   https://sachachua.com/dotemacs#multimedia-images-save-edited-text-for-sketch-post
+;;   <dotemacs:multimedia-images-save-edited-text-for-sketch-post>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#multimedia-images-save-edited-text-for-sketch-post][Save edited text for sketch post:1]]
 ;;;###autoload
 (defun sacha-org-sketch-open-text-file (sketch)
   (interactive (list (sacha-complete-sketch-filename)))
@@ -43,7 +42,6 @@
 		 (current-buffer)
 		 '((window-width . 0.5)
 			 (side . right)))))
-;; Save edited text for sketch post:1 ends here
 
 (provide 'sacha-org-sketch)
 ;;; sacha-org-sketch.el ends here

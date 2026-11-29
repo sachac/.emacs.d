@@ -1,6 +1,6 @@
 ;;; sacha-supernote.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,22 +27,22 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Supernote
-;;   https://sachachua.com/dotemacs#supernote
+;;   <dotemacs:supernote>
 ;;
-;; - Using Emacs Lisp to export TXT/EPUB/PDF from Org Mode to the Supernote via Browse and Access
-;;   https://sachachua.com/dotemacs#supernote-org-upload
+;; - Using Emacs Lisp to export TXT/EPUB/PDF from Org Mode to the Supernote
+;;   via Browse and Access
+;;   <dotemacs:supernote-org-upload>
 ;;
 ;; - org-attaching the latest image from my Supernote via Browse and Access
-;;   https://sachachua.com/dotemacs#supernote-browse
+;;   <dotemacs:supernote-browse>
 ;;
 ;; - Using Puppeteer to grab an image from the SuperNote's screen mirror
-;;   https://sachachua.com/dotemacs#using-puppeteer-to-grab-an-image-from-the-supernote-s-screen-mirror
+;;   <dotemacs:using-puppeteer-to-grab-an-image-from-the-supernote-s-screen-mirror>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#supernote][Supernote:1]]
 (defvar sacha-supernote-export-dir "~/Dropbox/Supernote/EXPORT")
 (defvar sacha-dropbox-sketches-dir "~/Dropbox/sketches")
 ;;;###autoload
@@ -65,9 +65,7 @@
 (defun sacha-supernote-process-latest (&optional skip-download)
   (interactive "P")
 	(sacha-sketch-process (sacha-latest-sketch skip-download)))
-;; Supernote:1 ends here
 
-;; [[file:../Sacha.org::#supernote][Supernote:2]]
 ;;;###autoload
 (defun sacha-supernote-open-latest ()
 	(interactive)
@@ -81,9 +79,7 @@
 (defun sacha-supernote-export-dired ()
   (interactive)
   (dired sacha-supernote-export-dir "-tl"))
-;; Supernote:2 ends here
 
-;; [[file:../Sacha.org::#supernote][Supernote:5]]
 ;;;###autoload
 (defun sacha-open-latest-export ()
   (interactive)
@@ -99,9 +95,7 @@
   (interactive)
   (call-process "sn" nil nil nil (sacha-latest-file "~/Downloads"))
 	(message "%s" (sacha-latest-file "~/Downloads")))
-;; Supernote:5 ends here
 
-;; [[file:../Sacha.org::#supernote][Supernote:6]]
 (defvar sacha-supernote-inbox "~/Dropbox/Supernote/INBOX")
 ;;;###autoload
 (defun sacha-save-manpage-to-supernote (path)
@@ -119,9 +113,7 @@
 		(call-process "ebook-convert" nil (get-buffer-create "*temp*") nil temp-html
 									(expand-file-name (concat base ".epub") sacha-supernote-inbox))
 		(delete-file temp-html)))
-;; Supernote:6 ends here
 
-;; [[file:../Sacha.org::#supernote][Supernote:7]]
 ;;;###autoload
 (defun sacha-supernote-save-info (path)
 	(interactive (list (read-file-name "Texi: " nil nil
@@ -137,9 +129,7 @@
 								"-o"
 								(expand-file-name (concat (file-name-base path) ".pdf")
 																															sacha-supernote-inbox)))
-;; Supernote:7 ends here
 
-;; [[file:../Sacha.org::#supernote][Supernote:8]]
 (defvar sacha-supernote-css "~/proj/static-blog/assets/css/style.css")
 ;;;###autoload
 (defun sacha-supernote-save ()
@@ -185,9 +175,7 @@
 				 (point-min) (point-max) "wkhtmltopdf" nil nil nil "--no-background" "-"
 				 filename))))))
 
-;; Supernote:8 ends here
 
-;; [[file:../Sacha.org::#supernote-org-upload][Using Emacs Lisp to export TXT/EPUB/PDF from Org Mode to the Supernote via Browse and Access:1]]
 (defvar sacha-supernote-ip-address)
 ;;;###autoload
 (defun sacha-supernote-upload (filename &optional supernote-path)
@@ -216,9 +204,7 @@
 			(error
 			 (copy-file filename (expand-file-name (file-name-nondirectory filename) sacha-supernote-inbox) t)
 			 (message "Copied %s to %s, please sync" (file-name-nondirectory filename) sacha-supernote-inbox)))))
-;; Using Emacs Lisp to export TXT/EPUB/PDF from Org Mode to the Supernote via Browse and Access:1 ends here
 
-;; [[file:../Sacha.org::#supernote-org-upload][Using Emacs Lisp to export TXT/EPUB/PDF from Org Mode to the Supernote via Browse and Access:2]]
 ;;;###autoload
 (defun sacha-supernote-org-upload-as-text (&optional async subtree visible-only body-only ext-plist)
 	"Export Org format, but save it with a .txt extension."
@@ -239,9 +225,7 @@
 (defun sacha-supernote-org-upload-as-epub (&optional async subtree visible-only body-only ext-plist)
 	(interactive (list nil current-prefix-arg))
 	(sacha-supernote-upload (org-epub-export-to-epub async subtree visible-only ext-plist)))
-;; Using Emacs Lisp to export TXT/EPUB/PDF from Org Mode to the Supernote via Browse and Access:2 ends here
 
-;; [[file:../Sacha.org::#supernote-org-upload][Using Emacs Lisp to export TXT/EPUB/PDF from Org Mode to the Supernote via Browse and Access:3]]
 (with-eval-after-load 'org
   (org-export-define-backend
 		  'supernote nil
@@ -249,9 +233,7 @@
 										   ((?s "as PDF" sacha-supernote-org-upload-as-pdf)
 											  (?e "as EPUB" sacha-supernote-org-upload-as-epub)
 											  (?o "as Org" sacha-supernote-org-upload-as-text)))))
-;; Using Emacs Lisp to export TXT/EPUB/PDF from Org Mode to the Supernote via Browse and Access:3 ends here
 
-;; [[file:../Sacha.org::#supernote-browse][org-attaching the latest image from my Supernote via Browse and Access:2]]
 (defvar sacha-supernote-ip-address "192.168.1.221")
 ;;;###autoload
 (defun sacha-supernote-get-exported-files ()
@@ -265,9 +247,7 @@
 					 :lessp 'string<
 					 :reverse t)))
 		(error nil)))
-;; org-attaching the latest image from my Supernote via Browse and Access:2 ends here
 
-;; [[file:../Sacha.org::#supernote-browse][org-attaching the latest image from my Supernote via Browse and Access:4]]
 ;;;###autoload
 (defun sacha-supernote-download-latest-exported-file ()
 	"Save exported file in downloads dir."
@@ -284,9 +264,7 @@
 			 new-file
 			 t)
 			new-file)))
-;; org-attaching the latest image from my Supernote via Browse and Access:4 ends here
 
-;; [[file:../Sacha.org::#supernote-browse][org-attaching the latest image from my Supernote via Browse and Access:6]]
 ;;;###autoload
 (defun sacha-supernote-org-attach-latest-exported-file ()
 	(interactive)
@@ -323,9 +301,7 @@
 			;; insert the link
 			(org-insert-link nil (concat "attachment:" (replace-regexp-in-string "#" "%23" (file-name-nondirectory new-file)))))
 		(org-redisplay-inline-images)))
-;; org-attaching the latest image from my Supernote via Browse and Access:6 ends here
 
-;; [[file:../Sacha.org::#using-puppeteer-to-grab-an-image-from-the-supernote-s-screen-mirror][Using Puppeteer to grab an image from the SuperNote's screen mirror:2]]
 ;;;###autoload
 (defun sacha-supernote-org-insert-screenshot-from-mirror ()
 	"Copy the current image from the SuperNote mirror."
@@ -336,7 +312,6 @@
 		(call-process "mogrify" nil nil nil "-trim" "+repage" filename)
 		(shell-command-to-string (concat "~/bin/recolor.py --colors c0c0c0,f6f396 " (shell-quote-argument filename)))
 		(call-interactively 'sacha-org-insert-screenshot)))
-;; Using Puppeteer to grab an image from the SuperNote's screen mirror:2 ends here
 
 (provide 'sacha-supernote)
 ;;; sacha-supernote.el ends here

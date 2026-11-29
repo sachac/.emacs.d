@@ -1,6 +1,6 @@
 ;;; sacha-org-favorites.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,16 +27,15 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Favorites
-;;   https://sachachua.com/dotemacs#org-bookmarks
+;;   <dotemacs:org-bookmarks>
 ;;
 ;; - Copy a link from my resources.org to the kill ring
-;;   https://sachachua.com/dotemacs#org-mode-favorites-copy-a-link-from-my-resources-org-to-the-kill-ring
+;;   <dotemacs:org-mode-favorites-copy-a-link-from-my-resources-org-to-the-kill-ring>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#org-bookmarks][Favorites:1]]
 (defvar sacha-org-favorite-file "~/sync/orgzly/resources.org")
 
 ;;;###autoload
@@ -129,16 +128,13 @@ Uses the info from `sacha-org-favorite-file'."
   (unless (bolp) (insert "\n"))
   (insert "** " title "\n" link "\n")
   (save-buffer)))
-;; Favorites:1 ends here
 
-;; [[file:../Sacha.org::#org-mode-favorites-copy-a-link-from-my-resources-org-to-the-kill-ring][Copy a link from my resources.org to the kill ring:1]]
 ;;;###autoload
 (defun sacha-org-copy-favorite-url (favorite)
 "Copy the URL for the favorite."
 (interactive (list (sacha-org-favorite-complete)))
       (kill-new favorite)
       (message "%s" favorite))
-;; Copy a link from my resources.org to the kill ring:1 ends here
 
 (provide 'sacha-org-favorites)
 ;;; sacha-org-favorites.el ends here

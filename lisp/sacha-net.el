@@ -1,6 +1,6 @@
 ;;; sacha-net.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - SSH and --daemon
-;;   https://sachachua.com/dotemacs#ssh-and-daemon
+;;   <dotemacs:ssh-and-daemon>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#ssh-and-daemon][SSH and --daemon:1]]
 ;;;###autoload
 (defun sacha-ssh-refresh ()
   "Reset the environment variable SSH_AUTH_SOCK"
@@ -46,7 +45,6 @@
     (message
      (format "SSH_AUTH_SOCK %s --> %s"
              ssh-auth-sock-old (getenv "SSH_AUTH_SOCK")))))
-;; SSH and --daemon:1 ends here
 
 (provide 'sacha-net)
 ;;; sacha-net.el ends here

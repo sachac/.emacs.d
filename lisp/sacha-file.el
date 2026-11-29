@@ -1,6 +1,6 @@
 ;;; sacha-file.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Working with or renaming a set of files
-;;   https://sachachua.com/dotemacs#multimedia-working-with-or-renaming-a-set-of-files
+;;   <dotemacs:multimedia-working-with-or-renaming-a-set-of-files>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#multimedia-working-with-or-renaming-a-set-of-files][Working with or renaming a set of files:1]]
 ;;;###autoload
 (defun sacha-file-set (file)
 	(let ((base (file-name-base file)))
@@ -122,7 +121,6 @@
 										 (dired-get-filename)
 									 (buffer-file-name))))
     (rename-file file (expand-file-name (file-name-nondirectory file) new-dir))))
-;; Working with or renaming a set of files:1 ends here
 
 (provide 'sacha-file)
 ;;; sacha-file.el ends here

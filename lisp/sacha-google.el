@@ -1,6 +1,6 @@
 ;;; sacha-google.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -26,17 +26,17 @@
 ;;
 ;; Related EmacsConfig sections:
 ;;
-;; - Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document
-;;   https://sachachua.com/dotemacs#writing-and-editing-learning-french-emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document
+;; - Emacs Lisp and NodeJS: Getting the bolded words from a section of a
+;;   Google Document
+;;   <dotemacs:writing-and-editing-learning-french-emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document>
 ;;
 ;; - Calculate an Org timestamp's offset into a YouTube stream
-;;   https://sachachua.com/dotemacs#streaming-make-chapter-markers-and-video-time-hyperlinks-easier-to-note-while-i-livestream-calculate-an-org-timestamp-s-offset-into-a-youtube-stream
+;;   <dotemacs:streaming-make-chapter-markers-and-video-time-hyperlinks-easier-to-note-while-i-livestream-calculate-an-org-timestamp-s-offset-into-a-youtube-stream>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#writing-and-editing-learning-french-emacs-lisp-and-nodejs-getting-the-bolded-words-from-a-section-of-a-google-document][Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document:1]]
 (defvar sacha-google-doc-download-command
   (list "nodejs" (expand-file-name "~/bin/download-google-doc-html.cjs")))
 
@@ -84,9 +84,7 @@
 (defun sacha-google-doc-org (doc-id)
   "Return DOC-ID in Org Mode format."
   (pandoc-convert-stdio (sacha-google-doc-clean-html (sacha-google-doc-html doc-id)) "html" "org"))
-;; Emacs Lisp and NodeJS: Getting the bolded words from a section of a Google Document:1 ends here
 
-;; [[file:../Sacha.org::#streaming-make-chapter-markers-and-video-time-hyperlinks-easier-to-note-while-i-livestream-calculate-an-org-timestamp-s-offset-into-a-youtube-stream][Calculate an Org timestamp's offset into a YouTube stream:2]]
 ;;;###autoload
 (defun sacha-google-youtube-stream-offset (time &optional round)
 	"Return the offset from the start of the stream.
@@ -274,7 +272,6 @@ Use this when there is no embedded player."
 		(with-current-buffer (find-file-noselect file)
 			(org-babel-execute-buffer)
 			(sacha-org-11ty-export-and-copy))))
-;; Calculate an Org timestamp's offset into a YouTube stream:2 ends here
 
 (provide 'sacha-google)
 ;;; sacha-google.el ends here

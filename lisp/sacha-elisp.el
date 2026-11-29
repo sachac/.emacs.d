@@ -1,6 +1,6 @@
 ;;; sacha-elisp.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,61 +27,58 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Prefix for writing functions
-;;   https://sachachua.com/dotemacs#coding-emacs-lisp-prefix-for-writing-functions
+;;   <dotemacs:coding-emacs-lisp-prefix-for-writing-functions>
 ;;
 ;; - Easily override existing functions
-;;   https://sachachua.com/dotemacs#easily-override-existing-functions
+;;   <dotemacs:easily-override-existing-functions>
 ;;
 ;; - Edebug
-;;   https://sachachua.com/dotemacs#edebug
+;;   <dotemacs:edebug>
 ;;
 ;; - ERT
-;;   https://sachachua.com/dotemacs#ert
+;;   <dotemacs:ert>
 ;;
 ;; - Buttercup
-;;   https://sachachua.com/dotemacs#buttercup
+;;   <dotemacs:buttercup>
 ;;
 ;; - Eldoc
-;;   https://sachachua.com/dotemacs#eldoc
+;;   <dotemacs:eldoc>
 ;;
 ;; - YE11: Fix find-function for Emacs Lisp from org-babel or scratch
-;;   https://sachachua.com/dotemacs#org-mode-org-babel-fix-find-function-when-i-ve-evaluated-something-from-org-babel
+;;   <dotemacs:org-mode-org-babel-fix-find-function-when-i-ve-evaluated-something-from-org-babel>
 ;;
 ;; - Sorting
-;;   https://sachachua.com/dotemacs#sorting
+;;   <dotemacs:sorting>
 ;;
 ;; - Evaluation
-;;   https://sachachua.com/dotemacs#evaluation
+;;   <dotemacs:evaluation>
 ;;
 ;; - Stubbing
-;;   https://sachachua.com/dotemacs#stubbing
+;;   <dotemacs:stubbing>
 ;;
 ;; - Collecting Emacs News from Mastodon
-;;   https://sachachua.com/dotemacs#mastodon-news
+;;   <dotemacs:mastodon-news>
 ;;
 ;; - Combining Mastodon timelines using mastodon.el
-;;   https://sachachua.com/dotemacs#mastodon-combined-timeline
+;;   <dotemacs:mastodon-combined-timeline>
 ;;
 ;; - Using Spookfox to scroll Firefox up and down from Emacs
-;;   https://sachachua.com/dotemacs#spookfox-scroll
+;;   <dotemacs:spookfox-scroll>
 ;;
 ;; - Ledger
-;;   https://sachachua.com/dotemacs#ledger-personal-finance-in-sacha-config
+;;   <dotemacs:ledger-personal-finance-in-sacha-config>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#coding-emacs-lisp-prefix-for-writing-functions][Prefix for writing functions:1]]
 (defvar sacha-function-prefix "sacha")
 ;;;###autoload
 (defun sacha-function-prefix ()
   (if (and (buffer-file-name) (string-match "\\.el\\'" (buffer-file-name)))
       (concat (file-name-base (buffer-file-name)) "")
     sacha-function-prefix))
-;; Prefix for writing functions:1 ends here
 
-;; [[file:../Sacha.org::#easily-override-existing-functions][Easily override existing functions:1]]
 ;;;###autoload
 (defun sacha-override-function (symbol)
 	(interactive (list (completing-read
@@ -106,9 +103,7 @@
 			(skip-syntax-forward " ")
 			(forward-char 1))))
 
-;; Easily override existing functions:1 ends here
 
-;; [[file:../Sacha.org::#edebug][Edebug:1]]
 (require 'eros)
 ;;;###autoload
 (defun adviced:edebug-previous-result (_ &rest r)
@@ -126,9 +121,7 @@
               (edebug-unwrap* previous-value)))
     (setq edebug-previous-result
           (edebug-safe-prin1-to-string previous-value))))
-;; Edebug:1 ends here
 
-;; [[file:../Sacha.org::#ert][ERT:1]]
 ;;;###autoload
 (defun sacha-eval-buf-and-run-ert-test-at-point ()
   "Evaluate the current buffer and run the ERT test at point."
@@ -197,9 +190,7 @@
       (insert test-def)
       (backward-char 7))))
 
-;; ERT:1 ends here
 
-;; [[file:../Sacha.org::#buttercup][Buttercup:1]]
 (defvar sacha-buttercup-source-buffer nil)
 (defvar sacha-buttercup-tests nil)
 ;;;###autoload
@@ -411,9 +402,7 @@ Useful as `imenu-create-index-function'."
 			(expect (assoc "test b 4" tests))
 			(expect (assoc "test c 5" tests))
 			(expect (assoc "test e f 8" tests)))))
-;; Buttercup:1 ends here
 
-;; [[file:../Sacha.org::#eldoc][Eldoc:3]]
 ;;;###autoload
 (defun mp-flycheck-eldoc (callback &rest _ignored)
    "Print flycheck messages at point by calling CALLBACK."
@@ -444,9 +433,7 @@ Useful as `imenu-create-index-function'."
 (defun mp-eglot-eldoc ()
   (setq eldoc-documentation-strategy
         'eldoc-documentation-compose-eagerly))
-;; Eldoc:3 ends here
 
-;; [[file:../Sacha.org::#org-mode-org-babel-fix-find-function-when-i-ve-evaluated-something-from-org-babel][YE11: Fix find-function for Emacs Lisp from org-babel or scratch:5]]
 (defvar sacha-elisp-find-function-search-extra
   nil
   "List of filenames to search for functions.")
@@ -534,9 +521,7 @@ Activate this with:
                    :key (lambda (o) (or (buffer-file-name o) "")))
                   sacha-elisp-find-function-search-extra)))))
     (funcall fn symbol type library)))
-;; YE11: Fix find-function for Emacs Lisp from org-babel or scratch:5 ends here
 
-;; [[file:../Sacha.org::#sorting][Sorting:1]]
 ;;;###autoload
 (defun sacha-sort-sexps-in-region (beg end)
   "Can be handy for sorting out duplicates.
@@ -563,9 +548,7 @@ Activate this with:
         (setq list (sort list (lambda (a b) (string< (car a) (car b)))))
         (delete-region (point-min) (point))
         (insert (mapconcat 'cdr list "\n"))))))
-;; Sorting:1 ends here
 
-;; [[file:../Sacha.org::#evaluation][Evaluation:1]]
 ;;;###autoload
 (defun sanityinc/eval-last-sexp-or-region (prefix)
   "Eval region from BEG to END if active, otherwise the last sexp."
@@ -573,9 +556,7 @@ Activate this with:
   (if (and (mark) (use-region-p))
       (eval-region (min (point) (mark)) (max (point) (mark)))
     (pp-eval-last-sexp prefix)))
-;; Evaluation:1 ends here
 
-;; [[file:../Sacha.org::#stubbing][Stubbing:1]]
 ;;;###autoload
 (defun sacha-stub-elisp-defun ()
   "Stub an elisp function from symbol at point."
@@ -595,9 +576,7 @@ Activate this with:
             (format "%s" (--map (s-concat "arg" (number-to-string it)) (number-sequence 1 (length args))))
             "\n  \"SomeDocs\"\n  nil)\n\n")))))))
 
-;; Stubbing:1 ends here
 
-;; [[file:../Sacha.org::#mastodon-news][Collecting Emacs News from Mastodon:3]]
 ;;;###autoload
 (defun sacha-match-groups (&optional object)
 	"Return the matching groups, good for debugging regexps."
@@ -610,9 +589,7 @@ Activate this with:
 									 (seq-partition
 										(match-data t)
 										2)))
-;; Collecting Emacs News from Mastodon:3 ends here
 
-;; [[file:../Sacha.org::#mastodon-combined-timeline][Combining Mastodon timelines using mastodon.el:4]]
 ;;;###autoload
 (defun sacha-text-property-update-at-point (pos prop value)
 	(let ((start (previous-single-property-change (or pos (point)) prop))
@@ -620,9 +597,7 @@ Activate this with:
 		(put-text-property (or start (point-min))
 											 (or end (point-max))
 											 prop value)))
-;; Combining Mastodon timelines using mastodon.el:4 ends here
 
-;; [[file:../Sacha.org::mastodon-comparison][mastodon-comparison]]
 ;;;###autoload
 (defun sacha-three-way-comparison (seq1 seq2 seq3 &optional test-fn)
 	`(("1" ,@(seq-difference seq1 (seq-union seq2 seq3 test-fn) test-fn))
@@ -643,9 +618,7 @@ Activate this with:
 			(,(format "%s & %s" label1 label3) ,@(assoc-default "1&3" list #'string=))
 			(,(format "%s & %s" label2 label3) ,@(assoc-default "2&3" list #'string=))
 			("all" ,@(assoc-default "1&2&3" list #'string=)))))
-;; mastodon-comparison ends here
 
-;; [[file:../Sacha.org::#spookfox-scroll][Using Spookfox to scroll Firefox up and down from Emacs:5]]
 ;;https://emacs.stackexchange.com/questions/41801/how-to-stop-completing-read-ivy-completing-read-from-sorting
 ;;;###autoload
 (defun sacha-presorted-completion-table (completions)
@@ -655,9 +628,7 @@ Activate this with:
 					(cycle-sort-function . identity)
 					(display-sort-function . identity))
       (complete-with-action action completions string pred))))
-;; Using Spookfox to scroll Firefox up and down from Emacs:5 ends here
 
-;; [[file:../Sacha.org::#ledger-personal-finance-in-sacha-config][Ledger:5]]
 ;;;###autoload
 (defun sacha-latest-file (path &optional filter)
   "Return the newest file in PATH. Optionally filter by FILTER."
@@ -678,7 +649,6 @@ Activate this with:
 							#'file-directory-p)
 						(directory-files path 'full (and (stringp filter) filter) t))
 					 #'file-newer-than-file-p))))
-;; Ledger:5 ends here
 
 (provide 'sacha-elisp)
 ;;; sacha-elisp.el ends here

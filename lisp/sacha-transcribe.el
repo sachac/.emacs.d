@@ -1,6 +1,6 @@
 ;;; sacha-transcribe.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,40 +27,39 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Recognizing keyword phrases
-;;   https://sachachua.com/dotemacs#recognizing-keyword-phrases
+;;   <dotemacs:recognizing-keyword-phrases>
 ;;
 ;; - Splitting the lines based on keywords and oopses
-;;   https://sachachua.com/dotemacs#splitting-the-lines-based-on-keywords-and-oopses
+;;   <dotemacs:splitting-the-lines-based-on-keywords-and-oopses>
 ;;
 ;; - Preparing the VTT subtitles
-;;   https://sachachua.com/dotemacs#preparing-the-vtt-subtitles
+;;   <dotemacs:preparing-the-vtt-subtitles>
 ;;
 ;; - Formatting the subtitles into Org Mode subtrees
-;;   https://sachachua.com/dotemacs#formatting-the-subtitles-into-org-mode-subtrees
+;;   <dotemacs:formatting-the-subtitles-into-org-mode-subtrees>
 ;;
 ;; - Process a single transcript from the raw text file
-;;   https://sachachua.com/dotemacs#process-a-single-transcript-from-the-raw-text-file
+;;   <dotemacs:process-a-single-transcript-from-the-raw-text-file>
 ;;
 ;; - Process multiple files
-;;   https://sachachua.com/dotemacs#process-multiple-files
+;;   <dotemacs:process-multiple-files>
 ;;
 ;; - Updating my audio braindump workflow to take advantage of WhisperX
-;;   https://sachachua.com/dotemacs#writing-and-editing-updating-sacha-audio-braindump-workflow-to-take-advantage-of-whisperx
+;;   <dotemacs:writing-and-editing-updating-sacha-audio-braindump-workflow-to-take-advantage-of-whisperx>
 ;;
-;; - Rerecognize this audio and reprocess it
-;;   https://sachachua.com/dotemacs#rerecognize
+;; - TOBLOG Rerecognize this audio and reprocess it
+;;   <dotemacs:rerecognize>
 ;;
 ;; - Remove filler words at the start and upcase the next word
-;;   https://sachachua.com/dotemacs#filler-start
+;;   <dotemacs:filler-start>
 ;;
 ;; - Split up oops better
-;;   https://sachachua.com/dotemacs#split-up-oops-better
+;;   <dotemacs:split-up-oops-better>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#recognizing-keyword-phrases][Recognizing keyword phrases:1]]
 (defvar sacha-audio-braindump-open-keywords '("start" "begin" "open"))
 (defvar sacha-audio-braindump-close-keywords '("stop" "end" "close"))
 (defvar sacha-audio-braindump-part-keywords '("summary" "chapter" "topic"
@@ -120,9 +119,7 @@
 		(let ((result (sacha-audio-braindump-scan-for-part-keyword 'stop "reminder")))
 			(expect (elt result 2) :to-equal "stop")
 			(expect (elt result 3) :to-equal "reminder"))))
-;; Recognizing keyword phrases:1 ends here
 
-;; [[file:../Sacha.org::#splitting-the-lines-based-on-keywords-and-oopses][Splitting the lines based on keywords and oopses:1]]
 ;;;###autoload
 (defun sacha-audio-braindump-prepare-alignment-breaks ()
 	"Split lines in preparation for forced alignment with aeneas.
@@ -210,9 +207,7 @@
 						"some text
 	START REMINDER hello world stop there and do something STOP REMINDER
 	more text")))
-;; Splitting the lines based on keywords and oopses:1 ends here
 
-;; [[file:../Sacha.org::#preparing-the-vtt-subtitles][Preparing the VTT subtitles:1]]
 ;;;###autoload
 (defun sacha-audio-braindump-get-subtitle-note-based-on-keywords (sub-text)
 	(let ((case-fold-search t))
@@ -231,9 +226,7 @@
 	(expect (sacha-audio-braindump-get-subtitle-note-based-on-keywords "START CHAPTER hello world again")
 					:to-equal "CHAPTER: hello world again")
 	)
-;; Preparing the VTT subtitles:1 ends here
 
-;; [[file:../Sacha.org::#formatting-the-subtitles-into-org-mode-subtrees][Formatting the subtitles into Org Mode subtrees:1]]
 ;; todo: sort the completion? https://emacs.stackexchange.com/questions/55502/list-files-in-directory-in-reverse-order-of-date
 ;;
 ;;;###autoload
@@ -321,13 +314,9 @@
        subtitles))
     (when chapters
       (insert (string-join (nreverse chapters) "\n") "\n"))))
-;; Formatting the subtitles into Org Mode subtrees:1 ends here
 
-;; [[file:../Sacha.org::#formatting-the-subtitles-into-org-mode-subtrees][Formatting the subtitles into Org Mode subtrees:3]]
 (defalias 'sacha-audio-braindump-get-file-start-time #'sacha-file-start-time)
-;; Formatting the subtitles into Org Mode subtrees:3 ends here
 
-;; [[file:../Sacha.org::#process-a-single-transcript-from-the-raw-text-file][Process a single transcript from the raw text file:1]]
 (defvar sacha-audio-braindump-file "~/sync/orgzly/braindump.org")
 
 ;;;###autoload
@@ -371,9 +360,7 @@
 						(delete-region (point) (org-end-of-subtree)))
 				(org-next-visible-heading 1))
 			(sacha-audio-braindump-insert-subtitles-as-org-tree vtt))))
-;; Process a single transcript from the raw text file:1 ends here
 
-;; [[file:../Sacha.org::#process-multiple-files][Process multiple files:1]]
 ;;;###autoload
   (defun sacha-audio-braindump-process (files &optional force)
           (interactive (list (cond
@@ -389,9 +376,7 @@
           (mapc (lambda (f)
                                           (when (string-match "txt" f)
                                                   (sacha-audio-braindump-make-todo f force))) files))
-;; Process multiple files:1 ends here
 
-;; [[file:../Sacha.org::#process-multiple-files][Process multiple files:2]]
 (defcustom sacha-audio-braindump-last-processed-time nil
 	"The timestamp of the last processed transcript."
 	:group 'sacha
@@ -453,9 +438,7 @@
 																						 (file-name-directory text-file)))))
 				(expand-file-name new-name
 													(file-name-directory text-file))))))
-;; Process multiple files:2 ends here
 
-;; [[file:../Sacha.org::#writing-and-editing-updating-sacha-audio-braindump-workflow-to-take-advantage-of-whisperx][Updating my audio braindump workflow to take advantage of WhisperX:1]]
 ;;;###autoload
 (defun sacha-whisperx-word-list (file)
 (let* ((json-object-type 'alist)
@@ -536,9 +519,7 @@
 "Transcribe the latest recording and insert text at point."
 (interactive)
       (whisper-run (sacha-latest-file sacha-recordings-dir)))
-;; Updating my audio braindump workflow to take advantage of WhisperX:1 ends here
 
-;; [[file:../Sacha.org::#rerecognize][Rerecognize this audio and reprocess it:1]]
 ;;;###autoload
 (defun sacha-audio-braindump-reprocess (audio-file)
 	(interactive
@@ -568,9 +549,7 @@
 	(find-file sacha-audio-braindump-braindump-file)
 	(goto-char (point-min))
 	(sacha-audio-braindump-insert-subtitles-as-org-tree (concat (file-name-sans-extension audio-file) ".vtt")))
-;; Rerecognize this audio and reprocess it:1 ends here
 
-;; [[file:../Sacha.org::#filler-start][Remove filler words at the start and upcase the next word:1]]
 (defvar sacha-filler-words-regexp "\\(\\. \\|^\\)\\(?:So?\\|And\\|You know\\|Uh\\)\\(?:,\\|\\.\\.\\.\\)? \\(.\\)")
 ;;;###autoload
 (defun sacha-remove-filler-words-at-start ()
@@ -601,9 +580,7 @@
 										(?q (goto-char (point-max))))
 								(delete-overlay overlay)))
 					(replace-match (concat (match-string 1) (upcase (match-string 2))) t))))))
-;; Remove filler words at the start and upcase the next word:1 ends here
 
-;; [[file:../Sacha.org::#split-up-oops-better][Split up oops better:1]]
 ;;;###autoload
 (defun sacha-split-oops ()
 	"Look for oops and make it easier to split."
@@ -636,7 +613,6 @@
 								 (cl-return (point)))))
 						(and (call-interactively 'isearch-backward) (point))))
 					(insert "\n"))))))
-;; Split up oops better:1 ends here
 
 (provide 'sacha-transcribe)
 ;;; sacha-transcribe.el ends here

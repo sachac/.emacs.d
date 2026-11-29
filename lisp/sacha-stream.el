@@ -1,6 +1,6 @@
 ;;; sacha-stream.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,52 +27,53 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Try redacting
-;;   https://sachachua.com/dotemacs#try-redacting
+;;   <dotemacs:try-redacting>
 ;;
 ;; - Mode for streaming
-;;   https://sachachua.com/dotemacs#streaming-mode-for-streaming
+;;   <dotemacs:streaming-mode-for-streaming>
 ;;
 ;; - Prepare thumbnails
-;;   https://sachachua.com/dotemacs#streaming-prepare-thumbnails
+;;   <dotemacs:streaming-prepare-thumbnails>
 ;;
-;; - OBS: A dump button for dropping the last ~10 seconds before it hits the stream
-;;   https://sachachua.com/dotemacs#streaming-obs-a-dump-button-for-dropping-the-last-10-seconds-before-it-hits-the-stream
+;; - OBS: A dump button for dropping the last ~10 seconds before it hits
+;;   the stream
+;;   <dotemacs:streaming-obs-a-dump-button-for-dropping-the-last-10-seconds-before-it-hits-the-stream>
 ;;
 ;; - Chat
-;;   https://sachachua.com/dotemacs#streaming-chat
+;;   <dotemacs:streaming-chat>
 ;;
 ;; - Send currently-clocked task title to file, include in stream
-;;   https://sachachua.com/dotemacs#streaming-send-currently-clocked-task-title-to-file-include-in-stream
+;;   <dotemacs:streaming-send-currently-clocked-task-title-to-file-include-in-stream>
 ;;
 ;; - Stream agenda
-;;   https://sachachua.com/dotemacs#streaming-stream-agenda
+;;   <dotemacs:streaming-stream-agenda>
 ;;
 ;; - Playing recordings
-;;   https://sachachua.com/dotemacs#playing-recordings
+;;   <dotemacs:playing-recordings>
 ;;
 ;; - Download and post-process
-;;   https://sachachua.com/dotemacs#streaming-download-and-post-process
+;;   <dotemacs:streaming-download-and-post-process>
 ;;
 ;; - Fix up transcript
-;;   https://sachachua.com/dotemacs#streaming-fix-up-transcript
+;;   <dotemacs:streaming-fix-up-transcript>
 ;;
-;; - Try continuous streaming and the Google Speech Recognition API
-;;   https://sachachua.com/dotemacs#speech-to-text
+;; - CANCELLED Try continuous streaming and the Google Speech Recognition
+;;   API
+;;   <dotemacs:speech-to-text>
 ;;
 ;; - Schedule Mastodon toots for an upcoming event
-;;   https://sachachua.com/dotemacs#streaming-schedule-mastodon-toots-for-an-upcoming-event
+;;   <dotemacs:streaming-schedule-mastodon-toots-for-an-upcoming-event>
 ;;
 ;; - Set up a spontaneous livestream on YouTube
-;;   https://sachachua.com/dotemacs#streaming-and-videos-set-up-a-spontaneous-livestream-on-youtube
+;;   <dotemacs:streaming-and-videos-set-up-a-spontaneous-livestream-on-youtube>
 ;;
 ;; - Create YouTube livestream broadcasts from Emacs Lisp
-;;   https://sachachua.com/dotemacs#streaming-create-youtube-livestream-broadcasts-from-emacs-lisp
+;;   <dotemacs:streaming-create-youtube-livestream-broadcasts-from-emacs-lisp>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#try-redacting][Try redacting:1]]
 ;;;###autoload
 (defun sacha-redact (s)
 	"Replace S with x characters."
@@ -182,9 +183,7 @@
                                              (and (move-to-column start-col) (point))
                                              (and (move-to-column end-col) (point))))
                       beg end))
-;; Try redacting:1 ends here
 
-;; [[file:../Sacha.org::#streaming-mode-for-streaming][Mode for streaming:2]]
 (defvar sacha-stream-old-variable-values nil "Alist of values to save.")
 (defvar sacha-stream-inbox-file nil "File to save new items to.")
 (defvar sacha-stream-url nil "*URL of current livestream.")
@@ -430,9 +429,7 @@
     (sacha-stream-restore-variables)
     (run-hooks 'sacha-livestream-or-video-global-mode-done-hook))
   (sacha-navigate-set-up-file-shortcuts))
-;; Mode for streaming:2 ends here
 
-;; [[file:../Sacha.org::#streaming-prepare-thumbnails][Prepare thumbnails:1]]
 ;;;###autoload
 (defun sacha-stream-prepare-thumbnail (text)
   "Prepare a buffer showing TEXT."
@@ -461,9 +458,7 @@
 			(switch-to-buffer (current-buffer))
 			(delete-other-windows))))
 
-;; Prepare thumbnails:1 ends here
 
-;; [[file:../Sacha.org::#streaming-obs-a-dump-button-for-dropping-the-last-10-seconds-before-it-hits-the-stream][OBS: A dump button for dropping the last ~10 seconds before it hits the stream:4]]
 ;;;###autoload
 (defun sacha-obs-panic ()
   "Stop streaming and discard the delay buffer.
@@ -476,9 +471,7 @@ This uses a hotkey I defined in OBS."
 	(shell-command "obs &")
 	(sit-for 3)
 	(obs-websocket-connect))
-;; OBS: A dump button for dropping the last ~10 seconds before it hits the stream:4 ends here
 
-;; [[file:../Sacha.org::#streaming-chat][Chat:1]]
 (defvar sacha-stream-chat-process nil)
 (defvar sacha-stream-chat-command `("npx" "masterchat-cli" "stream" "-n" "-t" "all"))
 (defvar sacha-stream-chat-buffer "*stream-chat*")
@@ -507,9 +500,7 @@ This uses a hotkey I defined in OBS."
 (defun sacha-stream-chat-stop ()
   (interactive)
   (kill-process sacha-stream-chat-process))
-;; Chat:1 ends here
 
-;; [[file:../Sacha.org::#streaming-send-currently-clocked-task-title-to-file-include-in-stream][Send currently-clocked task title to file, include in stream:1]]
 (defvar sacha-stream-display-file nil)
 
 (defvar sacha-stream-obs-current-task-source "Current task web")
@@ -590,16 +581,12 @@ This uses a hotkey I defined in OBS."
   "Clear the text."
   (sacha-stream-obs-display-text ""))
 
-;; Send currently-clocked task title to file, include in stream:1 ends here
 
-;; [[file:../Sacha.org::#streaming-stream-agenda][Stream agenda:1]]
 ;;;###autoload
 (defun sacha-stream-agenda ()
   (interactive)
   (org-agenda nil "s"))
-;; Stream agenda:1 ends here
 
-;; [[file:../Sacha.org::#playing-recordings][Playing recordings:3]]
 ;;;###autoload
 (defun sacha-stream-test-recording ()
   "Start recording, stop recording, and play it back."
@@ -612,9 +599,7 @@ This uses a hotkey I defined in OBS."
   (let (file (sacha-latest-file sacha-recordings-dir))
     (when (y-or-n-p (format "Delete %s?" file))
       (delete-file file))))
-;; Playing recordings:3 ends here
 
-;; [[file:../Sacha.org::#streaming-download-and-post-process][Download and post-process:2]]
 (defvar sacha-stream-download-dir "~/proj/yay-emacs/" "Directory to save files into.")
 (defvar sacha-stream-transcribe-command "~/bin/whisperx-large" "Command to use for transcription.")
 ;;;###autoload
@@ -664,9 +649,7 @@ align with word data, and fix common errors."
 			(save-buffer)
 			(switch-to-buffer (current-buffer))
 			(subed-word-data-load-from-file (concat base ".json")))))
-;; Download and post-process:2 ends here
 
-;; [[file:../Sacha.org::#streaming-fix-up-transcript][Fix up transcript:1]]
 ;;;###autoload
 (defun sacha-stream-preprocess-edited-transcript ()
   "Use simple symbols.
@@ -820,9 +803,7 @@ Move point forward."
 							 (t
 								(throw 'done (point)))))))
 			(when overlay (delete-overlay overlay)))))
-;; Fix up transcript:1 ends here
 
-;; [[file:../Sacha.org::#speech-to-text][Try continuous streaming and the Google Speech Recognition API:3]]
 ;;;###autoload
 (defun sacha-stream-captions-on-close (&rest args)
   (message "Captions websocket closed.")
@@ -856,9 +837,7 @@ Move point forward."
 (defun sacha-stream-captions-stop ()
   (interactive)
   (stop-process sacha-stream-captions-process))
-;; Try continuous streaming and the Google Speech Recognition API:3 ends here
 
-;; [[file:../Sacha.org::#streaming-schedule-mastodon-toots-for-an-upcoming-event][Schedule Mastodon toots for an upcoming event:1]]
 (defun sacha-stream-mastodon-schedule-remove-toots (regexp)
 	(dolist (scheduled (car (mastodon-http--get-response (mastodon-http--api "scheduled_statuses"))))
 		(let-alist scheduled
@@ -904,9 +883,7 @@ Move point forward."
 																		(org-get-tags))
 												" "))
 					 sched-time))))))
-;; Schedule Mastodon toots for an upcoming event:1 ends here
 
-;; [[file:../Sacha.org::#streaming-and-videos-set-up-a-spontaneous-livestream-on-youtube][Set up a spontaneous livestream on YouTube:1]]
 ;;;###autoload
 (defun sacha-stream-update-details (title description privacy)
   "Update the title and description of the default or current stream.
@@ -993,9 +970,7 @@ If called with a prefix argument, prompt for the string instead."
 			(if (string= obs-websocket-profile-name "Spontaneous")
 					"Ready"
 				"Check profile")))))
-;; Set up a spontaneous livestream on YouTube:1 ends here
 
-;; [[file:../Sacha.org::#streaming-create-youtube-livestream-broadcasts-from-emacs-lisp][Create YouTube livestream broadcasts from Emacs Lisp:1]]
 (declare-function sacha-date-to-iso-utc "sacha-lisp")
 
 (cl-defun sacha-stream-youtube-format-broadcast (&key time title description privacy
@@ -1118,7 +1093,6 @@ You can also set AUTO-START and AUTO-STOP."
 
 ;; (sacha-stream-youtube-schedule-livestream :time "2026-04-23 10:30" :end-time "2026-04-23 11:30" :title "Emacs Chat: James Endres Howell" :description "I chat with James Endres Howell (https://jamesendreshowell.com/ , https://fediscience.org/@jameshowell) about Emacs and life.\n\nhttps://sachachua.com/topic/emacs-chat" :privacy "public" :auto-start json-false :auto-stop json-false :thumbnail "~/recordings/2026-04-17-07-53-05 Emacs Chat thumbnail - James.png")
 ;; (sacha-stream-youtube-schedule-livestream :time "2026-05-07 10:30" :end-time "2026-05-07 11:30" :title "Emacs Chat: Shae Erisson" :description "I chat with Shae Erisson (https://shapr.github.io/ , https://recurse.social/@shapr) about Emacs and life.\n\nhttps://sachachua.com/topic/emacs-chat" :privacy "public" :auto-start json-false :auto-stop json-false :thumbnail "~/recordings/2026-04-17-07-54-23 Emacs Chat thumbnail - Shae.png")
-;; Create YouTube livestream broadcasts from Emacs Lisp:1 ends here
 
 (provide 'sacha-stream)
 ;;; sacha-stream.el ends here

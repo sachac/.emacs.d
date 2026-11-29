@@ -1,6 +1,6 @@
 ;;; sacha-speech-input-live.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,22 +27,21 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - General code
-;;   https://sachachua.com/dotemacs#general-code
+;;   <dotemacs:general-code>
 ;;
 ;; - Display in speech buffer
-;;   https://sachachua.com/dotemacs#display-in-speech-buffer
+;;   <dotemacs:display-in-speech-buffer>
 ;;
 ;; - Display words per minute
-;;   https://sachachua.com/dotemacs#display-words-per-minute
+;;   <dotemacs:display-words-per-minute>
 ;;
 ;; - Append to EmacsConf Etherpad
-;;   https://sachachua.com/dotemacs#append-to-emacsconf-etherpad
+;;   <dotemacs:append-to-emacsconf-etherpad>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#general-code][General code:1]]
 (defvar sacha-live-speech-buffer "*Speech*")
 (defvar sacha-live-speech-process nil)
 (defvar sacha-live-speech-output-buffer "*Speech JSON*")
@@ -126,9 +125,7 @@
 						      (delete-region pos (+ end 1))
 						      (with-current-buffer (get-buffer sacha-live-speech-buffer)
 							      (sacha-live-speech-handle-json line)))))))))
-;; General code:1 ends here
 
-;; [[file:../Sacha.org::#display-in-speech-buffer][Display in speech buffer:1]]
 ;;;###autoload
 (defun sacha-live-speech-display-in-speech-buffer (recognition-results)
 	(with-current-buffer (get-buffer-create sacha-live-speech-buffer)
@@ -173,9 +170,7 @@
 			(org-cycle-content)
 			(setq org-cycle-global-status 'contents)
 			(run-hook-with-args 'org-cycle-hook 'contents))))
-;; Display in speech buffer:1 ends here
 
-;; [[file:../Sacha.org::#display-words-per-minute][Display words per minute:1]]
 (defvar sacha-live-speech-wpm-window-seconds 15 "How many seconds to calculate WPM for.")
 (defvar sacha-live-speech-recent-words nil "Words spoken in `sacha-live-speech-wpm-window-minutes'.")
 (defvar sacha-live-speech-wpm nil "Current WPM.")
@@ -213,15 +208,12 @@
 										 (assoc-default 'start (car sacha-live-speech-recent-words)))
 									60.0)))
 				(setq sacha-live-speech-wpm-string (sacha-live-speech-wpm-string))))))
-;; Display words per minute:1 ends here
 
-;; [[file:../Sacha.org::#append-to-emacsconf-etherpad][Append to EmacsConf Etherpad:1]]
 (defvar sacha-live-speech-etherpad-id nil)
 ;;;###autoload
 (defun sacha-live-speech-append-to-etherpad (recognition-results)
 	(when sacha-live-speech-etherpad-id
 		(emacsconf-pad-append-text sacha-live-speech-etherpad-id (concat " " (assoc-default 'transcript recognition-results)))))
-;; Append to EmacsConf Etherpad:1 ends here
 
 (provide 'sacha-speech-input-live)
 ;;; sacha-speech-input-live.el ends here

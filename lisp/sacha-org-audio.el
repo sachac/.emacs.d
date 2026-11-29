@@ -1,6 +1,6 @@
 ;;; sacha-org-audio.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,20 +27,20 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Audio
-;;   https://sachachua.com/dotemacs#audio
+;;   <dotemacs:audio>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#audio][Audio:2]]
 ;;;###autoload
 (defun sacha-org-audio-follow (path)
 	"Play audio on both microphone and headphones."
 	(interactive)
 	(let ((mpv-default-options (append
 															(list "--vid=no" "--no-video" "--window-minimized=yes")
-															mpv-default-options)))
+															(when (boundp 'mpv-default-options)
+																mpv-default-options))))
 		(mpv-play path)))
 
 ;;;###autoload
@@ -146,7 +146,6 @@
        "Complete audio reference."
        (interactive)
        (concat "audio:" (read-file-name "File: ") "?icon=t"))
-;; Audio:2 ends here
 
 (provide 'sacha-org-audio)
 ;;; sacha-org-audio.el ends here

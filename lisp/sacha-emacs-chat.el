@@ -1,6 +1,6 @@
 ;;; sacha-emacs-chat.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Create a Google Calendar event from an Org Mode timestamp
-;;   https://sachachua.com/dotemacs#streaming-create-a-google-calendar-event-from-an-org-mode-timestamp
+;;   <dotemacs:streaming-create-a-google-calendar-event-from-an-org-mode-timestamp>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#streaming-create-a-google-calendar-event-from-an-org-mode-timestamp][Create a Google Calendar event from an Org Mode timestamp:2]]
 (defvar sacha-time-zone "America/Toronto" "Full name of time zone.")
 
 ;;;###autoload
@@ -62,7 +61,6 @@ Some ideas for things to talk about:
 
 Let me know if you want to do it on stream (more people can ask questions) or off stream (we can clean up the video in case there are hiccups). Also, please feel free to send me links to things you'd like me to read ahead of time, like your config!"
 	"Description.")
-;; Create a Google Calendar event from an Org Mode timestamp:2 ends here
 
 (provide 'sacha-emacs-chat)
 ;;; sacha-emacs-chat.el ends here

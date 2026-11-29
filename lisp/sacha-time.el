@@ -1,6 +1,6 @@
 ;;; sacha-time.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,19 +27,19 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Timestamps
-;;   https://sachachua.com/dotemacs#multimedia-timestamps
+;;   <dotemacs:multimedia-timestamps>
 ;;
-;; - Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs
-;;   https://sachachua.com/dotemacs#using-the-calendar-date-echo-text-variable-to-help-plot-a-heatmap-on-a-year-long-calendar-in-emacs
+;; - Using the calendar-date-echo-text variable to help plot a heatmap on a
+;;   year-long calendar in Emacs
+;;   <dotemacs:using-the-calendar-date-echo-text-variable-to-help-plot-a-heatmap-on-a-year-long-calendar-in-emacs>
 ;;
 ;; - Workrave
-;;   https://sachachua.com/dotemacs#workrave
+;;   <dotemacs:workrave>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#multimedia-timestamps][Timestamps:1]]
 ;;;###autoload
 (defun sacha-filename-timestamp (file)
 	"Return a Unix timestamp."
@@ -74,9 +74,7 @@
 					"test-2024-09-20-13:18:08-024")
  (string= (format-time-string "test-%F-%T-%3N" (sacha-filename-timestamp "screen-2024-09-20-13_1808-024.png"))
 					"test-2024-09-20-13:18:08-024"))
-;; Timestamps:1 ends here
 
-;; [[file:../Sacha.org::#using-the-calendar-date-echo-text-variable-to-help-plot-a-heatmap-on-a-year-long-calendar-in-emacs][Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:2]]
 (defvar sacha-calendar-count-scaled)
 ;;;###autoload
 (defun sacha-calendar-heat-map-using-echo-text (&rest _)
@@ -100,9 +98,7 @@
 						 (point) (+ 2 (point))
 						 'face (intern (format "calendar-scale-%d" count-scaled))))
 					(goto-char next-change))))))
-;; Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:2 ends here
 
-;; [[file:../Sacha.org::#using-the-calendar-date-echo-text-variable-to-help-plot-a-heatmap-on-a-year-long-calendar-in-emacs][Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:4]]
 (defface calendar-scale-1  '((((background light)) :foreground "black" :background "#eceff1")
                              (((background dark))  :foreground "white" :background "#263238")) "")
 (defface calendar-scale-2  '((((background light)) :foreground "black" :background "#cfd8dc")
@@ -144,9 +140,7 @@
             count)))
 
 (defvar sacha-calendar-count-scaled nil "Values to display.")
-;; Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:4 ends here
 
-;; [[file:../Sacha.org::#using-the-calendar-date-echo-text-variable-to-help-plot-a-heatmap-on-a-year-long-calendar-in-emacs][Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:5]]
 (defvar sacha-calendar-count-scaled)
 ;;;###autoload
 (defun sacha-calendar-visualize (values)
@@ -155,9 +149,7 @@
 				 (month (calendar-extract-month date))
 				 (year (calendar-extract-year date)))
 		(year-calendar month (1- year))))
-;; Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:5 ends here
 
-;; [[file:../Sacha.org::#using-the-calendar-date-echo-text-variable-to-help-plot-a-heatmap-on-a-year-long-calendar-in-emacs][Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:6]]
 ;;;###autoload
 (defun sacha-calendar-visualize-journal-entries ()
   (interactive)
@@ -211,9 +203,7 @@
                                                            (sacha-journal-note o)))
                                (cdr (pcsv-parse-file "~/Downloads/entries.csv"))))))))
 
-;; Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:6 ends here
 
-;; [[file:../Sacha.org::#using-the-calendar-date-echo-text-variable-to-help-plot-a-heatmap-on-a-year-long-calendar-in-emacs][Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:8]]
 ;; https://stackoverflow.com/questions/9547912/emacs-calendar-show-more-than-3-months
 (eval-when-compile (require 'calendar))
 (defmacro lawlist-calendar-for-loop (var from init to final do &rest body)
@@ -296,9 +286,7 @@ See also:  http://ivan.kanis.fr/caly.el"
   (interactive (list (prefix-numeric-value current-prefix-arg)
                      last-nonmenu-event))
   (lawlist-scroll-year-calendar-forward (- (or arg 1)) event))
-;; Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:8 ends here
 
-;; [[file:../Sacha.org::#using-the-calendar-date-echo-text-variable-to-help-plot-a-heatmap-on-a-year-long-calendar-in-emacs][Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:9]]
 ;;;###autoload
 (defun sacha-scroll-year-calendar-forward-year (&optional arg event)
   "Scroll the yearly calendar by year in a forward direction."
@@ -322,9 +310,7 @@ See also:  http://ivan.kanis.fr/caly.el"
 (eval-after-load "calendar" '(progn
   (define-key calendar-mode-map "{" 'sacha-scroll-year-calendar-backward-year)
   (define-key calendar-mode-map "}" 'sacha-scroll-year-calendar-forward-year)))
-;; Using the calendar-date-echo-text variable to help plot a heatmap on a year-long calendar in Emacs:9 ends here
 
-;; [[file:../Sacha.org::#workrave][Workrave:1]]
 (defvar sacha-workrave-file (expand-file-name ".\\Workrave\\historystats" (getenv "AppData")))
 
 ;;;###autoload
@@ -354,7 +340,6 @@ See also:  http://ivan.kanis.fr/caly.el"
       (if (interactive-p)
           (kill-new result)
         result))))
-;; Workrave:1 ends here
 
 (provide 'sacha-time)
 ;;; sacha-time.el ends here

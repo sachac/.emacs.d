@@ -1,6 +1,6 @@
 ;;; sacha-org-package.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Package links
-;;   https://sachachua.com/dotemacs#package-links
+;;   <dotemacs:package-links>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::org-package-link][org-package-link]]
 ;;;###autoload
 (defun sacha-org-package-open (package-name)
   (interactive "MPackage name: ")
@@ -91,7 +90,6 @@
 	(unless description
 		(when (string-match "package:\\(.+\\)" link)
 			(match-string 1 link))))
-;; org-package-link ends here
 
 (provide 'sacha-org-package)
 ;;; sacha-org-package.el ends here

@@ -1,6 +1,6 @@
 ;;; sacha-hydra.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,16 +27,15 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Hydra keyboard shortcuts
-;;   https://sachachua.com/dotemacs#hydras
+;;   <dotemacs:hydras>
 ;;
 ;; - Emacs Hydra: Allow completion when I can't remember the command name
-;;   https://sachachua.com/dotemacs#hydra-completion
+;;   <dotemacs:hydra-completion>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#hydras][Hydra keyboard shortcuts:8]]
 (defvar hydra-stack nil)
 
 (defun sacha-hydra-push (expr)
@@ -56,9 +55,7 @@
 
 ;; example (progn (hydra-b/body) (hydra-push '(hydra-a/body)))
 ;; or   ("q" hydra-pop "exit")
-;; Hydra keyboard shortcuts:8 ends here
 
-;; [[file:../Sacha.org::#hydra-completion][Emacs Hydra: Allow completion when I can't remember the command name:1]]
 (defun sacha-hydra-format-head (h)
 (let ((key-binding (elt h 0))
       (hint (elt h 2))
@@ -86,7 +83,6 @@
   (cond
    ((null bind) nil)
    ((hydra--callablep bind) (call-interactively bind)))))
-;; Emacs Hydra: Allow completion when I can't remember the command name:1 ends here
 
 (provide 'sacha-hydra)
 ;;; sacha-hydra.el ends here

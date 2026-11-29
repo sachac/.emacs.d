@@ -1,6 +1,6 @@
 ;;; sacha-plover.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,31 +27,30 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Looking things up
-;;   https://sachachua.com/dotemacs#looking-things-up
+;;   <dotemacs:looking-things-up>
 ;;
 ;; - Running Plover drills from Emacs
-;;   https://sachachua.com/dotemacs#running-plover-drills-from-emacs
+;;   <dotemacs:running-plover-drills-from-emacs>
 ;;
 ;; - Making it easier to execute commands
-;;   https://sachachua.com/dotemacs#making-it-easier-to-execute-commands
+;;   <dotemacs:making-it-easier-to-execute-commands>
 ;;
 ;; - Suggesting briefs
-;;   https://sachachua.com/dotemacs#suggesting-briefs
+;;   <dotemacs:suggesting-briefs>
 ;;
 ;; - Using inotify to add Plover Clippy suggestions into Emacs
-;;   https://sachachua.com/dotemacs#plover_clippy_buffer
+;;   <dotemacs:plover_clippy_buffer>
 ;;
 ;; - Stenoing interface
-;;   https://sachachua.com/dotemacs#stenoing-interface
+;;   <dotemacs:stenoing-interface>
 ;;
 ;; - Coding with Plover
-;;   https://sachachua.com/dotemacs#coding-with-plover
+;;   <dotemacs:coding-with-plover>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#looking-things-up][Looking things up:1]]
 ;;;###autoload
   (defun sacha-plover-search-dictionary-for-strokes-jq (stroke-regexp)
     (json-parse-string
@@ -136,9 +135,7 @@
   ;; (benchmark-run 2 (sacha-plover-search-dictionary-for-translation "stenography" t))
   ;;  (benchmark-run 2 (sacha-plover-search-dictionary-for-strokes "^THER/")))
 
-;; Looking things up:1 ends here
 
-;; [[file:../Sacha.org::#running-plover-drills-from-emacs][Running Plover drills from Emacs:1]]
 (defvar sacha-plover-drills
   (append
    (mapcar (lambda (desc)
@@ -228,9 +225,7 @@ Restore main dictionary and turn off Plover when done."
    (while (sacha-plover-drill (consult--read sacha-plover-drills :prompt "Drill: " :sort nil
                                           :history 'sacha-plover-drill-history
                                           :default (car sacha-plover-drill-history)))))
-;; Running Plover drills from Emacs:1 ends here
 
-;; [[file:../Sacha.org::#making-it-easier-to-execute-commands][Making it easier to execute commands:3]]
 ;;;###autoload
 (defun sacha-plover-process-inbox-entries ()
   (interactive)
@@ -311,9 +306,7 @@ Restore main dictionary and turn off Plover when done."
    ((derived-mode-p 'subed-mode)
     (sacha-plover/edit-subtitles))))
 
-;; Making it easier to execute commands:3 ends here
 
-;; [[file:../Sacha.org::#suggesting-briefs][Suggesting briefs:1]]
 ;;;###autoload
 (defun sacha-plover-briefpedia (translation)
   (interactive "MTranslation: ")
@@ -413,9 +406,7 @@ Restore main dictionary and turn off Plover when done."
          (translation (cdar (sacha-plover-search-dictionary-for-strokes (concat "^" outline "$"))))
          (alternatives (and translation (sacha-plover-search-dictionary-for-translation translation))))
     (if translation (cons translation (mapcar 'car alternatives)))))
-;; Suggesting briefs:1 ends here
 
-;; [[file:../Sacha.org::#plover_clippy_buffer][Using inotify to add Plover Clippy suggestions into Emacs:1]]
 (defvar sacha-clippy-recent-suggestions nil "Recent suggestions, limited by `sacha-clippy-recent-suggestions-limit`.")
 (defvar sacha-clippy-recent-suggestions-limit nil "If non-nil, keep this many suggestions.")
 (defvar sacha-clippy-extra-notes nil "Extra notes to add at the end.")
@@ -499,9 +490,7 @@ Restore main dictionary and turn off Plover when done."
           (inotify-add-watch
            (expand-file-name "~/.config/plover/clippy.txt") 'modify
            #'sacha-clippy-show))))
-;; Using inotify to add Plover Clippy suggestions into Emacs:1 ends here
 
-;; [[file:../Sacha.org::#stenoing-interface][Stenoing interface:1]]
 
 (defvar sacha-plover-quick-notes "~/proj/plover-notes/scratch.org")
 (defvar sacha-plover-current-stroke-buffer "*Current stroke*")
@@ -561,9 +550,7 @@ Restore main dictionary and turn off Plover when done."
   (with-current-buffer (get-buffer-create plover-websocket-stroke-buffer-name)
     (erase-buffer)))
 
-;; Stenoing interface:1 ends here
 
-;; [[file:../Sacha.org::#coding-with-plover][Coding with Plover:1]]
 ;;;###autoload
 (defun sacha-plover-insert-defun ()
   "Prompt for parts of a function definition."
@@ -598,7 +585,6 @@ Restore main dictionary and turn off Plover when done."
   (insert (string-trim (read-string "Default value: ")))
   (insert (format " \"%s\")\n"
                   (replace-regexp-in-string "\"" "\\\"" (string-trim (read-string "Docstring: "))))))
-;; Coding with Plover:1 ends here
 
 (provide 'sacha-plover)
 ;;; sacha-plover.el ends here

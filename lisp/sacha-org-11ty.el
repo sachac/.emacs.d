@@ -1,6 +1,6 @@
 ;;; sacha-org-11ty.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,19 +27,18 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - 11ty static site generation
-;;   https://sachachua.com/dotemacs#11ty
+;;   <dotemacs:11ty>
 ;;
 ;; - Making podcasts easier to publish
-;;   https://sachachua.com/dotemacs#org-mode-publishing-11ty-static-site-generation-making-podcasts-easier-to-publish
+;;   <dotemacs:org-mode-publishing-11ty-static-site-generation-making-podcasts-easier-to-publish>
 ;;
 ;; - Moving my Org post subtree to the 11ty directory
-;;   https://sachachua.com/dotemacs#moving-sacha-org-post-subtree-to-the-11ty-directory
+;;   <dotemacs:moving-sacha-org-post-subtree-to-the-11ty-directory>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#11ty][11ty static site generation:2]]
 (defvar sacha-org-11ty-serve-process nil)
 
 ;;;###autoload
@@ -287,9 +286,7 @@ This is extracted from lines like:
 	      (copy-file filename path t)
 	      (insert "#+CAPTION: " caption "\n"
 					      (org-link-make-string (concat "file:" path)) "\n")))
-;; 11ty static site generation:2 ends here
 
-;; [[file:../Sacha.org::#org-mode-publishing-11ty-static-site-generation-making-podcasts-easier-to-publish][Making podcasts easier to publish:1]]
 ;;;###autoload
 (defun sacha-org-11ty-add-podcast-frontmatter (front-matter info)
 "Add podcast-related frontmatter."
@@ -314,9 +311,7 @@ This is extracted from lines like:
 									       (number-to-string (file-attribute-size (file-attributes (expand-file-name (concat slug ".mp3") sacha-podcast-file-directory)))))
 		      (org-entry-put (point) "AUDIO_URL"
 									       (format "https://archive.org/details/%s/%s.mp3" slug slug)))))
-;; Making podcasts easier to publish:1 ends here
 
-;; [[file:../Sacha.org::#moving-sacha-org-post-subtree-to-the-11ty-directory][Moving my Org post subtree to the 11ty directory:1]]
 ;;;###autoload
 (defun sacha-org-11ty-copy-subtree (&optional do-cut subtreep)
       "Copy the subtree for the current post to the 11ty export directory.
@@ -375,9 +370,7 @@ With prefix arg, move the subtree."
 						       "\n")
 						      (org-yank))
 				      (insert body))))))
-;; Moving my Org post subtree to the 11ty directory:1 ends here
 
-;; [[file:../Sacha.org::#moving-sacha-org-post-subtree-to-the-11ty-directory][Moving my Org post subtree to the 11ty directory:4]]
 (defvar sacha-org-11ty-export-and-copy nil "*Non-nil means copy to site after specified delay (ex: \"5s\").")
 (defvar sacha-org-11ty-export-and-copy-browse nil "Non-nil means browse after copying.")
 
@@ -423,9 +416,7 @@ With prefix arg, move the subtree."
 (let ((sacha-org-11ty-export-and-copy "10")
 			      (sacha-org-11ty-export-and-copy-browse t))
   (apply #'sacha-org-11ty-export args)))
-;; Moving my Org post subtree to the 11ty directory:4 ends here
 
-;; [[file:../Sacha.org::#moving-sacha-org-post-subtree-to-the-11ty-directory][Moving my Org post subtree to the 11ty directory:6]]
 ;;;###autoload
 (define-minor-mode sacha-org-11ty-auto-export-mode
 ""
@@ -436,9 +427,7 @@ With prefix arg, move the subtree."
 			      (add-hook 'after-save-hook #'sacha-org-11ty-export-and-copy nil t))
 	      (setq-local sacha-org-11ty-export-and-copy nil)
 	      (remove-hook 'after-save-hook #'sacha-org-11ty-export-and-copy t)))
-;; Moving my Org post subtree to the 11ty directory:6 ends here
 
-;; [[file:../Sacha.org::#moving-sacha-org-post-subtree-to-the-11ty-directory][Moving my Org post subtree to the 11ty directory:7]]
 ;;;###autoload
 (defun sacha-org-11ty-update-modified ()
 "Update modified date."
@@ -449,7 +438,6 @@ With prefix arg, move the subtree."
 	      (save-excursion
 		      (goto-char (org-find-property "ELEVENTY_PERMALINK" (org-entry-get-with-inheritance "ELEVENTY_PERMALINK")))
 		      (org-entry-put (point) "MODIFIED" (format-time-string "%Y-%m-%d")))))
-;; Moving my Org post subtree to the 11ty directory:7 ends here
 
 (provide 'sacha-org-11ty)
 ;;; sacha-org-11ty.el ends here

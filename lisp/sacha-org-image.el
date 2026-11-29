@@ -1,6 +1,6 @@
 ;;; sacha-org-image.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,13 +27,12 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Org Mode sketch: links
-;;   https://sachachua.com/dotemacs#org-mode-sketch-links
+;;   <dotemacs:org-mode-sketch-links>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::org-sketch-link][org-sketch-link]]
 ;;;###autoload
 (defun sacha-open-images-in-krita (files)
   (apply 'call-process "krita" nil 0 nil "--nosplash" files))
@@ -194,7 +193,6 @@
                    (list 'org-display-inline-remove-overlay))
                   (push ov org-inline-image-overlays))))))))))
 
-;; org-sketch-link ends here
 
 (provide 'sacha-org-image)
 ;;; sacha-org-image.el ends here

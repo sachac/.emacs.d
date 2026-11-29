@@ -1,6 +1,6 @@
 ;;; sacha-org-vtime.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,16 +27,15 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Linking to a specific time in a video
-;;   https://sachachua.com/dotemacs#org-mode-links-linking-to-a-specific-time-in-a-video
+;;   <dotemacs:org-mode-links-linking-to-a-specific-time-in-a-video>
 ;;
 ;; - Simplify inserting audio links
-;;   https://sachachua.com/dotemacs#multimedia-subtitles-with-subed-simplify-inserting-audio-links
+;;   <dotemacs:multimedia-subtitles-with-subed-simplify-inserting-audio-links>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#org-mode-links-linking-to-a-specific-time-in-a-video][Linking to a specific time in a video:2]]
 ;;;###autoload
 (defun sacha-org-video-time-follow (path _)
 ;; TODO: Look for the previous video and jump to the specified time
@@ -63,9 +62,7 @@
 	       (when (string-match "\\([0-9]+:\\)?[0-9]+:[0-9]+" link)
 		       (match-string 0 link)))
 	      ('org (org-link-make-string (concat "vtime:" link) desc))))
-;; Linking to a specific time in a video:2 ends here
 
-;; [[file:../Sacha.org::#org-mode-links-linking-to-a-specific-time-in-a-video][Linking to a specific time in a video:3]]
 (defun sacha-org-vtime-item-p ()
 (save-excursion
   (org-list-at-regexp-after-bullet-p
@@ -106,16 +103,13 @@
     (org-indent-line)
     (insert  "- "
 	     (concat (org-link-make-string (sacha-org-video-time-complete)) " - "))))))
-;; Linking to a specific time in a video:3 ends here
 
-;; [[file:../Sacha.org::#multimedia-subtitles-with-subed-simplify-inserting-audio-links][Simplify inserting audio links:3]]
 ;;;###autoload
 (defun sacha-org-vtime-link (o &optional keep-hours)
   (concat "vtime:"
           (if (or keep-hours (>= (elt o 1) (* 60 60 1000)))
               (substring (car o) 0 8)
             (substring (car o) 3 8))))
-;; Simplify inserting audio links:3 ends here
 
 (provide 'sacha-org-vtime)
 ;;; sacha-org-vtime.el ends here

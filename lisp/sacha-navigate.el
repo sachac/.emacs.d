@@ -1,6 +1,6 @@
 ;;; sacha-navigate.el ---  -*- lexical-binding: t -*-
 
-;; Author: Sacha Chua <sacha@sachachua.com>
+;; Author: Sacha Chua <sacha@sacha-p52>
 ;; URL: https://sachachua.com/dotemacs
 
 ;;; License:
@@ -27,109 +27,105 @@
 ;; Related EmacsConfig sections:
 ;;
 ;; - Search backups
-;;   https://sachachua.com/dotemacs#about-this-file-backups-search-backups
+;;   <dotemacs:about-this-file-backups-search-backups>
 ;;
 ;; - Killing text
-;;   https://sachachua.com/dotemacs#killing-text
+;;   <dotemacs:killing-text>
 ;;
 ;; - Hydra keyboard shortcuts
-;;   https://sachachua.com/dotemacs#hydras
+;;   <dotemacs:hydras>
 ;;
-;; - Searching my blog, notes, and sketches with consult-ripgrep and consult-omni
-;;   https://sachachua.com/dotemacs#searching-sacha-blog
+;; - Searching my blog, notes, and sketches with consult-ripgrep and
+;;   consult-omni
+;;   <dotemacs:searching-sacha-blog>
 ;;
 ;; - Navigation
-;;   https://sachachua.com/dotemacs#navigation
+;;   <dotemacs:navigation>
 ;;
 ;; - Focus on the current window
-;;   https://sachachua.com/dotemacs#navigation-focus-on-the-current-window
+;;   <dotemacs:navigation-focus-on-the-current-window>
 ;;
 ;; - Sort files in read-file-name
-;;   https://sachachua.com/dotemacs#sort-read-file-name
+;;   <dotemacs:sort-read-file-name>
 ;;
 ;; - Deleting things
-;;   https://sachachua.com/dotemacs#deleting-things
+;;   <dotemacs:deleting-things>
 ;;
 ;; - Ediff
-;;   https://sachachua.com/dotemacs#ediff
+;;   <dotemacs:ediff>
 ;;
 ;; - Hideshow
-;;   https://sachachua.com/dotemacs#hideshow
+;;   <dotemacs:hideshow>
 ;;
 ;; - Frequently-accessed files
-;;   https://sachachua.com/dotemacs#frequently-accessed-files
+;;   <dotemacs:frequently-accessed-files>
 ;;
 ;; - Move to beginning of line
-;;   https://sachachua.com/dotemacs#move-to-beginning-of-line
+;;   <dotemacs:move-to-beginning-of-line>
 ;;
 ;; - Open files externally
-;;   https://sachachua.com/dotemacs#open-files-externally
+;;   <dotemacs:open-files-externally>
 ;;
 ;; - Emacs: Toggle a buffer for quick reference
-;;   https://sachachua.com/dotemacs#toggle
+;;   <dotemacs:toggle>
 ;;
 ;; - Randomness for serendipity
-;;   https://sachachua.com/dotemacs#random
+;;   <dotemacs:random>
 ;;
 ;; - Touch gestures
-;;   https://sachachua.com/dotemacs#touch
+;;   <dotemacs:touch>
 ;;
 ;; - Applications
-;;   https://sachachua.com/dotemacs#navigation-applications
+;;   <dotemacs:navigation-applications>
 ;;
 ;; - Link-related convenience functions
-;;   https://sachachua.com/dotemacs#link-related-convenience-functions
+;;   <dotemacs:link-related-convenience-functions>
 ;;
 ;; - Tag files
-;;   https://sachachua.com/dotemacs#tag-files
+;;   <dotemacs:tag-files>
 ;;
 ;;; Code:
 
 
 
-;; [[file:../Sacha.org::#about-this-file-backups-search-backups][Search backups:1]]
 ;;;###autoload
 (defun sacha-search-file-backups (&optional file)
 "Search through backup files."
       (interactive)
       (let ((consult-ripgrep-args "rg --null --line-buffered --color=never --max-columns=1000 --path-separator /   --smart-case --no-heading --with-filename --line-number --search-zip --sortr modified"))
 	      (consult-ripgrep (file-backup-file-names (or file (buffer-file-name))))))
-;; Search backups:1 ends here
 
-;; [[file:../Sacha.org::#killing-text][Killing text:2]]
-  ;;;###autoload
-  (defun sacha-kill-single-line-if-region-is-inactive (beg end &optional region)
-  "Wrap around `kill-region' so that we kill a single line."
-  (interactive (progn
-  	       (let ((beg (mark kill-region-dwim))
-  		     (end (point)))
-  		 (cond
-  		  ((and kill-region-dwim (not (use-region-p)))
-  		   (list beg end kill-region-dwim))
-  		  ((not (and beg end))
-  		   (user-error "The mark is not set now, so there is no region"))
-  		  ((list beg end 'region))))))
-  (if (or (region-active-p)
-  	(derived-mode-p 'minibuffer-mode))
-      (kill-region beg end region)
-    (kill-region
-     (line-beginning-position)
-     (line-beginning-position 2))))
+;;;###autoload
+(defun sacha-kill-single-line-if-region-is-inactive (beg end &optional region)
+"Wrap around `kill-region' so that we kill a single line."
+(interactive (progn
+	       (let ((beg (mark kill-region-dwim))
+		     (end (point)))
+		 (cond
+		  ((and kill-region-dwim (not (use-region-p)))
+		   (list beg end kill-region-dwim))
+		  ((not (and beg end))
+		   (user-error "The mark is not set now, so there is no region"))
+		  ((list beg end 'region))))))
+(if (or (region-active-p)
+	(derived-mode-p 'minibuffer-mode))
+    (kill-region beg end region)
+  (kill-region
+   (line-beginning-position)
+   (line-beginning-position 2))))
 
-  (eval-when-compile (require 'ert))
-  (ert-deftest sacha-kill-single-line-if-region-is-inactive ()
-  "Tests `sacha-kill-single-line-if-region-is-inactive'."
-  (should
-   (equal
-    (with-temp-buffer
-      (insert "Hello there\nWorld\n")
-      (goto-char (point-min))
-      (sacha-kill-single-line-if-region-is-inactive nil nil)
-      (setq text (buffer-string)))
-    "World\n")))
-;; Killing text:2 ends here
+(eval-when-compile (require 'ert))
+(ert-deftest sacha-kill-single-line-if-region-is-inactive ()
+"Tests `sacha-kill-single-line-if-region-is-inactive'."
+(should
+ (equal
+  (with-temp-buffer
+    (insert "Hello there\nWorld\n")
+    (goto-char (point-min))
+    (sacha-kill-single-line-if-region-is-inactive nil nil)
+    (setq text (buffer-string)))
+  "World\n")))
 
-;; [[file:../Sacha.org::#killing-text][Killing text:3]]
 ;;;###autoload
 (defun sacha-copy-symbol-if-region-is-inactive (beg end &optional region)
   "Wrap around `kill-ring-save' so that we kill a single line."
@@ -139,18 +135,14 @@
     (let ((bounds (or (bounds-of-thing-at-point 'symbol)
                       (bounds-of-thing-at-point 'word))))
       (kill-new (filter-buffer-substring (car bounds) (cdr bounds))))))
-;; Killing text:3 ends here
 
-;; [[file:../Sacha.org::#hydras][Hydra keyboard shortcuts:6]]
 ;;;###autoload
 (defun sacha-switch-to-previous-buffer ()
 "Switch to previously open buffer.
       Repeated invocations toggle between the two most recently open buffers."
 (interactive)
 (switch-to-buffer (other-buffer (current-buffer) 1)))
-;; Hydra keyboard shortcuts:6 ends here
 
-;; [[file:../Sacha.org::#searching-sacha-blog][Searching my blog, notes, and sketches with consult-ripgrep and consult-omni:1]]
 ;;;###autoload
 (defun sacha-search-notes ()
 	(interactive)
@@ -159,9 +151,7 @@
 (defun sacha-search-public-notes ()
 	(interactive)
 	(consult-ripgrep '("~/sync/static-blog/blog" "~/sync/sketches" "~/sync/topics" "~/sync/emacs")))
-;; Searching my blog, notes, and sketches with consult-ripgrep and consult-omni:1 ends here
 
-;; [[file:../Sacha.org::#navigation][Navigation:3]]
 (defun sacha-close-other-buffers ()
 (interactive)
 (mapc (lambda (buf)
@@ -169,9 +159,7 @@
 	  (kill-buffer buf)))
       (delete (current-buffer)
 	      (buffer-list))))
-;; Navigation:3 ends here
 
-;; [[file:../Sacha.org::#navigation-focus-on-the-current-window][Focus on the current window:1]]
 ;;;###autoload
 (defun sacha-toggle-delete-other-windows ()
 "Delete other windows in frame if any, or restore previous window config.
@@ -183,9 +171,7 @@ and Steve Purcell's configuration."
 	 (equal (selected-window) (next-window)))
     (winner-undo)
   (delete-other-windows)))
-;; Focus on the current window:1 ends here
 
-;; [[file:../Sacha.org::#sort-read-file-name][Sort files in read-file-name:1]]
 (defcustom file-name-completions-sort-function #'files-sort-modification-time
   "Function for sorting the completion list of file names.
 The function takes the list of file names as argument
@@ -225,9 +211,7 @@ Otherwise call FUN with STRING, PRED and ACTION as arguments."
 				(cycle-sort-function . identity)
 				(display-sort-function . ,file-name-completions-sort-function))
     (funcall fun string pred action)))
-;; Sort files in read-file-name:1 ends here
 
-;; [[file:../Sacha.org::#deleting-things][Deleting things:1]]
 ;;;###autoload
 (defun zap-to-isearch (rbeg rend)
   "Kill the region between the mark and the closest portion of
@@ -257,9 +241,7 @@ Otherwise call FUN with STRING, PRED and ACTION as arguments."
     ))
 
 (define-key isearch-mode-map [(meta z)] 'zap-to-isearch)
-;; Deleting things:1 ends here
 
-;; [[file:../Sacha.org::#ediff][Ediff:2]]
 (defvar sacha-ediff-last-windows nil)
 
 ;;;###autoload
@@ -277,9 +259,7 @@ Otherwise call FUN with STRING, PRED and ACTION as arguments."
       "Expand all headings prior to ediffing org buffers.
 From oantolin."
       (add-hook 'ediff-prepare-buffer-hook #'org-fold-show-all nil t))
-;; Ediff:2 ends here
 
-;; [[file:../Sacha.org::#hideshow][Hideshow:2]]
 ;;;###autoload
 (defun hs-cycle (&optional level)
   (interactive "p")
@@ -315,9 +295,7 @@ From oantolin."
        (save-excursion (hs-show-all))
        (setq this-command 'hs-global-show))
       (_ (hs-hide-all))))
-;; Hideshow:2 ends here
 
-;; [[file:../Sacha.org::#frequently-accessed-files][Frequently-accessed files:2]]
 (require 'bookmark)
 (defvar sacha-org-refile-map (make-sparse-keymap))
 
@@ -382,9 +360,7 @@ From oantolin."
   (mapcar (lambda (o)
             (eval `(sacha-defshortcut ,(elt o 0) ,(elt o 1))))
           sacha-file-shortcuts))
-;; Frequently-accessed files:2 ends here
 
-;; [[file:../Sacha.org::#move-to-beginning-of-line][Move to beginning of line:1]]
 (defun sacha-smarter-move-beginning-of-line (arg)
 "Move point back to indentation of beginning of line.
 
@@ -407,9 +383,7 @@ From oantolin."
   (back-to-indentation)
   (when (= orig-point (point))
     (move-beginning-of-line 1))))
-;; Move to beginning of line:1 ends here
 
-;; [[file:../Sacha.org::#open-files-externally][Open files externally:1]]
 (defun sacha-open-with (arg)
 "Open visited file in default external program.
 
@@ -423,9 +397,7 @@ From oantolin."
 		   (t (read-shell-command "Open current file with: ")))
 		  " "
 		  (shell-quote-argument buffer-file-name)))))
-;; Open files externally:1 ends here
 
-;; [[file:../Sacha.org::#toggle][Emacs: Toggle a buffer for quick reference:1]]
 ;;;###autoload
 (defun sacha-toggle-or-create (buffer-name &optional buffer-create-fn switch-cont)
 "Raises or hides BUFFER-NAME.
@@ -471,9 +443,7 @@ Based on https://www.reddit.com/r/emacs/comments/l4v1ux/one_of_the_most_useful_s
     ,buffer-name
     ,buffer-create-fn
     ,switch-cont)))
-;; Emacs: Toggle a buffer for quick reference:1 ends here
 
-;; [[file:../Sacha.org::#random][Randomness for serendipity:1]]
 ;;;###autoload
 (defun sacha-goto-random-char ()
   (interactive)
@@ -496,9 +466,7 @@ Inspired by https://github.com/oantolin/emacs-config"
 Inspired by https://github.com/oantolin/emacs-config"
   :repeat t
   "R" #'sacha-goto-random-line)
-;; Randomness for serendipity:1 ends here
 
-;; [[file:../Sacha.org::#touch][Touch gestures:1]]
 (defvar sacha-navigate-swipe-debounce t "Non-nil means allow swiping.")
 
 ;;;###autoload
@@ -517,9 +485,7 @@ Inspired by https://github.com/oantolin/emacs-config"
   (setq sacha-navigate-swipe-debounce nil)
   (run-at-time "1 sec" nil (lambda ()
 			     (setq sacha-navigate-swipe-debounce t)))))
-;; Touch gestures:1 ends here
 
-;; [[file:../Sacha.org::#navigation-applications][Applications:1]]
 ;;;###autoload
 (defun sacha-navigate-focus-or-launch (app &optional start)
 "Switch to the specified APP or START it."
@@ -530,9 +496,7 @@ Inspired by https://github.com/oantolin/emacs-config"
        (delq nil
 			       (list
 				      app start))))
-;; Applications:1 ends here
 
-;; [[file:../Sacha.org::#link-related-convenience-functions][Link-related convenience functions:1]]
 ;;;###autoload
 (defun kensanata/resolve-redirect (url)
   "Resolve shortened URL by launching `curl --head' and parsing the result."
@@ -574,17 +538,13 @@ Inspired by https://github.com/oantolin/emacs-config"
 					(let ((url (match-string 0)))
 						(unless (string-match "permalink.gmane.org" url)
 							(browse-url url))))))))
-;; Link-related convenience functions:1 ends here
 
-;; [[file:../Sacha.org::#link-related-convenience-functions][Link-related convenience functions:2]]
 (add-to-list 'browse-url-handlers '("https?://yhetil.org/.*/raw" . sacha-browse-yhetil))
 ;;;###autoload
 (defun sacha-browse-yhetil (url &rest _)
 (when (string-match "\\(https?://yhetil.org/.*\\)/raw$" url)
   (funcall browse-url-browser-function (match-string 1 url))))
-;; Link-related convenience functions:2 ends here
 
-;; [[file:../Sacha.org::#tag-files][Tag files:1]]
 ;;;###autoload
 (defun sacha-recursive-find-file (file &optional directory)
   "Find the first FILE in DIRECTORY or its parents."
@@ -600,7 +560,6 @@ Inspired by https://github.com/oantolin/emacs-config"
   (set (make-variable-buffer-local 'tags-table-list) nil)
   (set (make-variable-buffer-local 'tags-file-name)
        (sacha-recursive-find-file "TAGS")))
-;; Tag files:1 ends here
 
 (provide 'sacha-navigate)
 ;;; sacha-navigate.el ends here

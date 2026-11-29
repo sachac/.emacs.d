@@ -4737,6 +4737,7 @@ register. Using registers for all these file shortcuts is probably a bit of a wa
       ("V" "~/sync/topics/virelangues.org" "Virelangues")
       ("g" "~/proj/sachac.github.io/evil-plans/index.org" "Evil plans")))
 
+(load-file "~/sync/emacs/lisp/sacha-navigate.el")
 (sacha-navigate-set-up-file-shortcuts)
 #+END_SRC
 

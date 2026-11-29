@@ -3373,9 +3373,11 @@ From https://protesilaos.com/codelog/2024-11-28-basic-emacs-configuration/:
 
 #+BEGIN_SRC emacs-lisp
   (use-package modus-themes
-          :vc (:url "https://github.com/protesilaos/modus-themes")
-          :init (setq modus-themes-to-toggle '(modus-vivendi-tinted modus-operandi-tinted))
-          :config (sacha-setup-color-theme))
+    :vc (:url "https://github.com/protesilaos/modus-themes")
+    :init (setq modus-themes-to-toggle '(modus-vivendi-tinted modus-operandi-tinted))
+    :config
+		(load-file "~/sync/emacs/lisp/sacha-appearance.el")
+		(sacha-setup-color-theme))
 #+END_SRC
 
 I sometimes need to switch to a lighter background for screenshots.
@@ -3632,6 +3634,25 @@ Inspired by https://github.com/oantolin/emacs-config
 	  (kill-buffer buf)))
       (delete (current-buffer)
 	      (buffer-list))))
+#+end_src
+** Allow focusing on side windows  :emacs:
+
+I got tired of the error "Cannot make side window the only window".
+
+#+begin_src emacs-lisp :tangle lisp/sacha-misc.el
+;;;###autoload
+(defun sacha-promote-side-window (&optional window &rest _)
+  "Convert a side window into a regular window before `delete-other-windows'."
+	(interactive)
+	(setq window (or window (selected-window)))
+	(when (window-parameter window 'window-side)
+    (dolist (param '(window-side window-slot))
+      (set-window-parameter window param nil))
+    (set-window-dedicated-p window nil)))
+#+end_src
+
+#+begin_src emacs-lisp
+(advice-add 'delete-other-windows :before #'sacha-promote-side-window)
 #+end_src
 ** Scrolling by line
 :PROPERTIES:

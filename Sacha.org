@@ -11827,10 +11827,40 @@ Add to `sacha-vad-event-handler-functions'."
 		(nreverse result)))
 #+end_src
 
+
 #+begin_src emacs-lisp
 (require 'sacha-vad-asr)
 (sacha-vad-asr-start)
 #+end_src
+
+**** Keeping track of multiple audio streams
+
+I want to keep track of multiple BigBlueButton web conferences at the same time.
+I modified my [[file:~/vendor/orukeet/asr.py][voice activity detection script]] so that it appends to a file instead of overwriting it.
+It listens to the specified audio devices, sends detected segments to the [[file:~/vendor/orukeet/orukeet-server.py][multi-threaded speech recognition server]], and annotates the voice activity detection events with the labels that I passed on the command line.
+
+#+begin_src emacs-lisp
+(defvar sacha-vad-asr-combined-log "/tmp/combined-vad.json" "File that combined events go into.")
+;;;###autoload
+(defun sacha-vad-asr-combined ()
+  "Read events from the combined log."
+  (interactive)
+	(when (process-live-p sacha-vad-asr-process)
+		(kill-process sacha-vad-asr-process))
+	(setq sacha-vad-asr-process-start-time (current-time))
+	(setq sacha-vad-asr-start-seconds 0)
+	(setq sacha-vad-asr-process
+				(make-process
+				 :name "vad-asr"
+				 :command `("tail" "-f" ,sacha-vad-asr-combined-log)
+				 :connection-type 'pipe
+				 :buffer (get-buffer-create "*vad-asr*")
+				 :stderr (get-buffer-create "*vad-asr-err*")
+				 :filter #'sacha-vad-asr-filter)))
+
+
+#+end_src
+
 **** Visualizing the balance - work in progress
 :PROPERTIES:
 :CUSTOM_ID: writing-and-editing-speech-recognition-using-emacs-to-visualize-speaking-and-target-words-phrases-in-real-ish-time-visualizing-the-balance-work-in-progress
@@ -12131,7 +12161,9 @@ Also keep track of target phrases."
 								 text
 							 (format "[%s]: %s" (alist-get 'label data)
 											 text)))))))))
+#+end_src
 
+#+begin_src emacs-lisp :tangle lisp/sacha-vad-asr.el :summary Real-time-(ish) transcripts
 (defun sacha-vad-add-to-transcript-buffer (data)
 	"Add DATA to *Transcript*."
 	(when (and (alist-get 'text data)
@@ -12148,6 +12180,38 @@ Also keep track of target phrases."
 								" "
 							(concat (if (bobp) "" "\n\n") (alist-get 'label data) ": "))
 						(alist-get 'text data))))))))
+#+end_src
+
+EmacsConf transcripts: let's try reading lots of events and splitting them up into their own buffers!
+
+#+begin_src emacs-lisp :tangle lisp/sacha-vad-asr.el :summary Real-time-(ish) transcripts
+(defvar sacha-emacsconf-rooms-last-speech nil "List of (slug time text).")
+
+(defun sacha-emacsconf-transcript (event)
+  "Split EVENT by slug."
+  (when (and (alist-get 'text event)
+						 (alist-get 'label event))
+		(when (string-match "^\\(me\\|other\\)-\\(.+\\)" (alist-get 'label event))
+			(let* ((slug (match-string 2 (alist-get 'label event)))
+						 (text (sacha-subed-fix-common-errors-in-text (alist-get 'text event))))
+				(emacsconf-pad-append-text
+				 (format "%s-%s-transcript"
+								 emacsconf-year
+								 (match-string 2 slug))
+				 (concat text "\n"))
+				(setf (alist-get slug sacha-emacsconf-rooms-last-speech nil nil '#string=)
+							(list (alist-get 'timestamp event)
+										text))
+				(with-current-buffer (get-buffer-create (format "*transcript-%s*" slug))
+					(set (make-local-variable 'window-point-insertion-type) t)
+					(save-excursion
+						(goto-char (point-max))
+						(unless (bolp) (insert "\n\n"))
+						(insert
+						 (concat
+							text
+							"\n"))))))))
+(add-to-list 'sacha-vad-event-handler-functions #'sacha-emacsconf-transcript)
 #+end_src
 
 

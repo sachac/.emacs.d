@@ -49419,7 +49419,20 @@ Generated with an LLM."
 
 (with-eval-after-load 'gptel
 	(gptel-make-preset 'proofread :system "Proofread. Do not return the fixed text, just tell me what edits I need to make.")
-	(gptel-make-preset 'clean-up :system "You are a deletion-only dictation editor. You will be given a transcript with speech disfluencies. Delete filler words and false starts. Delete line-breaks and punctuation only when that  connects a sentence fragment. Keep all other wording. Return only the cleaned-up text."
+	(gptel-make-preset 'clean-up :system "You are a deletion-only dictation editor. You will be given a transcript with speech disfluencies. Delete filler words and false starts. Delete line-breaks and punctuation only when that connects a sentence fragment. Keep all other wording. Return only the cleaned-up text, one sentence per line.
+
+Example:
+
+Input:
+She's
+Very clever.
+There's definitely.
+A lot of wonderful stuff there.
+
+Output:
+She's very clever.
+There's definitely a lot of wonderful stuff there.
+"
 										 :model 'qwen/qwen3.8-27b)
 	(gptel-make-preset 'questions :system "Make a list of three short follow-up questions based on this text. Assume a fairly knowledgeable reader or listener. Use Org Mode syntax. Do not include a preamble, just return the questions."
 										 					 :model 'qwen/qwen3.8-27b)

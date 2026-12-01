@@ -9909,6 +9909,10 @@ Started moving some of my commands to https://github.com/sachac/speech-commands-
 	(let ((vertico-sort-function 'vertico-sort-length-alpha))
     (call-interactively #'emoji-search)))
 
+(phony-defun focus ("focus" phrase)
+  "Focus on app."
+	(shell-command (format "focus_or_launch %s" (sacha-phony-parser--sanitize phrase))))
+
 (phony-defun web-search-focus ((| "web search" "google" "search web for" "search the web for" "look up") "focus" phrase)
 	"Search the web for PHRASE."
 	(browse-url (concat "https://www.google.com/search?q=" (url-hexify-string phrase))))
@@ -9916,6 +9920,10 @@ Started moving some of my commands to https://github.com/sachac/speech-commands-
 (phony-defun web-search ((| "web search" "google" "search web for" "search the web for" "look up") phrase)
 	"Search the web for PHRASE."
 	(sacha-spookfox-background-tab (concat "https://www.google.com/search?q=" (url-hexify-string phrase))))
+
+(phony-defun web-search-clip ((| "web search" "google" "search web for" "search the web for" "look up") "clipboard")
+	"Search the web for clipboard text."
+	(sacha-spookfox-background-tab (concat "https://www.google.com/search?q=" (url-hexify-string (car kill-ring)))))
 
 (phony-defun web-search-no-ai ("web search plain" phrase)
 	"Search the web for PHRASE, no AI summary."
@@ -9937,12 +9945,11 @@ Started moving some of my commands to https://github.com/sachac/speech-commands-
   "Copy this post to my webserver."
 	(call-interactively #'sacha-org-11ty-copy-just-this-post))
 
-(phony-defun publish-my-blog ((| "publish" "publish my blog"))
+(phony-defun publish-my-blog ((| "publish" "publish my blog" "publish blog" "published blog"))
   "Publish my full blog."
 	(make-process :name "publish-my-blog"
 								:buffer (get-buffer-create "*publish*")
 								:command '("/bin/bash" "/home/sacha/bin/publish-my-blog")))
-
 
 (phony-define-dictionary keyboard-layout
   "Keyboard layouts."
@@ -9961,7 +9968,7 @@ Started moving some of my commands to https://github.com/sachac/speech-commands-
   "Copy the permalink for this post."
 	(sacha-org-11ty-copy-permalink))
 
-(phony-defun export-subtree ((| "export subtree" "export sub tree" "export tree"))
+(phony-defun export-subtree ((| "export subtree" "export sub tree" "export tree" "export post"))
   "Export this post."
 	(save-excursion
 		(when (org-entry-get-with-inheritance "EXPORT_ELEVENTY_PERMALINK")
@@ -10119,14 +10126,15 @@ Started moving some of my commands to https://github.com/sachac/speech-commands-
 (phony-defun break-time-2 ("break" "time")
 	(obs-websocket-set-scene "Break")
 	(sacha-whisper-audio-feedback "See you soon"))
-(phony-defun im-back ("I'm back")
+(phony-defun im-back ((| "I'm back" "share screen"))
 	(obs-websocket-set-scene "Current task and webcam")
 	(sacha-whisper-audio-feedback "Welcome back"))
 (phony-defun share-my-screen ("share my screen")
 	(obs-websocket-set-scene "Current task and webcam")
 	(sacha-whisper-audio-feedback "Shared"))
-(phony-defun webcam ("just webcam")
-	(obs-websocket-set-scene "Just webcam"))
+(phony-defun webcam ((| "just webcam" "webcam only" "spotlight"))
+	(obs-websocket-set-scene "Just webcam")
+	(sacha-whisper-audio-feedback "Spotlight"))
 (phony-defun hide-webcam ((| "hide webcam" "webcam off"))
 	(obs-websocket-set-scene-item-enabled :sourceName "Webcam" :sceneItemEnabled :json-false)
 	(when (string-match "webcam" obs-websocket-scene)

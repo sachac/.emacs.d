@@ -32558,7 +32558,7 @@ Return (clip-filename start-ms end-ms)."
 \\begin{tikzpicture}
   \\fill[black] (0,0) rectangle (%dbp, %dbp);
   \\node[anchor=center]
-    at (%dbp, %dbp) (qr) {\\fancyqr[width=%dbp]{%s}};
+    at (%dbp, %dbp) (qr) {\\fancyqr[width=%dbp]{%s}}g;
    \\node[white, text width=%dbp, anchor=south,align=center, font=\\fontsize{70}{84}\\selectfont\\bfseries, execute at begin node={\\hyphenpenalty=10000}]
     at (qr.north) {%s};
    \\node[white, text width=%dbp, anchor=north,align=center, font=\\fontsize{45}{50}\\selectfont, execute at begin node={\\hyphenpenalty=10000}]
@@ -37677,10 +37677,10 @@ https://amitp.blogspot.com/2023/10/emacs-and-shellcheck.html
   (flymake-suppress-zero-counters t)
   :config
   (defface sacha-flymake-modeline-error-echo
-    '((t :inherit 'flymake-error-echo :background "red"))
+    '((t :inherit flymake-error-echo :background "red"))
     "Mode line flymake errors")
   (defface sacha-flymake-modeline-warning-echo
-    '((t :inherit 'flymake-warning-echo :background "orange"))
+    '((t :inherit flymake-warning-echo :background "orange"))
     "Mode line flymake warnings")
   (put 'flymake-error 'mode-line-face 'sacha-flymake-modeline-error-echo)
   (put 'flymake-warning 'mode-line-face 'sacha-flymake-modeline-warning-echo))
